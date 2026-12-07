@@ -157,9 +157,28 @@ function 코드검사(파일, 글, 줄들) {
     if (화면 && /process\.env\.(?!NEXT_PUBLIC_|NODE_ENV)[A-Z_]*(SECRET|KEY|TOKEN|PASSWORD|DATABASE_URL)/.test(줄) && /\.(html?)$/.test(파일)) 적기("높음", "secret_name_in_page", 파일, n, {}, 줄);
   });
 
-  // ── 비밀번호 찍어보기 막기 ──
-  if (/bcrypt\.compare\s*\(/.test(글) && 서버 && !path.basename(파일).startsWith("_") && !/(_try|attempt|횟수|limit|잠금|쉼|lock|rate|찍어보기|tries)/i.test(글))
-    적기("보통", "no_bruteforce_limit", 파일, 줄들.findIndex((l) => /bcrypt\.compare/.test(l)) + 1);
+  // ── 비밀번호 찍어보기 막기 ── (여기서 바로 적지 않고, 다 훑은 뒤 「부르는 쪽」까지 보고 정한다)
+  if (/bcrypt\.compare\s*\(/.test(글) && 서버 && !path.basename(파일).startsWith("_") && !잠금말.test(글))
+    찍기후보.push({ 파일, 줄: 줄들.findIndex((l) => /bcrypt\.compare/.test(l)) + 1, 이름들: [...글.matchAll(/export\s+(?:async\s+)?(?:function|const)\s+([\p{L}\p{N}_$]+)/gu)].map((m) => m[1]) });
+  if (/^\s*import\b/m.test(글)) 코드들.set(파일, 글);
+}
+
+const 잠금말 = /(_try|attempt|횟수|limit|잠금|쉼|lock|rate|찍어보기|tries)/i;
+let 찍기후보 = [];
+let 코드들 = new Map();
+/**
+ * 비밀번호를 맞춰 보는 함수(예: TRIBE로그인 · verifyPassword)는 그 함수를 「부르는 쪽」에서 막는 일이 많다.
+ * 그 파일을 가져다(import) 그 함수를 부르는 파일 중에 잠금(login-lock 같은)이 있는 곳이 있으면 막은 것으로 본다.
+ */
+function 찍기정리() {
+  for (const h of 찍기후보) {
+    const 모듈 = path.basename(h.파일).replace(/\.[^.]+$/, "");
+    const 가져옴 = new RegExp(`from\\s+['"][^'"]*\\b${모듈.replace(/[.*+?^${}()|[\]\\-]/g, "\\$&")}(\\.[mc]?[jt]sx?)?['"]`);
+    const 막음 = [...코드들].some(([f, 글]) => f !== h.파일 && 가져옴.test(글) && h.이름들.some((n) => 글.includes(n + "(")) && 잠금말.test(글));
+    if (!막음) 적기("보통", "no_bruteforce_limit", h.파일, h.줄);
+  }
+  찍기후보 = [];
+  코드들 = new Map();
 }
 
 /** 창구(api)가 로그인 확인 없이 무언가를 바꾸는가 */
@@ -273,6 +292,7 @@ for (const 뿌리 of 대상들) {
       창구검사(파일, 글);
     }
   }
+  찍기정리();
   새는파일검사(뿌리);
   방패검사(뿌리);
   if (npm도) npm검사(뿌리);
