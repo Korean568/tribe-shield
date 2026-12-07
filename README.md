@@ -12,7 +12,7 @@ TRIBE(TRIBE BLOG · CODE · TV · MUSIC · ART · EDITOR · VIDEO · STUDIO · �
 설치할 꾸러미가 없습니다. Node 18 이상만 있으면 돼요.
 
 ```powershell
-npm test          # 방패 시험 (80가지)
+npm test          # 방패 시험 (108가지)
 npm run scan      # ../블로그 (TRIBE) 검사 → 보고서/보고서.html
 npm run pc        # 컴퓨터 훑기 (먼저 물어봐요) → 보고서/컴퓨터.html
 ```
@@ -34,6 +34,8 @@ npm run pc        # 컴퓨터 훑기 (먼저 물어봐요) → 보고서/컴퓨�
 | ⑦ | 남의 사이트 요청 (CSRF) | 로그인 쿠키를 들고 TRIBE 밖 사이트에서 보낸 POST |
 | ⑧ | 너무 큰 몸통 | 올리기 창구가 아닌데 8MB 넘음 |
 | ⑨ | 횟수 제한 | IP 하나당 1분 1200번 · **로그인 · 가입 10분 60번** (비밀번호 찍어보기 막기) |
+
+막힌 사람에게는 **그 사람의 말로** 알려 줘요 — TRIBE 와 같은 9개 말(한국어 · English · 日本語 · 中文 · Français · Deutsch · Русский · Português · العربية, 아랍어는 오른쪽→왼쪽). 말은 `?lang=` → 블로그 쿠키 `geulbeot.lang` → 브라우저 말(Accept-Language) → 한국어 순서로 골라요. api 는 JSON `{ error(그 말로), kind, 사건번호 }`.
 
 그리고 나가는 답에 보안 머리글을 붙여요: `nosniff` · `HSTS` · `frame-ancestors`(TRIBE 끼리만 iframe) · `Referrer-Policy` · 쿠키 `Secure`.
 
