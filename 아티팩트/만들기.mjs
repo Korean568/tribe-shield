@@ -6,6 +6,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { 말들, 사전읽기 } from "../말/말.mjs";
 
 const 여기 = path.dirname(fileURLToPath(import.meta.url));
 const 뿌리 = path.resolve(여기, "..");
@@ -22,7 +23,7 @@ const 보고서 = JSON.parse(fs.readFileSync(path.join(뿌리, "보고서", "보
 const 묶음 = new Map();
 for (const f of 보고서.찾은것) {
   const k = f.등급 + "|" + f.종류;
-  if (!묶음.has(k)) 묶음.set(k, { 등급: f.등급, 종류: f.종류, 설명: f.설명, 고치기: f.고치기, 수: 0, 위치: [] });
+  if (!묶음.has(k)) 묶음.set(k, { 등급: f.등급, 종류: f.종류, 값: f.값 || {}, 고침: f.고침 || "fix", 수: 0, 위치: [] });
   const g = 묶음.get(k);
   g.수++;
   if (g.위치.length < 4) g.위치.push(f.위치.replace(/:\d+$/, ""));
@@ -34,13 +35,20 @@ const 날 = new Date(보고서.때);
 const 때 = `${날.getFullYear()}-${String(날.getMonth() + 1).padStart(2, "0")}-${String(날.getDate()).padStart(2, "0")}`;
 const 제이슨 = (v) => JSON.stringify(v).replace(/</g, "\\u003c");
 
+// 화면에 쓰는 말 사전만 (9개 말)
+const 쓸것 = /^(page|kind|level|scan|key)./;
+const 사전들 = Object.fromEntries(
+  말들.map((l) => [l, Object.fromEntries(Object.entries(사전읽기(l)).filter(([k]) => 쓸것.test(k) && !k.startsWith("scan.ui.")))]).filter(([, d]) => Object.keys(d).length),
+);
+
 const 틀 = fs.readFileSync(path.join(여기, "틀.html"), "utf8");
 const 쪽 = 틀
   .replace("/*__SHIELD__*/", () => 방패)
   .replace("__FIND__", () => 제이슨(찾은것))
   .replace("__COUNT__", () => 제이슨(보고서.셈))
+  .replace("__LANGS__", () => 제이슨(사전들))
   .replaceAll("__SCORE__", String(보고서.점수))
   .replaceAll("__FILES__", 파일수)
   .replaceAll("__WHEN__", 때);
 fs.writeFileSync(path.join(여기, "index.html"), 쪽);
-console.log("🖼", path.join(여기, "index.html"), Math.round(쪽.length / 1024) + "KB");
+console.log("🖼", path.join(여기, "index.html"), Math.round(쪽.length / 1024) + "KB", "· 말 " + Object.keys(사전들).join(" "));

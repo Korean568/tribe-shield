@@ -17,6 +17,20 @@ npm run scan      # ../블로그 (TRIBE) 검사 → 보고서/보고서.html
 npm run pc        # 컴퓨터 훑기 (먼저 물어봐요) → 보고서/컴퓨터.html
 ```
 
+### 🌐 9개 말
+
+세 도구 모두 TRIBE 와 같은 9개 말로 돌아요 — 한국어 · English · 日本語 · 中文 · Français · Deutsch · Русский · Português · العربية.
+말은 `--lang` → 환경 변수 `TRIBE_LANG` → 컴퓨터 말 → 한국어 순서로 골라요. 보고서 HTML 도 그 말로 나오고, 아랍어는 오른쪽→왼쪽이에요.
+
+```powershell
+node 검사기/scan.mjs --lang en
+node 컴퓨터/훑기.mjs --lang ja      # 물을 때 「はい」 라고 답해도 돼요 (yes · oui · ja · да · sim · نعم …)
+node 말/확인.mjs                    # 9개 말 사전에 빠진 열쇠 · {자리}가 없나 확인
+```
+
+보이는 글은 모두 `말/<말>.json` 에 있어요 (`ko.json` 이 바탕 — 다른 말에 빠진 글은 한국어로 나와요).
+아티팩트 화면에도 말 고르기가 있어요 (`?lang=en` 도 돼요).
+
 ---
 
 ## 🛡 TRIBE 방패
@@ -50,7 +64,9 @@ TRIBE 는 **글 · 코드 본문에 `<script>` 나 SQL 이 정상으로 들어�
 케이브빌드 허브(korean568.github.io) · 크론(`/api/cavebuild/scan`) · `/u/console` 같은 사람 이름 ·
 `cat 영상` · `"고양이" #동물` 같은 검색.
 
-### 사이트에 붙이는 법 (아직 안 붙였어요)
+### 사이트에 붙이는 법
+
+> 2026-12-07: TRIBE 12곳과 블로그 Worker 에 **지켜보기**(`SHIELD_MODE=지켜보기`)로 붙었어요. `SHIELD_PROXY_KEY` 도 tribeblog · tribe-login · tribe-signup 에 들어갔어요. 잘못 막히는 게 없는지 본 뒤 `막기`로 바꿔요.
 
 `shield.js` 를 `블로그/cloudflare/shield.js` 로 복사한 뒤
 
@@ -124,7 +140,7 @@ node 검사기/scan.mjs --npm           # 알려진 구멍 있는 꾸러미(npm 
 결과는 화면과 `보고서/보고서.html` (등급별로 걸러 볼 수 있음) · `보고서/보고서.json` 에 나옵니다.
 보고서 폴더는 TRIBE 코드 조각이 들어 있어서 git 에 안 올립니다.
 
-### 2026-12-07 TRIBE 검사 결과 — 74점
+### 2026-12-07 TRIBE 검사 결과 — 78점 (방패가 붙어서 74 → 78)
 
 - 🔴 위험 0 — 코드 · 배포 파일 · git 에 비밀 열쇠 없음 ✅
 - 🟠 TRIBE BLOG 로그인(`web/lib/tribe-login.ts`)에 **비밀번호 찍어보기 막기가 없음** → 방패의 로그인 횟수 제한(10분 60번)이 막아 줌. 아이디별로 막는 것(cavebuild_try 처럼)도 더하면 좋아요.
