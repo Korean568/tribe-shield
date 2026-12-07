@@ -1,0 +1,128 @@
+# 🛡 TRIBE 해킹 방지 프로그램
+
+TRIBE(TRIBE BLOG · CODE · TV · MUSIC · ART · EDITOR · VIDEO · STUDIO · 게임토피아) 전용 보안 도구입니다.
+두 가지로 되어 있어요.
+
+| | 하는 일 | 파일 |
+|---|---|---|
+| 🛡 **TRIBE 방패** | 사이트 입구(Cloudflare Worker)에서 해킹 요청을 **막는다** | `방패/shield.js` |
+| 🔍 **TRIBE 검사기** | TRIBE 코드를 훑어서 구멍을 **찾아 보고서로 낸다** | `검사기/scan.mjs` |
+
+설치할 꾸러미가 없습니다. Node 18 이상만 있으면 돼요.
+
+```powershell
+npm test          # 방패 시험 (77가지)
+npm run scan      # ../블로그 (TRIBE) 검사 → 보고서/보고서.html
+```
+
+---
+
+## 🛡 TRIBE 방패
+
+요청이 들어오면 위에서부터 차례로 봅니다. 하나라도 걸리면 거기서 막아요.
+
+| 순서 | 막는 것 | 예 |
+|---|---|---|
+| ① | 갇힌 IP | 공격을 10분에 8번 하면 15분 가둠 · `SHIELD_BLOCK_IPS` 로 영영 막기 |
+| ② | 이상한 요청 방식 | `TRACE` · `PROPFIND` … |
+| ③ | 해킹 도구 | `sqlmap` · `nikto` · `nuclei` · `gobuster` … |
+| ④ | 숨은 · 위험 파일 | `/.env` · `/.git/config` · `/wp-admin` · `*.php` · `*.sql` · `/dev.db` |
+| ⑤ | 경로 넘기 · 끼우기 | `../../etc/passwd` · `%00` · 줄바꿈(CRLF) |
+| ⑥ | 주소 속 공격 글 | SQL 주입 `' OR 1=1` · XSS `<script>` · 명령 주입 · Log4Shell · SSRF |
+| ⑦ | 남의 사이트 요청 (CSRF) | 로그인 쿠키를 들고 TRIBE 밖 사이트에서 보낸 POST |
+| ⑧ | 너무 큰 몸통 | 올리기 창구가 아닌데 8MB 넘음 |
+| ⑨ | 횟수 제한 | IP 하나당 1분 1200번 · **로그인 · 가입 10분 60번** (비밀번호 찍어보기 막기) |
+
+그리고 나가는 답에 보안 머리글을 붙여요: `nosniff` · `HSTS` · `frame-ancestors`(TRIBE 끼리만 iframe) · `Referrer-Policy` · 쿠키 `Secure`.
+
+### 일부러 안 막는 것
+
+TRIBE 는 **글 · 코드 본문에 `<script>` 나 SQL 이 정상으로 들어가는** 곳이 많아요
+(게임토피아 게임 올리기 · TRIBE CODE · STUDIO · 블로그 코드 블록 · EDITOR 자막).
+그래서 방패는 **몸통은 안 보고 주소만** 봅니다. 몸통 속 SQL 주입은 창구가 이미 막고 있어요
+(SQL 이 전부 `` db()`… ${값}` `` 꼴이라 값이 따로 갑니다).
+
+그 밖에 지나가게 시험해 둔 것: 업로드 20MB 조각 · `/f/…` 파일 · 로그인 창문(tribe-login · tribe-signup) ·
+케이브빌드 허브(korean568.github.io) · 크론(`/api/cavebuild/scan`) · `/u/console` 같은 사람 이름 ·
+`cat 영상` · `"고양이" #동물` 같은 검색.
+
+### 사이트에 붙이는 법 (아직 안 붙였어요)
+
+`shield.js` 를 `블로그/cloudflare/shield.js` 로 복사한 뒤
+
+**① 사이트들 (`cloudflare/build.mjs` 가 만드는 `_worker.js`)** — 만들어지는 글에서
+
+```js
+import { 감싸기 } from "../../../shield.js";          // 맨 위에 한 줄
+export default 감싸기({ async fetch(request, env, ctx) { … } }, { 사이트: "tribetv" });  // { … } 를 감싸기( … ) 로
+```
+
+로그인 창문(tribe-login · tribe-signup)은 블로그로 넘길 머리글에 `창문머리(request, env, 머리)` 를 한 줄 더해 주세요.
+그래야 블로그가 진짜 IP 로 로그인 횟수를 셉니다 (둘 다 `SHIELD_PROXY_KEY` 를 같은 값으로).
+
+**② TRIBE BLOG (`web/cloudflare-worker.mjs`)**
+
+```js
+import { 감싸기 } from "../cloudflare/shield.js";
+export default 감싸기({ fetch(…) { … }, async scheduled(…) { … } }, { 사이트: "tribeblog" });
+```
+
+`scheduled`(🤖 수위 봇 크론) 같은 다른 것은 그대로 지나갑니다.
+
+> 💡 처음 며칠은 `SHIELD_MODE=지켜보기` 로 두세요. 막지 않고 기록만 해서, 잘못 막히는 게 있는지 먼저 볼 수 있어요.
+> Pages 사이트는 `_routes.json` 에 있는 주소(`/api/*` · `/f/*`)만 Worker 를 거쳐요. 화면 파일까지 지키려면 `"/.env*", "/.git/*", "/wp-*"` 도 넣으면 훑개를 잡아 가둡니다.
+
+### 바꿀 수 있는 것 (Cloudflare 환경 변수 · `wrangler secret`)
+
+| 이름 | 뜻 |
+|---|---|
+| `SHIELD_MODE` | `막기`(기본) · `지켜보기`(기록만) |
+| `SHIELD_OFF` | `1` 이면 방패 끄기 (급할 때) |
+| `SHIELD_BLOCK_IPS` | 영영 막을 IP (쉼표로) |
+| `SHIELD_ALLOW_ORIGINS` | POST 를 받아 줄 주소 더하기 (쉼표로) |
+| `SHIELD_WEBHOOK` | 디스코드 웹훅 — 막을 때마다 알림 (30초에 한 번 모아서) |
+| `SHIELD_PROXY_KEY` | 로그인 창문 ↔ 블로그 사이 비밀 (진짜 IP 넘기기) |
+| `SHIELD_RL` | Cloudflare `ratelimits` 묶음 — 있으면 여러 Worker 에 걸쳐 정확히 셈 |
+
+막힌 요청은 `wrangler tail` 에 `{"🛡":"TRIBE 방패", 사건번호, 종류, ip, 경로 …}` 로 찍혀요.
+막힌 사람 화면에도 **사건 번호**가 나오니, 잘못 막혔다는 신고가 오면 그 번호로 찾으면 됩니다.
+
+### 알아 둘 것
+
+- 횟수는 Worker 한 개 안에서만 세요. Cloudflare 는 요청을 여러 곳으로 나누니 「대충」입니다.
+  정확히 세려면 `SHIELD_RL` 을 묶으세요.
+- 학교 와이파이처럼 여러 명이 IP 하나를 쓰면 같이 세져요. 그래서 한도를 넉넉하게 잡았어요.
+- 방패는 **문 앞 경비**예요. 창구 안의 로그인 확인 · SQL 태그 템플릿 · escape 를 대신하지 않습니다.
+
+---
+
+## 🔍 TRIBE 검사기
+
+```powershell
+node 검사기/scan.mjs                 # ../블로그
+node 검사기/scan.mjs ../CAVEBUILD    # 다른 폴더
+node 검사기/scan.mjs --npm           # 알려진 구멍 있는 꾸러미(npm audit)도
+```
+
+코드는 **읽기만** 합니다. 비밀 열쇠는 보고서에 앞 8글자만 찍어요.
+
+| 찾는 것 | 등급 |
+|---|---|
+| 코드 · 배포 파일에 박힌 비밀 열쇠 (Claude · OpenAI · AWS · GitHub · Discord · DB 주소 · 결제 …) | 🔴 위험 |
+| 배포 폴더(`cloudflare/out/*/public`)에 들어간 `.env` · `.db` · `.pem` | 🔴 위험 |
+| git 에 올라간 비밀 파일 · `.gitignore` 에 `.env` 없음 | 🔴 / 🟠 |
+| SQL 주입 꼴 (`$queryRawUnsafe` + 이어 붙이기 · `.query(\`…${}\`)`) | 🟠 높음 |
+| 로그인 확인 없이 POST · DELETE 받는 창구 | 🟠 높음 |
+| 로그인 표를 `Math.random` 으로 · CORS 모두 허용 + 쿠키 | 🟠 높음 |
+| `innerHTML` 에 변수 · `document.write` · 열린 이동 · 찍어보기 막기 없음 · 방패 안 달림 | 🟡 보통 |
+| `eval` · `new Function` | 🔵 참고 |
+
+결과는 화면과 `보고서/보고서.html` (등급별로 걸러 볼 수 있음) · `보고서/보고서.json` 에 나옵니다.
+보고서 폴더는 TRIBE 코드 조각이 들어 있어서 git 에 안 올립니다.
+
+### 2026-12-07 TRIBE 검사 결과 — 74점
+
+- 🔴 위험 0 — 코드 · 배포 파일 · git 에 비밀 열쇠 없음 ✅
+- 🟠 TRIBE BLOG 로그인(`web/lib/tribe-login.ts`)에 **비밀번호 찍어보기 막기가 없음** → 방패의 로그인 횟수 제한(10분 60번)이 막아 줌. 아이디별로 막는 것(cavebuild_try 처럼)도 더하면 좋아요.
+- 🟠 번역 창구 `web/app/api/mt` 가 로그인 없이 열려 있음 — 바꾸는 건 없지만 CPU 를 씀. 방패 횟수 제한으로 막힘.
+- 🟡 게임토피아 `games3d/community.js` 등에 `innerHTML` + 변수 28곳 — 사람이 쓴 글이 들어가는 곳이면 escape 확인 필요.
