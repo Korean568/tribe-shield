@@ -166,7 +166,7 @@ const 영영 = await 앱.fetch(요청("/", { headers: { "cf-connecting-ip": "6.6
 console.log = 조용히;
 맞나(지켜.status === 200, "지켜보기 모드는 막지 않아야 해요");
 맞나(꺼짐.status === 200, "SHIELD_OFF=1 이면 꺼져야 해요");
-맞나(api막음.status === 403 && (await api막음.json()).error.includes("SQL"), "api 는 JSON 으로 막아야 해요");
+{ const j = await api막음.json(); 맞나(api막음.status === 403 && j.kind === "attack_blocked" && j.error.includes("해킹") && j.사건번호, "api 는 JSON 으로 막아야 해요: " + JSON.stringify(j)); }
 맞나(영영.status === 403, "SHIELD_BLOCK_IPS 가 안 먹어요");
 
 // 창문(tribe-login)이 보낸 진짜 IP — 열쇠가 맞을 때만 믿는다
@@ -175,6 +175,37 @@ const 창문요청 = (열쇠) => 요청("/login", { headers: { "cf-connecting-ip
 맞나(진짜IP(창문요청("secret"), { SHIELD_PROXY_KEY: "secret" }) === "3.3.3.3", "열쇠가 맞으면 창문이 적은 IP 를 믿어야 해요");
 맞나(진짜IP(창문요청("wrong"), { SHIELD_PROXY_KEY: "secret" }) === "10.0.0.1", "열쇠가 틀리면 적힌 IP 를 믿으면 안 돼요");
 맞나(진짜IP(창문요청("secret"), {}) === "10.0.0.1", "열쇠를 안 정했으면 적힌 IP 를 믿으면 안 돼요");
+
+/* ── ⑤ 여러 나라 말 (TRIBE 9개 말) ── */
+console.log("🌐 여러 나라 말");
+const { 말고르기, 말들 } = await import("./shield.js");
+const 말요청 = (경로, headers = {}) => 요청(경로, { headers });
+맞나(말고르기(말요청("/")) === "ko", "아무것도 없으면 한국어여야 해요");
+맞나(말고르기(말요청("/", { "accept-language": "ja-JP,ja;q=0.9,en;q=0.8" })) === "ja", "Accept-Language 일본어를 못 골랐어요");
+맞나(말고르기(말요청("/", { "accept-language": "es-ES,es;q=0.9,fr;q=0.5" })) === "fr", "지원 안 하는 스페인어 다음 프랑스어를 골라야 해요");
+맞나(말고르기(말요청("/", { "accept-language": "it" })) === "ko", "지원 안 하는 말만 있으면 한국어여야 해요");
+맞나(말고르기(말요청("/", { cookie: "a=1; geulbeot.lang=ru", "accept-language": "en" })) === "ru", "블로그 쿠키(geulbeot.lang)가 브라우저 말보다 먼저여야 해요");
+맞나(말고르기(말요청("/?lang=pt", { cookie: "geulbeot.lang=ru" })) === "pt", "?lang= 이 제일 먼저여야 해요");
+맞나(말고르기(말요청("/?lang=xx", { "accept-language": "zh-CN" })) === "zh", "이상한 ?lang= 은 넘겨야 해요");
+맞나(말들.length === 9, "TRIBE 말은 9개예요");
+console.log = () => {};
+for (const 말 of 말들) {
+  기억비우기();
+  const 쪽 = await 앱.fetch(요청("/.env", { headers: { "accept-language": 말, "cf-connecting-ip": "4.4.4." + 말.charCodeAt(0) } }), {}, {});
+  const 글 = await 쪽.text();
+  맞나(쪽.headers.get("content-language") === 말 && 글.includes(`lang="${말}"`), `${말} 막는 화면이 그 말이 아니에요`);
+  맞나(말 === "ar" ? 글.includes('dir="rtl"') : 글.includes('dir="ltr"'), `${말} 글 방향이 틀렸어요`);
+}
+기억비우기();
+const 영어api = await 앱.fetch(요청("/api/x?id=1 union select 1", { headers: { "accept-language": "en-US" } }), {}, {});
+const 영어j = await 영어api.json();
+기억비우기();
+const 잦음 = 감싸기({ fetch: async () => new Response("ok") }, { 횟수: { 보통: { 창: 60_000, 한도: 1 } } });
+await 잦음.fetch(요청("/api/x", { headers: { "accept-language": "de", "cf-connecting-ip": "2.2.2.2" } }), {}, {});
+const 독일 = await (await 잦음.fetch(요청("/api/x", { headers: { "accept-language": "de", "cf-connecting-ip": "2.2.2.2" } }), {}, {})).json();
+console.log = 조용히;
+맞나(/hacking attempt/.test(영어j.error) && 영어j.kind === "attack_blocked" && 영어j.incident, "영어 api 막는 글이 이상해요: " + 영어j.error);
+맞나(/Zu viele Anfragen/.test(독일.error) && 독일.kind === "rate_limited", "독일어 횟수 제한 글이 이상해요: " + 독일.error);
 
 // scheduled 같은 다른 것은 그대로
 const 크론앱 = 감싸기({ fetch: async () => new Response("x"), scheduled: () => "크론" });

@@ -128,7 +128,8 @@ function 윈도우보안() {
   if (o.ss && !(o.ss.on === "1" && o.ss.secure === "1"))
     적기("참고", 묶음, "자리를 비워도 화면이 저절로 안 잠길 수 있어요", "", "동아리방 · 교실에서 자리를 비우면, 누구나 이 컴퓨터로 TRIBE 를 지우거나 바꿀 수 있어요 (Cloudflare · GitHub 에 로그인돼 있으니까요).", "자리를 뜰 때 Win + L. 설정 → 개인 설정 → 잠금 화면 → 화면 보호기 → 「다시 시작할 때 로그온 화면 표시」");
 
-  for (const n of o.net || []) if (n.c === "Private") 적기("참고", 묶음, "와이파이가 「개인 네트워크」예요", n.n, "학교 · 카페 와이파이를 개인 네트워크로 두면 이 컴퓨터가 남에게 보이고 파일 공유가 열려요. 집 와이파이면 괜찮아요.", "설정 → 네트워크 및 인터넷 → 와이파이 → 속성 → 공용 네트워크");
+  // Tailscale · ZeroTier 같은 VPN 이나 가상 네트워크(WSL · Hyper-V)는 「개인」이 맞다 — 와이파이 · 유선만 본다
+  for (const n of o.net || []) if (n.c === "Private" && !/tailscale|zerotier|vpn|wireguard|vethernet|wsl|hyper-v|virtualbox|vmware|hamachi/i.test(n.n)) 적기("참고", 묶음, "와이파이가 「개인 네트워크」예요", n.n, "학교 · 카페 와이파이를 개인 네트워크로 두면 이 컴퓨터가 남에게 보이고 파일 공유가 열려요. 집 와이파이면 괜찮아요.", "설정 → 네트워크 및 인터넷 → 와이파이 → 속성 → 공용 네트워크");
 
   // ② 열린 문
   const 문 = "② 열린 문";
@@ -270,7 +271,18 @@ function 굴러다니는비밀() {
       if (!e.isFile()) continue;
       본++;
       // 이름으로
-      const 걸린 = 열쇠파일.find(([꼴]) => 꼴.test(e.name));
+      let 걸린 = 열쇠파일.find(([꼴]) => 꼴.test(e.name));
+      // .pem · .p12 같은 「인증서」는 공개된 것이 대부분이다 (예: 블렌더 · 파이썬에 딸린 cacert.pem).
+      // 안에 개인 열쇠(PRIVATE KEY)가 있을 때만 적는다. .p12 · .pfx 는 열어 볼 수 없으니 프로그램 폴더 안이면 넘긴다.
+      if (걸린 && 걸린[1] === "열쇠 · 인증서 파일") {
+        if (/\.(pem)$/i.test(e.name)) {
+          let 앞 = "";
+          try {
+            if (fs.statSync(p).size < 2_000_000) 앞 = 읽기(p);
+          } catch {}
+          if (!/-----BEGIN [A-Z ]*PRIVATE KEY-----/.test(앞)) 걸린 = null;
+        } else if (/[\\/](site-packages|Program Files|lib|resources)[\\/]/i.test(p)) 걸린 = null;
+      }
       if (걸린) {
         const g = git뿌리(p, 뿌리);
         if (걸린[1] === ".env 파일" && g) {

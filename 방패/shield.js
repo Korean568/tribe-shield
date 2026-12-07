@@ -304,23 +304,70 @@ function 누적(ip, 설정, 지금) {
 
 /* ───────────────────────── 답 ───────────────────────── */
 
+/* ───────────────────────── 말 (TRIBE 9개 말) ─────────────────────────
+ * TRIBE 와 같은 말 9가지 (web/lib/i18n/lang.ts 의 LANGS). 아랍어는 오른쪽에서 왼쪽으로.
+ * 막힌 사람이 보는 말만 옮긴다 — 기록(wrangler tail)은 운영자가 보니 한국어 그대로.
+ */
+export const 말들 = ["ko", "en", "ja", "zh", "fr", "de", "ru", "pt", "ar"];
+const 말 = {
+  ko: { 제목: "TRIBE 방패가 이 요청을 막았어요", 공격: "해킹 시도처럼 보이는 요청이에요.", 잦음: "요청이 너무 잦아요. 조금 뒤에 다시 해 주세요.", 큼: "보낸 내용이 너무 커요.", 갇힘: "공격이 여러 번 보여서 잠깐 막았어요. 조금 뒤에 다시 해 주세요.", 도움: "잘못 막힌 것 같으면 운영자에게 사건 번호를 알려 주세요.", 번호: "사건 번호", 처음: "처음으로" },
+  en: { 제목: "TRIBE Shield blocked this request", 공격: "This request looks like a hacking attempt.", 잦음: "Too many requests. Please try again in a moment.", 큼: "What you sent is too large.", 갇힘: "We saw several attacks from your connection, so it is blocked for a while. Please try again later.", 도움: "If you think this is a mistake, send the incident number to the site admin.", 번호: "Incident number", 처음: "Back to home" },
+  ja: { 제목: "TRIBE シールドがこのリクエストをブロックしました", 공격: "ハッキングの試みのようなリクエストです。", 잦음: "リクエストが多すぎます。少し待ってからもう一度お試しください。", 큼: "送信された内容が大きすぎます。", 갇힘: "攻撃が何度も見られたため、しばらくブロックしています。後でもう一度お試しください。", 도움: "誤ってブロックされたと思う場合は、管理者にインシデント番号をお知らせください。", 번호: "インシデント番号", 처음: "トップへ戻る" },
+  zh: { 제목: "TRIBE 盾牌拦截了此请求", 공격: "此请求看起来像是黑客攻击。", 잦음: "请求过于频繁，请稍后再试。", 큼: "发送的内容太大了。", 갇힘: "检测到多次攻击，已暂时封锁。请稍后再试。", 도움: "如果您认为这是误拦截，请将事件编号告知管理员。", 번호: "事件编号", 처음: "返回首页" },
+  fr: { 제목: "Le bouclier TRIBE a bloqué cette requête", 공격: "Cette requête ressemble à une tentative de piratage.", 잦음: "Trop de requêtes. Veuillez réessayer dans un instant.", 큼: "Le contenu envoyé est trop volumineux.", 갇힘: "Plusieurs attaques ont été détectées, l’accès est donc bloqué pour un moment. Veuillez réessayer plus tard.", 도움: "Si vous pensez qu’il s’agit d’une erreur, communiquez le numéro d’incident à l’administrateur.", 번호: "Numéro d’incident", 처음: "Retour à l’accueil" },
+  de: { 제목: "Der TRIBE-Schild hat diese Anfrage blockiert", 공격: "Diese Anfrage sieht nach einem Hackerangriff aus.", 잦음: "Zu viele Anfragen. Bitte versuchen Sie es gleich noch einmal.", 큼: "Der gesendete Inhalt ist zu groß.", 갇힘: "Es wurden mehrere Angriffe erkannt, daher ist der Zugang vorübergehend gesperrt. Bitte versuchen Sie es später erneut.", 도움: "Wenn Sie glauben, dass dies ein Fehler ist, nennen Sie dem Administrator die Vorfallsnummer.", 번호: "Vorfallsnummer", 처음: "Zur Startseite" },
+  ru: { 제목: "Щит TRIBE заблокировал этот запрос", 공격: "Этот запрос похож на попытку взлома.", 잦음: "Слишком много запросов. Попробуйте ещё раз чуть позже.", 큼: "Отправленные данные слишком большие.", 갇힘: "Мы заметили несколько атак, поэтому доступ временно заблокирован. Попробуйте позже.", 도움: "Если вы считаете, что это ошибка, сообщите номер инцидента администратору.", 번호: "Номер инцидента", 처음: "На главную" },
+  pt: { 제목: "O escudo TRIBE bloqueou esta solicitação", 공격: "Esta solicitação parece uma tentativa de invasão.", 잦음: "Muitas solicitações. Tente novamente em instantes.", 큼: "O conteúdo enviado é grande demais.", 갇힘: "Detectamos vários ataques, então o acesso foi bloqueado por um tempo. Tente novamente mais tarde.", 도움: "Se achar que foi um engano, informe o número do incidente ao administrador.", 번호: "Número do incidente", 처음: "Voltar ao início" },
+  ar: { 제목: "حظر درع TRIBE هذا الطلب", 공격: "يبدو هذا الطلب كمحاولة اختراق.", 잦음: "طلبات كثيرة جدًا. يُرجى المحاولة مرة أخرى بعد قليل.", 큼: "المحتوى المُرسَل كبير جدًا.", 갇힘: "رصدنا عدة هجمات، لذلك تم الحظر مؤقتًا. يُرجى المحاولة لاحقًا.", 도움: "إذا كنت تعتقد أن هذا خطأ، فأرسل رقم الحادثة إلى مسؤول الموقع.", 번호: "رقم الحادثة", 처음: "العودة إلى الصفحة الرئيسية" },
+};
+
+/**
+ * 막힌 사람의 말 고르기. Worker 는 창고(DB)도 화면의 localStorage 도 못 보니
+ *   ① 주소 ?lang=  ② TRIBE BLOG 쿠키 geulbeot.lang  ③ 브라우저 말(Accept-Language)  ④ 한국어
+ */
+export function 말고르기(request) {
+  const 맞나 = (v) => (v && 말들.includes(v) ? v : null);
+  let u;
+  try {
+    u = new URL(request.url);
+  } catch {}
+  const 물음 = 맞나((u && u.searchParams.get("lang") || "").slice(0, 2).toLowerCase());
+  if (물음) return 물음;
+  const 쿠키 = /(?:^|;\s*)geulbeot\.lang=([a-z]{2})/i.exec(request.headers.get("cookie") || "");
+  if (쿠키 && 맞나(쿠키[1].toLowerCase())) return 쿠키[1].toLowerCase();
+  const 브라우저 = (request.headers.get("accept-language") || "")
+    .split(",")
+    .map((s) => {
+      const [태그, q] = s.trim().split(";q=");
+      return { 말: 태그.slice(0, 2).toLowerCase(), q: q === undefined ? 1 : Number(q) || 0 };
+    })
+    .filter((x) => 말들.includes(x.말) && x.q > 0)
+    .sort((a, b) => b.q - a.q)[0];
+  return 브라우저 ? 브라우저.말 : "ko";
+}
+
 function 막는답(request, 걸린것, 번호) {
   const u = new URL(request.url);
-  const 머리 = { "cache-control": "no-store", "x-tribe-shield": 번호 };
+  const 고른말 = 말고르기(request);
+  const m = 말[고른말];
+  const 까닭 = /IP$/.test(걸린것.종류) ? m.갇힘 : 걸린것.상태 === 429 ? m.잦음 : 걸린것.상태 === 413 ? m.큼 : m.공격;
+  const 머리 = { "cache-control": "no-store", "x-tribe-shield": 번호, "content-language": 고른말, vary: "Accept-Language, Cookie" };
   if (걸린것.다시) 머리["retry-after"] = String(걸린것.다시);
   if (u.pathname.startsWith("/api/") || (request.headers.get("accept") || "").includes("json")) {
-    return new Response(JSON.stringify({ error: `🛡 TRIBE 방패가 막았어요 — ${걸린것.종류}`, 사건번호: 번호 }), {
+    // error 는 그 사람의 말로 · kind 는 기계가 읽는 영어 이름 · 사건번호는 운영자에게 알려 줄 번호
+    const kind = 걸린것.상태 === 429 ? "rate_limited" : 걸린것.상태 === 413 ? "too_large" : /IP$/.test(걸린것.종류) ? "ip_blocked" : "attack_blocked";
+    return new Response(JSON.stringify({ error: `🛡 ${m.제목} — ${까닭}`, kind, 사건번호: 번호, incident: 번호, lang: 고른말 }), {
       status: 걸린것.상태,
       headers: { ...머리, "content-type": "application/json; charset=utf-8" },
     });
   }
-  const 쪽 = `<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>🛡 TRIBE 방패</title>
-<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0b0f17;color:#e6edf3;font-family:system-ui,"Malgun Gothic",sans-serif}
-.k{max-width:440px;padding:32px;border:1px solid #30363d;border-radius:16px;background:#111823;text-align:center}
-h1{font-size:22px;margin:8px 0}p{color:#9aa7b4;line-height:1.6}code{background:#1f2937;padding:2px 8px;border-radius:6px}a{color:#7cc4ff}</style></head>
-<body><div class="k"><div style="font-size:48px">🛡</div><h1>TRIBE 방패가 이 요청을 막았어요</h1>
-<p>${걸린것.상태 === 429 ? "요청이 너무 잦아요. 조금 뒤에 다시 해 주세요." : "해킹 시도처럼 보이는 요청이에요."}<br>잘못 막힌 것 같으면 운영자에게 사건 번호를 알려 주세요.</p>
-<p>사건 번호 <code>${번호}</code></p><p><a href="/">처음으로</a></p></div></body></html>`;
+  const 쪽 = `<!doctype html><html lang="${고른말}" dir="${고른말 === "ar" ? "rtl" : "ltr"}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>🛡 ${m.제목}</title>
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0b0f17;color:#e6edf3;font-family:system-ui,"Malgun Gothic","Noto Sans","Noto Sans Arabic",sans-serif}
+.k{max-width:440px;margin:16px;padding:32px;border:1px solid #30363d;border-radius:16px;background:#111823;text-align:center}
+h1{font-size:22px;margin:8px 0}p{color:#9aa7b4;line-height:1.6}code{background:#1f2937;padding:2px 8px;border-radius:6px;direction:ltr;unicode-bidi:isolate}a{color:#7cc4ff}</style></head>
+<body><div class="k"><div style="font-size:48px">🛡</div><h1>${m.제목}</h1>
+<p>${까닭}<br>${m.도움}</p>
+<p>${m.번호} <code>${번호}</code></p><p><a href="/">${m.처음}</a></p></div></body></html>`;
   return new Response(request.method === "HEAD" ? null : 쪽, { status: 걸린것.상태, headers: { ...머리, "content-type": "text/html; charset=utf-8" } });
 }
 
