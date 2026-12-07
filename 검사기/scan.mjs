@@ -309,7 +309,7 @@ for (const [k, 들] of Object.entries(종류별)) {
 const 보고서폴더 = path.join(프로그램, "보고서");
 fs.mkdirSync(보고서폴더, { recursive: true });
 const 때 = new Date();
-fs.writeFileSync(path.join(보고서폴더, "보고서.json"), JSON.stringify({ 때: 때.toISOString(), 대상: 대상들.map((d) => path.basename(d)), 점수, 셈, 찾은것 }, null, 2));
+fs.writeFileSync(path.join(보고서폴더, "보고서.json"), JSON.stringify({ 때: 때.toISOString(), 대상: 대상들.map((d) => path.basename(d)), 파일수: 본파일, 점수, 셈, 찾은것 }, null, 2));
 
 const 이스 = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const 줄들html = 찾은것
