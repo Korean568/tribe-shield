@@ -11,7 +11,7 @@ TRIBE(TRIBE BLOG · CODE · TV · MUSIC · ART · EDITOR · VIDEO · STUDIO · �
 설치할 꾸러미가 없습니다. Node 18 이상만 있으면 돼요.
 
 ```powershell
-npm test          # 방패 시험 (77가지)
+npm test          # 방패 시험 (80가지)
 npm run scan      # ../블로그 (TRIBE) 검사 → 보고서/보고서.html
 ```
 

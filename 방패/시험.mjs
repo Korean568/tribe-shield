@@ -110,6 +110,16 @@ for (const 출처 of ["https://tribe-login.pages.dev", "https://korean568.github
 // 크론
 기억비우기();
 맞나(검사(요청("https://tribeblog.pages.dev/api/cavebuild/scan", { headers: { authorization: "Bearer x" } })) === null, "크론이 막혔어요");
+// 🎨 GitHub 크롬용 창구 (Authorization: Bearer LOOK_SECRET) — 블로그 세션이 부탁함 (2026-12-07)
+for (const method of ["GET", "POST"]) {
+  기억비우기();
+  맞나(
+    검사(요청("https://tribeblog.pages.dev/api/cavebuild/look", { method, headers: { authorization: "Bearer look-secret-123", "user-agent": "Mozilla/5.0 (X11; Linux x86_64) HeadlessChrome/131.0.0.0 Safari/537.36", "content-type": "application/json" }, body: method === "POST" ? JSON.stringify({ id: "abc", html: "<script>game()</script>" }) : undefined })) === null,
+    `/api/cavebuild/look ${method} 가 막혔어요`,
+  );
+}
+기억비우기();
+맞나(검사(큰요청("/api/cavebuild/look", 15 * 1024 * 1024)) === null, "/api/cavebuild/look 의 큰 몸통(15MB 화면 사진)이 막혔어요");
 
 /* ── ③ 횟수 제한 · 가두기 ── */
 console.log("⏱ 횟수 제한 · 가두기");
