@@ -1,13 +1,16 @@
 {
   "name": "tribe-shield",
   "version": "1.0.0",
-  "description": "🛡 TRIBE 해킹 방지 프로그램 — Cloudflare Worker 방패 + 코드 검사기",
+  "description": "🛡 TRIBE 해킹 방지 프로그램 — Cloudflare Worker 방패 + 코드 검사기 + 컴퓨터 훑기",
   "type": "module",
   "main": "방패/shield.js",
   "scripts": {
     "test": "node 방패/시험.mjs",
-    "scan": "node 검사기/scan.mjs"
+    "scan": "node 검사기/scan.mjs",
+    "pc": "node 컴퓨터/훑기.mjs"
   },
-  "engines": { "node": ">=18" },
+  "engines": {
+    "node": ">=18"
+  },
   "license": "MIT"
 }
