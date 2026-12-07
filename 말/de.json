@@ -385,7 +385,7 @@
 
   "page.use_h": "So benutzt du es",
   "page.use_attach_h": "Schild an eine Seite anbringen",
-  "page.use_attach_note": "Leg shield.js in 블로그/cloudflare/ und wickle den Worker-Eingang damit ein. Gerade hängt er an 12 TRIBE-Seiten und am Blog im Modus „nur beobachten“ (지켜보기) — er blockt nicht, er schreibt nur mit.",
+  "page.use_attach_note": "Leg shield.js in 블로그/cloudflare/ und wickle den Worker-Eingang damit ein. Gerade hängt er an 12 TRIBE-Seiten und am Blog im Modus „blockieren“ (막기) — er stoppt Hacking-Anfragen an /api/* · /f/*.",
   "page.use_run_h": "Tests · Checks starten",
   "page.use_run_note": "In den ersten Tagen mit SHIELD_MODE=지켜보기 blockt er nicht, sondern schreibt nur mit. Im Notfall: SHIELD_OFF=1. Alle Tools laufen in 9 Sprachen, z. B. mit --lang en.",
   "page.cmd_test": "108 Schild-Tests",

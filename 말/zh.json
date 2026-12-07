@@ -385,7 +385,7 @@
 
   "page.use_h": "用法",
   "page.use_attach_h": "给网站装上盾牌",
-  "page.use_attach_note": "把 shield.js 放在 블로그/cloudflare/ 里，把 Worker 入口包起来。现在 TRIBE 的 12 个网站和博客都以「只观察」模式装着——不拦截，只记录。",
+  "page.use_attach_note": "把 shield.js 放在 블로그/cloudflare/ 里，把 Worker 入口包起来。现在 TRIBE 的 12 个网站和博客都以「拦截」模式装着——会拦下发往 /api/* · /f/* 的黑客请求。",
   "page.use_run_h": "运行测试 · 检查",
   "page.use_run_note": "头几天设为 SHIELD_MODE=지켜보기 就只记录不拦截。紧急时用 SHIELD_OFF=1。所有工具都能像 --lang en 这样用 9 种语言运行。",
   "page.cmd_test": "盾牌测试 108 项",

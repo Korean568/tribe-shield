@@ -66,7 +66,8 @@ TRIBE 는 **글 · 코드 본문에 `<script>` 나 SQL 이 정상으로 들어�
 
 ### 사이트에 붙이는 법
 
-> 2026-12-07: TRIBE 12곳과 블로그 Worker 에 **지켜보기**(`SHIELD_MODE=지켜보기`)로 붙었어요. `SHIELD_PROXY_KEY` 도 tribeblog · tribe-login · tribe-signup 에 들어갔어요. 잘못 막히는 게 없는지 본 뒤 `막기`로 바꿔요.
+> 2026-12-07: TRIBE 12곳과 블로그 Worker 에 붙었어요 — 처음엔 지켜보기였고, 지금은 **막기**예요. `SHIELD_PROXY_KEY` 도 tribeblog · tribe-login · tribe-signup 에 들어갔어요.
+> Pages 화면 파일은 `_routes.json` 때문에 방패를 안 거치고 `/api/*` · `/f/*` 만 거쳐요. 그래서 `/.env` 는 403 이 아니라 첫 화면(200)이 나와요 — 새는 건 없어요.
 
 `shield.js` 를 `블로그/cloudflare/shield.js` 로 복사한 뒤
 

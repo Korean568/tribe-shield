@@ -385,7 +385,7 @@
 
   "page.use_h": "How to use",
   "page.use_attach_h": "Attaching the Shield to a site",
-  "page.use_attach_note": "Put shield.js in 블로그/cloudflare/ and wrap the Worker entrance. Right now it's attached to 12 TRIBE sites and the blog in “watch” mode — it only logs, it doesn't block.",
+  "page.use_attach_note": "Put shield.js in 블로그/cloudflare/ and wrap the Worker entrance. Right now it's attached to 12 TRIBE sites and the blog in “block” mode — it stops hacking requests to /api/* · /f/*.",
   "page.use_run_h": "Running tests · scans",
   "page.use_run_note": "For the first few days, set SHIELD_MODE=지켜보기 and it only logs without blocking. In an emergency, SHIELD_OFF=1. Every tool runs in 9 languages, like --lang en.",
   "page.cmd_test": "108 Shield tests",

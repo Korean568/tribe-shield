@@ -385,7 +385,7 @@
 
   "page.use_h": "Como usar",
   "page.use_attach_h": "Colocar o escudo no site",
-  "page.use_attach_note": "Coloque o shield.js em 블로그/cloudflare/ e envolva a entrada do Worker. Agora ele está nos 12 sites da TRIBE e no blog no modo «só observar» — não bloqueia, só registra.",
+  "page.use_attach_note": "Coloque o shield.js em 블로그/cloudflare/ e envolva a entrada do Worker. Agora ele está nos 12 sites da TRIBE e no blog no modo «bloquear» — barra pedidos de ataque para /api/* · /f/*.",
   "page.use_run_h": "Rodar testes · verificações",
   "page.use_run_note": "Nos primeiros dias, deixe SHIELD_MODE=지켜보기 para não bloquear, só registrar. Em emergência, SHIELD_OFF=1. Todas as ferramentas funcionam em 9 idiomas, como em --lang en.",
   "page.cmd_test": "108 testes do escudo",

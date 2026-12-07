@@ -385,7 +385,7 @@
 
   "page.use_h": "使い方",
   "page.use_attach_h": "サイトにシールドを付ける",
-  "page.use_attach_note": "shield.js を 블로그/cloudflare/ に置き、Worker の入口を包みます。今は TRIBE 12 か所とブログに「見守り」モードで付いています — ブロックせず記録だけします。",
+  "page.use_attach_note": "shield.js を 블로그/cloudflare/ に置き、Worker の入口を包みます。今は TRIBE 12 か所とブログに「ブロック」モードで付いています — /api/* · /f/* へのハッキング要求を止めます。",
   "page.use_run_h": "テスト · 検査を動かす",
   "page.use_run_note": "最初の数日は SHIELD_MODE=지켜보기 にしておくと、ブロックせず記録だけします。緊急のときは SHIELD_OFF=1。すべてのツールは --lang en のように 9 つの言語で動きます。",
   "page.cmd_test": "シールドのテスト 108 種類",

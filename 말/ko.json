@@ -385,7 +385,7 @@
 
   "page.use_h": "쓰는 법",
   "page.use_attach_h": "사이트에 방패 붙이기",
-  "page.use_attach_note": "shield.js 를 블로그/cloudflare/ 에 두고, Worker 입구를 감쌉니다. 지금 TRIBE 12곳과 블로그에 「지켜보기」로 붙어 있습니다 — 막지 않고 기록만 합니다.",
+  "page.use_attach_note": "shield.js 를 블로그/cloudflare/ 에 두고, Worker 입구를 감쌉니다. 지금 TRIBE 12곳과 블로그에 「막기」로 붙어 있습니다 — /api/* · /f/* 로 오는 해킹 요청을 막습니다.",
   "page.use_run_h": "시험 · 검사 돌리기",
   "page.use_run_note": "처음 며칠은 SHIELD_MODE=지켜보기 로 두면 막지 않고 기록만 합니다. 급할 때는 SHIELD_OFF=1. 모든 도구는 --lang en 처럼 9개 말로 돌아요.",
   "page.cmd_test": "방패 시험 108가지",

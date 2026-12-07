@@ -385,7 +385,7 @@
 
   "page.use_h": "Mode d'emploi",
   "page.use_attach_h": "Installer le Bouclier sur un site",
-  "page.use_attach_note": "Mets shield.js dans 블로그/cloudflare/ et entoure l'entrée du Worker. Il est déjà installé en mode « observation » sur les 12 sites TRIBE et le blog — il ne bloque rien, il note seulement.",
+  "page.use_attach_note": "Mets shield.js dans 블로그/cloudflare/ et entoure l'entrée du Worker. Il est installé en mode « blocage » sur les 12 sites TRIBE et le blog — il arrête les requêtes de piratage vers /api/* · /f/*.",
   "page.use_run_h": "Lancer les tests · analyses",
   "page.use_run_note": "Les premiers jours, avec SHIELD_MODE=지켜보기 il ne bloque rien et note seulement. En urgence : SHIELD_OFF=1. Tous les outils marchent en 9 langues, par exemple avec --lang en.",
   "page.cmd_test": "108 tests du Bouclier",
