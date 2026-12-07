@@ -4,7 +4,6 @@
   "level.medium": "متوسط",
   "level.info": "معلومة",
   "level.good": "جيد",
-
   "key.anthropic": "مفتاح API من Anthropic (Claude)",
   "key.openai": "مفتاح API من OpenAI",
   "key.aws": "مفتاح AWS",
@@ -18,7 +17,6 @@
   "key.private_key": "مفتاح خاص (private key)",
   "key.payment": "مفتاح الدفع (Stripe · Toss)",
   "key.npm": "مفتاح npm",
-
   "scan.secret_in_code.title": "مفتاح سري داخل الكود",
   "scan.secret_in_code.why": "{what} مكتوب كما هو في ملف كود. إذا رُفع هذا الملف إلى GitHub أو إلى النشر، يستطيع أي شخص أخذه.",
   "scan.secret_in_code.fix": "أصدِر مفتاحًا جديدًا الآن (وألغِ القديم)، واقرأه في الكود عبر process.env / env.",
@@ -98,7 +96,6 @@
   "scan.npm_vuln.why": "{name} ({severity}) — {via}",
   "scan.npm_vuln.fix": "يمكن إصلاحها بـ npm audit fix.",
   "scan.npm_vuln.fix_wait": "راقبها حتى يصدر إصدار جديد.",
-
   "scan.ui.no_folder": "المجلد غير موجود: {path}",
   "scan.ui.scanning": "جارٍ الفحص: {path}",
   "scan.ui.verdict_critical": "هناك ما يجب إصلاحه فورًا",
@@ -113,13 +110,17 @@
   "scan.ui.all": "الكل",
   "scan.ui.none": "لم يُعثر على شيء",
   "scan.ui.footer": "برنامج TRIBE لمنع الاختراق — قرأنا الكود فقط. لا يظهر من المفاتيح السرية إلا أول 8 أحرف.",
-
+  "scan.ui.reviewed": "راجعه شخص",
+  "scan.ui.reviewed_n": "{n} من المواضع التي راجعها شخص لا تُحسب في الدرجة (검사기/확인함.json)",
+  "scan.ui.reviewed_added": "أُضيف {n} من المواضع إلى قائمة ما تمت مراجعته: {file}",
+  "scan.ui.reviewed_none": "لم يُعثر على شيء لإضافته في {file}",
+  "scan.ui.need_reason": "اكتب لماذا لا بأس به باستخدام --reason \"…\"",
+  "scan.ui.reviewed_stale": "{n} من المواضع في قائمة المراجعة لم تعد تظهر — أُصلحت أو تغيّرت",
   "pc.sec.1": "① أمن Windows",
   "pc.sec.2": "② الأبواب المفتوحة",
   "pc.sec.3": "③ مفاتيح أدوات التطوير",
   "pc.sec.4": "④ أسرار متروكة",
   "pc.sec.5": "⑤ TRIBE من الخارج",
-
   "pc.ui.ask": "🖥  هل يمكنني إلقاء نظرة على الحاسوب؟\n\n  إذا اختُرق هذا الحاسوب الذي تُصنع عليه TRIBE، تُسرق معه مفاتيح Cloudflare · GitHub. لذلك أفحص:\n   ① أمن Windows — هل مكافح الفيروسات · جدار الحماية · التحديثات · قفل الشاشة مفعّلة؟\n   ② الأبواب المفتوحة     — هل هناك برنامج يستطيع شخص على نفس الـ Wi-Fi الدخول إليه؟\n   ③ مفاتيح أدوات التطوير — هل مفاتيح Cloudflare · GitHub · npm · SSH محفوظة بأمان؟\n   ④ أسرار متروكة — أقرأ ملفات {folders} لأرى إن كانت هناك ملفات .env · مفاتيح API متروكة\n\n  ✔ أقرأ فقط. لا أغيّر شيئًا، ولا أرسل شيئًا إلى الخارج.\n  ✔ من المفاتيح التي أجدها أعرض أول 8 أحرف فقط، ويبقى التقرير على هذا الحاسوب فقط (보고서/컴퓨터.html).\n  ✘ لا أنظر إلى كلمات مرور المتصفح · الصور · البريد.\n\n  إذا رفضت، لن أنظر إلى الحاسوب، وبدلًا من ذلك سأقوم بـ «فحص مواقع TRIBE من الخارج».",
   "pc.ui.default_folders": "سطح المكتب · المستندات · التنزيلات",
   "pc.ui.no_tty": "(هذه النافذة لا تستطيع السؤال، لذلك سأعتبر الجواب رفضًا. للسماح، أضف --yes.)",
@@ -139,10 +140,8 @@
   "pc.ui.port_proc": "المنفذ {port} · {proc}",
   "pc.ui.iframe_block": "منع iframe",
   "pc.ui.sites": "{n} موقع",
-
   "pc.name.node_debugger": "مصحّح Node",
   "pc.name.chrome_debugger": "مصحّح Chrome",
-
   "pc.not_windows.title": "ليس Windows",
   "pc.not_windows.why": "هذا الفحص مخصص لـ Windows. على Mac · Linux أفحص ③ · ④ فقط.",
   "pc.win_unreadable.title": "لم أستطع قراءة أمن Windows",
@@ -208,12 +207,10 @@
   "pc.ssh_no_pass.why": "من يأخذ هذا الملف وحده يدخل مباشرة إلى GitHub · الخوادم.",
   "pc.ssh_no_pass.fix": "ضع كلمة مرور بـ ssh-keygen -p -f \"{path}\".",
   "pc.ssh_locked.title": "مفتاح SSH مقفل بكلمة مرور",
-
   "pc.file.env": "ملف .env",
   "pc.file.cert": "ملف مفتاح · شهادة",
   "pc.file.ssh": "مفتاح SSH خاص",
   "pc.file.cloud": "ملف مفاتيح سحابية",
-
   "pc.env_in_git.title": ".env موجود في git",
   "pc.env_in_git.why": "ملف .env فيه مفاتيح موجود في git. إذا رُفع إلى GitHub يراه الجميع (ويبقى في السجل حتى لو حُذف).",
   "pc.env_in_git.fix": "أخرجه بـ git rm --cached وأضف .env* إلى .gitignore — وأصدِر مفاتيح جديدة لكل ما كان بداخله.",
@@ -233,7 +230,6 @@
   "pc.scanned.title": "تصفّحت {seen} ملف وقرأت {read}",
   "pc.scanned.why": "فحصت كل المجلدات المحددة.",
   "pc.scanned.why_stopped": "وصلت إلى حدّ الوقت · العدد (45 ثانية · 300 ألف ملف)، ففحصت جزءًا فقط.",
-
   "pc.leak.env": ".env (كل المفاتيح)",
   "pc.leak.git": ".git (كل سجل الكود)",
   "pc.leak.git_config": ".git/config",
@@ -242,7 +238,6 @@
   "pc.leak.db_setup": "db-setup.mjs (تصميم قاعدة البيانات)",
   "pc.leak.api_db": "api/_db.js (كود الخادم)",
   "pc.leak.dev_db": "dev.db (قاعدة البيانات كاملة)",
-
   "pc.site_down.title": "لا يفتح",
   "pc.site_down.why": "لا يوجد اتصال ({err})",
   "pc.headers_missing.title": "ترويسات أمان ناقصة",
@@ -259,7 +254,6 @@
   "pc.cors_open.fix": "حدّد قائمة بالعناوين المسموح بها.",
   "pc.outside_ok.title": "لا ملفات مسرّبة · لا CORS مفتوح",
   "pc.outside_ok.why": "‏.env · .git · كود الخادم غير ظاهرة على الإنترنت.",
-
   "kind.blocked_ip": "IP محظور",
   "kind.jailed_ip": "IP محبوس",
   "kind.bad_method": "نوع طلب غريب",
@@ -279,7 +273,6 @@
   "kind.too_large": "جسم طلب كبير جدًا",
   "kind.too_many": "طلبات كثيرة جدًا",
   "kind.login_bruteforce": "تخمين كلمات المرور عند الدخول",
-
   "kind.blocked_ip.why": "الطلب جاء من IP حظره المشرف.",
   "kind.jailed_ip.why": "أرسل هذا الـ IP هجمات عدة مرات، فحُبس لفترة قصيرة.",
   "kind.bad_method.why": "نوع طلب لا تستخدمه TRIBE (مثل TRACE · PROPFIND).",
@@ -299,7 +292,6 @@
   "kind.too_large.why": "جسم الطلب كبير جدًا — قد يكون محاولة لإبطاء الخادم.",
   "kind.too_many.why": "أرسل IP واحد طلبات كثيرة جدًا خلال دقيقة واحدة.",
   "kind.login_bruteforce.why": "محاولات دخول · تسجيل كثيرة جدًا — يبدو أنه يخمّن كلمات المرور.",
-
   "page.title": "درع TRIBE",
   "page.lang": "اللغة",
   "page.sub": "درع على Cloudflare Worker يرشّح طلبات الاختراق عند مدخل مواقع TRIBE عبر تسع بوابات. نقطة التفتيش أدناه تشغّل كود الدرع الحقيقي (shield.js) هنا على هذه الشاشة.",
@@ -324,7 +316,6 @@
   "page.gate_n": "البوابة {n} · {name}",
   "page.all_gates": "اجتاز البوابات التسع كلها ويذهب إلى الموقع",
   "page.pass_why": "يُعاد الرد مع ترويسات الأمان (nosniff · HSTS · frame-ancestors).",
-
   "page.st.0": "IP محبوس",
   "page.st.1": "نوع الطلب",
   "page.st.2": "أداة اختراق",
@@ -334,7 +325,6 @@
   "page.st.6": "موقع آخر",
   "page.st.7": "جسم كبير",
   "page.st.8": "حدّ عدد الطلبات",
-
   "page.ex.env": "/.env",
   "page.ex.git": "سرقة .git",
   "page.ex.sqli": "حقن SQL",
@@ -356,7 +346,6 @@
   "page.ex.upload": "جزء رفع 20MB",
   "page.ex.login_window": "نافذة تسجيل الدخول",
   "page.ex.cavebuild": "مركز CaveBuild",
-
   "page.brute_h": "تخمين كلمات المرور",
   "page.brute_note": "إذا أرسل IP واحد 70 محاولة دخول، يقبل الدرع حتى <strong>60</strong> فقط خلال 10 دقائق ويعيد الباقي بـ 429.",
   "page.brute_hint": "اضغط الزر لإرسال 70 محاولة.",
@@ -370,19 +359,17 @@
   "page.jail_home": "الصفحة الرئيسية",
   "page.jail_jailed": "محظور 403 (محبوس)",
   "page.jail_done": "‏/.env ثماني مرات ← كلها محظورة. بعدها الصفحة الرئيسية من نفس الـ IP: <strong>{same}</strong> · الصفحة الرئيسية من IP آخر: <strong>{other}</strong>",
-
   "page.log_h": "سجل التفتيش",
   "page.log_note": "هنا تتجمع {n} أمثلة جُرّبت مسبقًا والطلبات التي ترسلها بنفسك.",
   "page.col_result": "النتيجة",
   "page.col_method": "النوع",
   "page.col_url": "العنوان",
   "page.col_gate": "البوابة التي أوقفته",
-
   "page.scan_h": "فحص الكود",
   "page.scan_note": "قرأ فاحص TRIBE ‏{files} ملفًا من كود TRIBE بحثًا عن الثغرات ({when}).",
   "page.scan_clean": "لم يكن هناك أي مفتاح سري في الكود · ملفات النشر · git.",
   "page.places": "{n} موضع",
-
+  "page.reviewed": "{n} من المواضع التي قرأها شخص وتأكد من أنها آمنة لا تُحسب في الدرجة.",
   "page.use_h": "طريقة الاستخدام",
   "page.use_attach_h": "تركيب الدرع على الموقع",
   "page.use_attach_note": "ضع shield.js في 블로그/cloudflare/ وغلّف مدخل الـ Worker. هو الآن مركّب على 12 موقعًا من TRIBE وعلى المدونة في وضع «الحظر» — يوقف طلبات الاختراق الموجّهة إلى /api/* · /f/*.",

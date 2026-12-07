@@ -4,7 +4,6 @@
   "level.medium": "Moyen",
   "level.info": "Info",
   "level.good": "Bon",
-
   "key.anthropic": "Clé API Anthropic (Claude)",
   "key.openai": "Clé API OpenAI",
   "key.aws": "Clé AWS",
@@ -18,7 +17,6 @@
   "key.private_key": "Clé privée (private key)",
   "key.payment": "Clé de paiement (Stripe · Toss)",
   "key.npm": "Clé npm",
-
   "scan.secret_in_code.title": "Clé secrète dans le code",
   "scan.secret_in_code.why": "{what} est écrite telle quelle dans un fichier de code. Si ce fichier part sur GitHub ou en ligne, n'importe qui peut la prendre.",
   "scan.secret_in_code.fix": "Refais une nouvelle clé tout de suite (annule l'ancienne) et, dans le code, lis-la avec process.env / env.",
@@ -98,7 +96,6 @@
   "scan.npm_vuln.why": "{name} ({severity}) — {via}",
   "scan.npm_vuln.fix": "Tu peux corriger avec npm audit fix.",
   "scan.npm_vuln.fix_wait": "Surveille jusqu'à ce qu'une nouvelle version sorte.",
-
   "scan.ui.no_folder": "Dossier introuvable : {path}",
   "scan.ui.scanning": "Analyse en cours : {path}",
   "scan.ui.verdict_critical": "Il y a des choses à corriger tout de suite",
@@ -113,13 +110,17 @@
   "scan.ui.all": "Tout",
   "scan.ui.none": "Rien trouvé",
   "scan.ui.footer": "Programme anti-piratage TRIBE — le code a seulement été lu. Seuls les 8 premiers caractères des clés secrètes sont affichés.",
-
+  "scan.ui.reviewed": "Vérifié par une personne",
+  "scan.ui.reviewed_n": "{n} endroits vérifiés par une personne ne comptent pas dans le score (검사기/확인함.json)",
+  "scan.ui.reviewed_added": "{n} endroits ajoutés à la liste vérifiée : {file}",
+  "scan.ui.reviewed_none": "Rien à ajouter trouvé dans {file}",
+  "scan.ui.need_reason": "Écris pourquoi c'est sans risque avec --reason \"…\"",
+  "scan.ui.reviewed_stale": "{n} endroits de la liste vérifiée n'apparaissent plus — corrigés ou modifiés",
   "pc.sec.1": "① Sécurité Windows",
   "pc.sec.2": "② Portes ouvertes",
   "pc.sec.3": "③ Clés des outils de dev",
   "pc.sec.4": "④ Secrets qui traînent",
   "pc.sec.5": "⑤ TRIBE vu de l'extérieur",
-
   "pc.ui.ask": "🖥  Je peux examiner cet ordinateur ?\n\n  Si l'ordinateur qui sert à faire TRIBE est piraté, les clés Cloudflare · GitHub sont volées aussi. Donc je regarde :\n   ① Sécurité Windows — antivirus · pare-feu · mises à jour · verrouillage de l'écran sont-ils activés\n   ② Portes ouvertes     — un programme laisse-t-il entrer les autres sur le même Wi-Fi\n   ③ Clés des outils de dev — les clés Cloudflare · GitHub · npm · SSH sont-elles bien rangées\n   ④ Secrets qui traînent — je lis les fichiers de {folders} pour voir si des .env · clés API traînent\n\n  ✔ Lecture seule. Je ne change rien et je n'envoie rien dehors.\n  ✔ Les clés trouvées ne montrent que leurs 8 premiers caractères, et le rapport reste sur cet ordinateur (보고서/컴퓨터.html).\n  ✘ Je ne regarde pas les mots de passe du navigateur · les photos · les e-mails.\n\n  Si tu refuses, je ne regarde pas l'ordinateur et je fais à la place une « analyse du site TRIBE depuis l'extérieur ».",
   "pc.ui.default_folders": "Bureau · Documents · Téléchargements",
   "pc.ui.no_tty": "(Impossible de poser la question dans cette fenêtre, je considère que c'est un refus. Pour accepter, ajoute --yes.)",
@@ -139,10 +140,8 @@
   "pc.ui.port_proc": "Port {port} · {proc}",
   "pc.ui.iframe_block": "Blocage des iframes",
   "pc.ui.sites": "{n} sites",
-
   "pc.name.node_debugger": "Débogueur Node",
   "pc.name.chrome_debugger": "Débogueur Chrome",
-
   "pc.not_windows.title": "Ce n'est pas Windows",
   "pc.not_windows.why": "Cette analyse est faite pour Windows. Sur Mac · Linux, seuls ③ · ④ sont vérifiés.",
   "pc.win_unreadable.title": "Impossible de lire la sécurité Windows",
@@ -208,12 +207,10 @@
   "pc.ssh_no_pass.why": "Il suffit de prendre ce seul fichier pour entrer directement sur GitHub · les serveurs.",
   "pc.ssh_no_pass.fix": "Ajoute un mot de passe avec ssh-keygen -p -f \"{path}\".",
   "pc.ssh_locked.title": "La clé SSH est protégée par un mot de passe",
-
   "pc.file.env": "Fichier .env",
   "pc.file.cert": "Fichier de clé · certificat",
   "pc.file.ssh": "Clé privée SSH",
   "pc.file.cloud": "Fichier de clé cloud",
-
   "pc.env_in_git.title": ".env est dans git",
   "pc.env_in_git.why": "Le .env qui contient les clés est dans git. Une fois sur GitHub, tout le monde le voit (même supprimé, il reste dans l'historique).",
   "pc.env_in_git.fix": "Retire-le avec git rm --cached et ajoute .env* à .gitignore — refais une nouvelle clé pour toutes celles qu'il contient.",
@@ -233,7 +230,6 @@
   "pc.scanned.title": "{seen} fichiers parcourus, {read} lus",
   "pc.scanned.why": "Tous les dossiers prévus ont été vus.",
   "pc.scanned.why_stopped": "La limite de temps · de nombre (45 s · 300 000 fichiers) a été atteinte, seule une partie a été vue.",
-
   "pc.leak.env": ".env (toutes les clés)",
   "pc.leak.git": ".git (tout l'historique du code)",
   "pc.leak.git_config": ".git/config",
@@ -242,7 +238,6 @@
   "pc.leak.db_setup": "db-setup.mjs (plan de la base de données)",
   "pc.leak.api_db": "api/_db.js (code serveur)",
   "pc.leak.dev_db": "dev.db (toute la base de données)",
-
   "pc.site_down.title": "Ne s'ouvre pas",
   "pc.site_down.why": "Pas de connexion ({err})",
   "pc.headers_missing.title": "Il manque des en-têtes de sécurité",
@@ -259,7 +254,6 @@
   "pc.cors_open.fix": "Fais une liste des adresses autorisées.",
   "pc.outside_ok.title": "Pas de fichier qui fuit · pas de CORS ouvert",
   "pc.outside_ok.why": ".env · .git · le code serveur ne sont pas visibles sur Internet.",
-
   "kind.blocked_ip": "IP bloquée",
   "kind.jailed_ip": "IP en prison",
   "kind.bad_method": "Méthode de requête bizarre",
@@ -279,7 +273,6 @@
   "kind.too_large": "Corps trop gros",
   "kind.too_many": "Trop fréquent",
   "kind.login_bruteforce": "Essais de connexion en masse",
-
   "kind.blocked_ip.why": "La requête vient d'une IP bloquée par un admin.",
   "kind.jailed_ip.why": "Cette IP a envoyé plusieurs attaques, elle est mise en prison un moment.",
   "kind.bad_method.why": "C'est une méthode de requête que TRIBE n'utilise pas (comme TRACE · PROPFIND).",
@@ -299,7 +292,6 @@
   "kind.too_large.why": "Le corps est trop gros — c'est peut-être pour ralentir le serveur.",
   "kind.too_many.why": "Une IP a envoyé trop de requêtes en 1 minute.",
   "kind.login_bruteforce.why": "Trop de connexions · inscriptions — on dirait que quelqu'un essaie des mots de passe en masse.",
-
   "page.title": "Bouclier TRIBE",
   "page.lang": "Langue",
   "page.sub": "Un bouclier Cloudflare Worker qui filtre les requêtes de piratage à l'entrée des sites TRIBE avec neuf portes. Le poste de contrôle ci-dessous fait tourner le vrai code du bouclier (shield.js) directement sur cette page.",
@@ -324,7 +316,6 @@
   "page.gate_n": "Porte {n} · {name}",
   "page.all_gates": "Les neuf portes sont passées, direction le site",
   "page.pass_why": "Renvoyé avec les en-têtes de sécurité (nosniff · HSTS · frame-ancestors).",
-
   "page.st.0": "IP en prison",
   "page.st.1": "Méthode",
   "page.st.2": "Outil de piratage",
@@ -334,7 +325,6 @@
   "page.st.6": "Site extérieur",
   "page.st.7": "Gros corps",
   "page.st.8": "Limite de fréquence",
-
   "page.ex.env": "/.env",
   "page.ex.git": "Vol de .git",
   "page.ex.sqli": "Injection SQL",
@@ -356,7 +346,6 @@
   "page.ex.upload": "Morceau d'envoi de 20 Mo",
   "page.ex.login_window": "Fenêtre de connexion",
   "page.ex.cavebuild": "Hub CaveBuild",
-
   "page.brute_h": "Essais de mots de passe",
   "page.brute_note": "Si une IP envoie 70 connexions, le bouclier n'en accepte que <strong>60</strong> en 10 minutes et renvoie les autres avec 429.",
   "page.brute_hint": "Appuie sur le bouton pour en envoyer 70.",
@@ -370,19 +359,17 @@
   "page.jail_home": "Page d'accueil",
   "page.jail_jailed": "Bloqué 403 (en prison)",
   "page.jail_done": "/.env 8 fois → tout bloqué. Ensuite, page d'accueil depuis la même IP : <strong>{same}</strong> · depuis une autre IP : <strong>{other}</strong>",
-
   "page.log_h": "Journal du contrôle",
   "page.log_note": "Les {n} exemples lancés à l'avance et les requêtes que tu envoies s'affichent ici.",
   "page.col_result": "Résultat",
   "page.col_method": "Méthode",
   "page.col_url": "Adresse",
   "page.col_gate": "Porte qui a bloqué",
-
   "page.scan_h": "Analyse du code",
   "page.scan_note": "L'analyseur TRIBE a lu {files} fichiers du code TRIBE pour chercher des failles ({when}).",
   "page.scan_clean": "Aucune clé secrète dans le code · les fichiers déployés · git.",
   "page.places": "{n} endroits",
-
+  "page.reviewed": "{n} endroits relus et jugés sûrs par une personne ne comptent pas dans le score.",
   "page.use_h": "Mode d'emploi",
   "page.use_attach_h": "Installer le Bouclier sur un site",
   "page.use_attach_note": "Mets shield.js dans 블로그/cloudflare/ et entoure l'entrée du Worker. Il est installé en mode « blocage » sur les 12 sites TRIBE et le blog — il arrête les requêtes de piratage vers /api/* · /f/*.",

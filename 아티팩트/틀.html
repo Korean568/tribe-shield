@@ -186,6 +186,7 @@ th{text-align:start}.lv b{text-align:end}.copy{float:inline-end}
       <p class="note" id="sn"></p>
       <div class="score">__SCORE__<small>/100</small></div>
       <div id="lv"></div>
+      <p class="note" id="rv" style="margin-top:10px"></p>
       <p class="note" style="margin-top:14px" data-t="page.scan_clean"></p>
     </div>
     <div class="find" id="fd"></div>
@@ -378,6 +379,7 @@ const LV = [["위험", "r"], ["높음", "r"], ["보통", ""], ["참고", ""]];
 function drawScan() {
   const max = Math.max(1, ...LV.map(([g]) => COUNT[g] || 0));
   $("sn").textContent = t("page.scan_note", { files: "__FILES__", when: "__WHEN__" });
+  $("rv").textContent = __REVIEWED__ ? "✔ " + t("page.reviewed", { n: __REVIEWED__ }) : "";
   $("lv").innerHTML = LV.map(([g, c]) => `<div class="lv"><span>${esc(t(등급열쇠[g]))}</span><div class="bar"><i class="${c}" style="width:${((COUNT[g] || 0) / max) * 100}%"></i></div><b>${COUNT[g] || 0}</b></div>`).join("");
   $("fd").innerHTML = FIND.map((f) => {
     const 열 = "scan." + f.종류 + ".";

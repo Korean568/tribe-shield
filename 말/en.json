@@ -4,7 +4,6 @@
   "level.medium": "Medium",
   "level.info": "Info",
   "level.good": "Good",
-
   "key.anthropic": "Anthropic (Claude) API key",
   "key.openai": "OpenAI API key",
   "key.aws": "AWS key",
@@ -18,7 +17,6 @@
   "key.private_key": "Private key",
   "key.payment": "Payment key (Stripe · Toss)",
   "key.npm": "npm key",
-
   "scan.secret_in_code.title": "Secret key in the code",
   "scan.secret_in_code.why": "A {what} is written right in a code file. If this file goes up to GitHub or gets deployed, anyone can take it.",
   "scan.secret_in_code.fix": "Get a new key right now (and cancel the old one), and read it in code with process.env / env.",
@@ -98,7 +96,6 @@
   "scan.npm_vuln.why": "{name} ({severity}) — {via}",
   "scan.npm_vuln.fix": "You can fix it with npm audit fix.",
   "scan.npm_vuln.fix_wait": "Keep an eye on it until a new version comes out.",
-
   "scan.ui.no_folder": "Folder not found: {path}",
   "scan.ui.scanning": "Scanning: {path}",
   "scan.ui.verdict_critical": "Some things need fixing right away",
@@ -113,13 +110,17 @@
   "scan.ui.all": "All",
   "scan.ui.none": "Nothing found",
   "scan.ui.footer": "TRIBE Anti-Hacking Program — the code was only read. Secret keys show only their first 8 characters.",
-
+  "scan.ui.reviewed": "Checked by a person",
+  "scan.ui.reviewed_n": "{n} spots checked by a person are left out of the score (검사기/확인함.json)",
+  "scan.ui.reviewed_added": "Added {n} spots to the checked list: {file}",
+  "scan.ui.reviewed_none": "Found nothing to add in {file}",
+  "scan.ui.need_reason": "Write why it's fine with --reason \"…\"",
+  "scan.ui.reviewed_stale": "{n} spots on the checked list no longer show up — fixed or changed",
   "pc.sec.1": "① Windows security",
   "pc.sec.2": "② Open doors",
   "pc.sec.3": "③ Dev tool keys",
   "pc.sec.4": "④ Secrets lying around",
   "pc.sec.5": "⑤ TRIBE seen from outside",
-
   "pc.ui.ask": "🖥  May I scan this computer?\n\n  If this computer, where TRIBE is built, gets hacked, the Cloudflare · GitHub keys get stolen too. So I check:\n   ① Windows security — are antivirus · firewall · updates · screen lock on?\n   ② Open doors       — are there programs others on the same Wi-Fi can get into?\n   ③ Dev tool keys    — are the Cloudflare · GitHub · npm · SSH keys stored safely?\n   ④ Secrets lying around — I read files in {folders} to see if .env · API keys are lying around\n\n  ✔ Read only. Nothing gets changed, and nothing gets sent out.\n  ✔ Found keys show only their first 8 characters, and the report stays only on this computer (보고서/컴퓨터.html).\n  ✘ I don't look at browser passwords · photos · email.\n\n  If you say no, I won't look at the computer and will do an “outside check of the TRIBE sites” instead.",
   "pc.ui.default_folders": "Desktop · Documents · Downloads",
   "pc.ui.no_tty": "(This window can't ask, so I'll treat it as a no. To allow it, add --yes.)",
@@ -139,10 +140,8 @@
   "pc.ui.port_proc": "Port {port} · {proc}",
   "pc.ui.iframe_block": "iframe blocking",
   "pc.ui.sites": "{n} sites",
-
   "pc.name.node_debugger": "Node debugger",
   "pc.name.chrome_debugger": "Chrome debugger",
-
   "pc.not_windows.title": "This isn't Windows",
   "pc.not_windows.why": "This check is for Windows. On Mac · Linux, only ③ · ④ are checked.",
   "pc.win_unreadable.title": "Couldn't read Windows security",
@@ -208,12 +207,10 @@
   "pc.ssh_no_pass.why": "Anyone who takes just this one file can get straight into GitHub · servers.",
   "pc.ssh_no_pass.fix": "Add a password with ssh-keygen -p -f \"{path}\".",
   "pc.ssh_locked.title": "SSH key is locked with a password",
-
   "pc.file.env": ".env file",
   "pc.file.cert": "Key · certificate file",
   "pc.file.ssh": "SSH private key",
   "pc.file.cloud": "Cloud key file",
-
   "pc.env_in_git.title": ".env is in git",
   "pc.env_in_git.why": "A .env with keys is in git. Once pushed to GitHub, anyone can see it (and it stays in the history even if deleted).",
   "pc.env_in_git.fix": "Take it out with git rm --cached, add .env* to .gitignore — and get new versions of every key inside.",
@@ -233,7 +230,6 @@
   "pc.scanned.title": "Scanned {seen} files, read {read}",
   "pc.scanned.why": "Checked all the chosen folders.",
   "pc.scanned.why_stopped": "Hit the time · count limit (45 seconds · 300,000 files), so only part was checked.",
-
   "pc.leak.env": ".env (all the keys)",
   "pc.leak.git": ".git (the whole code history)",
   "pc.leak.git_config": ".git/config",
@@ -242,7 +238,6 @@
   "pc.leak.db_setup": "db-setup.mjs (database design)",
   "pc.leak.api_db": "api/_db.js (server code)",
   "pc.leak.dev_db": "dev.db (the entire database)",
-
   "pc.site_down.title": "Won't open",
   "pc.site_down.why": "Can't connect ({err})",
   "pc.headers_missing.title": "Security headers are missing",
@@ -259,7 +254,6 @@
   "pc.cors_open.fix": "Make a list of the addresses you allow.",
   "pc.outside_ok.title": "No leaking files · open CORS",
   "pc.outside_ok.why": ".env · .git · server code can't be seen from the internet.",
-
   "kind.blocked_ip": "Blocked IP",
   "kind.jailed_ip": "Jailed IP",
   "kind.bad_method": "Strange request method",
@@ -279,7 +273,6 @@
   "kind.too_large": "Body too big",
   "kind.too_many": "Too frequent",
   "kind.login_bruteforce": "Login guessing",
-
   "kind.blocked_ip.why": "This request came from an IP the admin blocked.",
   "kind.jailed_ip.why": "This IP sent attacks several times, so it's jailed for a while.",
   "kind.bad_method.why": "It's a request method TRIBE doesn't use (like TRACE · PROPFIND).",
@@ -299,7 +292,6 @@
   "kind.too_large.why": "The body is too big — it may be trying to slow the server down.",
   "kind.too_many.why": "One IP sent too many in 1 minute.",
   "kind.login_bruteforce.why": "Too many logins · sign-ups — looks like someone's guessing passwords.",
-
   "page.title": "TRIBE Shield",
   "page.lang": "Language",
   "page.sub": "A Cloudflare Worker shield that filters out hacking requests at the TRIBE site entrance through nine gates. The checkpoint below runs the real shield code (shield.js) right on this page.",
@@ -324,7 +316,6 @@
   "page.gate_n": "Gate {n} · {name}",
   "page.all_gates": "Passed all nine gates and goes on to the site",
   "page.pass_why": "Sends it back with security headers (nosniff · HSTS · frame-ancestors) added.",
-
   "page.st.0": "Jailed IP",
   "page.st.1": "Request method",
   "page.st.2": "Hacking tool",
@@ -334,7 +325,6 @@
   "page.st.6": "Other sites",
   "page.st.7": "Big body",
   "page.st.8": "Rate limit",
-
   "page.ex.env": "/.env",
   "page.ex.git": "Stealing .git",
   "page.ex.sqli": "SQL injection",
@@ -356,7 +346,6 @@
   "page.ex.upload": "20MB upload chunk",
   "page.ex.login_window": "Login window",
   "page.ex.cavebuild": "CaveBuild hub",
-
   "page.brute_h": "Password guessing",
   "page.brute_note": "If one IP sends 70 logins, the Shield accepts only up to <strong>60</strong> per 10 minutes and sends the rest back with 429.",
   "page.brute_hint": "Press the button to send 70.",
@@ -370,19 +359,17 @@
   "page.jail_home": "Home page",
   "page.jail_jailed": "Blocked 403 (jailed)",
   "page.jail_done": "/.env 8 times → all blocked. After that, home page from the same IP: <strong>{same}</strong> · home page from another IP: <strong>{other}</strong>",
-
   "page.log_h": "Checkpoint log",
   "page.log_note": "The {n} examples run ahead of time and the requests you send pile up here.",
   "page.col_result": "Result",
   "page.col_method": "Method",
   "page.col_url": "Address",
   "page.col_gate": "Caught at",
-
   "page.scan_h": "Code scan",
   "page.scan_note": "The TRIBE scanner read {files} files of TRIBE code and looked for holes ({when}).",
   "page.scan_clean": "No secret keys anywhere — not in the code, deploy files, or git.",
   "page.places": "{n} places",
-
+  "page.reviewed": "{n} spots that a person read and confirmed as safe are left out of the score.",
   "page.use_h": "How to use",
   "page.use_attach_h": "Attaching the Shield to a site",
   "page.use_attach_note": "Put shield.js in 블로그/cloudflare/ and wrap the Worker entrance. Right now it's attached to 12 TRIBE sites and the blog in “block” mode — it stops hacking requests to /api/* · /f/*.",

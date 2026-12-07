@@ -22,6 +22,7 @@ const 방패 = fs
 const 보고서 = JSON.parse(fs.readFileSync(path.join(뿌리, "보고서", "보고서.json"), "utf8"));
 const 묶음 = new Map();
 for (const f of 보고서.찾은것) {
+  if (f.확인) continue; // 사람이 확인한 것은 점수에서 뺐다 — 화면에는 몇 곳인지만
   const k = f.등급 + "|" + f.종류;
   if (!묶음.has(k)) 묶음.set(k, { 등급: f.등급, 종류: f.종류, 값: f.값 || {}, 고침: f.고침 || "fix", 수: 0, 위치: [] });
   const g = 묶음.get(k);
@@ -48,6 +49,7 @@ const 쪽 = 틀
   .replace("__COUNT__", () => 제이슨(보고서.셈))
   .replace("__LANGS__", () => 제이슨(사전들))
   .replaceAll("__SCORE__", String(보고서.점수))
+  .replaceAll("__REVIEWED__", String(보고서.확인수 || 0))
   .replaceAll("__FILES__", 파일수)
   .replaceAll("__WHEN__", 때);
 fs.writeFileSync(path.join(여기, "index.html"), 쪽);

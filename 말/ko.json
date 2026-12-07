@@ -4,7 +4,6 @@
   "level.medium": "보통",
   "level.info": "참고",
   "level.good": "좋음",
-
   "key.anthropic": "Anthropic(Claude) API 열쇠",
   "key.openai": "OpenAI API 열쇠",
   "key.aws": "AWS 열쇠",
@@ -18,7 +17,6 @@
   "key.private_key": "개인 열쇠(private key)",
   "key.payment": "결제 열쇠(Stripe · 토스)",
   "key.npm": "npm 열쇠",
-
   "scan.secret_in_code.title": "비밀 열쇠가 코드에",
   "scan.secret_in_code.why": "{what}가 코드 파일에 그대로 적혀 있어요. 이 파일이 GitHub · 배포에 올라가면 누구나 가져갈 수 있어요.",
   "scan.secret_in_code.fix": "열쇠를 지금 바로 새로 발급(옛 것 폐기)하고, 코드에서는 process.env / env 로 읽으세요.",
@@ -98,7 +96,6 @@
   "scan.npm_vuln.why": "{name} ({severity}) — {via}",
   "scan.npm_vuln.fix": "npm audit fix 로 고칠 수 있어요.",
   "scan.npm_vuln.fix_wait": "새 판이 나올 때까지 지켜보세요.",
-
   "scan.ui.no_folder": "폴더가 없어요: {path}",
   "scan.ui.scanning": "검사하는 중: {path}",
   "scan.ui.verdict_critical": "바로 고쳐야 할 것이 있어요",
@@ -113,13 +110,17 @@
   "scan.ui.all": "모두",
   "scan.ui.none": "찾은 것이 없어요",
   "scan.ui.footer": "TRIBE 해킹 방지 프로그램 — 코드는 읽기만 했어요. 비밀 열쇠는 앞 8글자만 보여요.",
-
+  "scan.ui.reviewed": "사람이 확인함",
+  "scan.ui.reviewed_n": "사람이 확인한 {n}곳은 점수에서 뺐어요 (검사기/확인함.json)",
+  "scan.ui.reviewed_added": "확인함 목록에 {n}곳을 넣었어요: {file}",
+  "scan.ui.reviewed_none": "{file} 에서 넣을 것을 못 찾았어요",
+  "scan.ui.need_reason": "왜 괜찮은지 --까닭 \"…\" 으로 적어 주세요",
+  "scan.ui.reviewed_stale": "확인함 목록에 있지만 이제 안 나오는 것 {n}곳 — 고쳐졌거나 바뀌었어요",
   "pc.sec.1": "① 윈도우 보안",
   "pc.sec.2": "② 열린 문",
   "pc.sec.3": "③ 개발 도구 열쇠",
   "pc.sec.4": "④ 굴러다니는 비밀",
   "pc.sec.5": "⑤ 바깥에서 본 TRIBE",
-
   "pc.ui.ask": "🖥  컴퓨터를 훑어도 될까요?\n\n  TRIBE 를 만드는 이 컴퓨터가 털리면 Cloudflare · GitHub 열쇠도 같이 털려요. 그래서 이걸 봐요:\n   ① 윈도우 보안 — 백신 · 방화벽 · 업데이트 · 화면 잠금이 켜져 있나\n   ② 열린 문     — 같은 와이파이의 남이 들어올 수 있는 프로그램이 있나\n   ③ 개발 도구 열쇠 — Cloudflare · GitHub · npm · SSH 열쇠가 안전하게 놓여 있나\n   ④ 굴러다니는 비밀 — {folders} 의 파일을 읽어서 .env · API 열쇠가 굴러다니나\n\n  ✔ 읽기만 해요. 아무것도 안 바꾸고, 아무것도 밖으로 안 보내요.\n  ✔ 찾은 열쇠는 앞 8글자만 보여 주고, 보고서는 이 컴퓨터(보고서/컴퓨터.html)에만 남아요.\n  ✘ 브라우저 비밀번호 · 사진 · 메일은 안 봐요.\n\n  거절하면 컴퓨터는 안 보고, 대신 「바깥에서 TRIBE 사이트 검사」를 해요.",
   "pc.ui.default_folders": "바탕화면 · 문서 · 다운로드",
   "pc.ui.no_tty": "(물어볼 수 없는 창이라 거절한 것으로 할게요. 허락하려면 --예 (또는 --yes) 를 붙여 주세요.)",
@@ -139,10 +140,8 @@
   "pc.ui.port_proc": "포트 {port} · {proc}",
   "pc.ui.iframe_block": "iframe 막기",
   "pc.ui.sites": "{n}곳",
-
   "pc.name.node_debugger": "Node 디버거",
   "pc.name.chrome_debugger": "크롬 디버거",
-
   "pc.not_windows.title": "윈도우가 아니에요",
   "pc.not_windows.why": "이 검사는 윈도우용이에요. 맥 · 리눅스는 ③ · ④ 만 봐요.",
   "pc.win_unreadable.title": "윈도우 보안을 못 읽었어요",
@@ -208,12 +207,10 @@
   "pc.ssh_no_pass.why": "이 파일 하나만 가져가면 GitHub · 서버에 바로 들어가요.",
   "pc.ssh_no_pass.fix": "ssh-keygen -p -f \"{path}\" 로 비밀번호를 거세요.",
   "pc.ssh_locked.title": "SSH 열쇠가 비밀번호로 잠겨 있어요",
-
   "pc.file.env": ".env 파일",
   "pc.file.cert": "열쇠 · 인증서 파일",
   "pc.file.ssh": "SSH 개인 열쇠",
   "pc.file.cloud": "클라우드 열쇠 파일",
-
   "pc.env_in_git.title": ".env 가 git 에 올라가 있어요",
   "pc.env_in_git.why": "열쇠가 든 .env 가 git 에 들어 있어요. GitHub 에 올리면 누구나 봐요 (지워도 기록에 남아요).",
   "pc.env_in_git.fix": "git rm --cached 로 빼고 .gitignore 에 .env* — 안의 열쇠는 모두 새로 발급하세요.",
@@ -233,7 +230,6 @@
   "pc.scanned.title": "파일 {seen}개를 훑고, {read}개를 읽었어요",
   "pc.scanned.why": "정해진 폴더를 다 봤어요.",
   "pc.scanned.why_stopped": "시간 · 개수 한도(45초 · 30만 개)에 걸려 일부만 봤어요.",
-
   "pc.leak.env": ".env (열쇠 전부)",
   "pc.leak.git": ".git (코드 기록 전부)",
   "pc.leak.git_config": ".git/config",
@@ -242,7 +238,6 @@
   "pc.leak.db_setup": "db-setup.mjs (창고 설계)",
   "pc.leak.api_db": "api/_db.js (서버 코드)",
   "pc.leak.dev_db": "dev.db (데이터베이스 통째로)",
-
   "pc.site_down.title": "열리지 않아요",
   "pc.site_down.why": "연결 안 됨 ({err})",
   "pc.headers_missing.title": "보안 머리글이 빠졌어요",
@@ -259,7 +254,6 @@
   "pc.cors_open.fix": "허용할 주소를 목록으로 정하세요.",
   "pc.outside_ok.title": "새는 파일 · 열린 CORS 가 없어요",
   "pc.outside_ok.why": ".env · .git · 서버 코드가 인터넷에 안 보여요.",
-
   "kind.blocked_ip": "막힌 IP",
   "kind.jailed_ip": "갇힌 IP",
   "kind.bad_method": "이상한 요청 방식",
@@ -279,7 +273,6 @@
   "kind.too_large": "너무 큰 몸통",
   "kind.too_many": "너무 잦음",
   "kind.login_bruteforce": "로그인 찍어보기",
-
   "kind.blocked_ip.why": "관리자가 막아 둔 IP 에서 온 요청이에요.",
   "kind.jailed_ip.why": "이 IP 가 공격을 여러 번 보내서 잠깐 가두었어요.",
   "kind.bad_method.why": "TRIBE 가 쓰지 않는 요청 방식이에요 (TRACE · PROPFIND 같은 것).",
@@ -299,7 +292,6 @@
   "kind.too_large.why": "몸통이 너무 커요 — 서버를 느리게 만들려는 것일 수 있어요.",
   "kind.too_many.why": "한 IP 가 1분에 너무 많이 보냈어요.",
   "kind.login_bruteforce.why": "로그인 · 가입을 너무 많이 했어요 — 비밀번호를 찍어 보는 것 같아요.",
-
   "page.title": "TRIBE 방패",
   "page.lang": "말",
   "page.sub": "TRIBE 사이트 입구에서 해킹 요청을 아홉 관문으로 걸러 내는 Cloudflare Worker 방패입니다. 아래 검문소는 진짜 방패 코드(shield.js)를 이 화면에서 그대로 돌립니다.",
@@ -324,7 +316,6 @@
   "page.gate_n": "{n}번 관문 · {name}",
   "page.all_gates": "아홉 관문을 모두 지나 사이트로 갑니다",
   "page.pass_why": "보안 머리글(nosniff · HSTS · frame-ancestors)을 붙여서 돌려보냅니다.",
-
   "page.st.0": "갇힌 IP",
   "page.st.1": "요청 방식",
   "page.st.2": "해킹 도구",
@@ -334,7 +325,6 @@
   "page.st.6": "남의 사이트",
   "page.st.7": "큰 몸통",
   "page.st.8": "횟수 제한",
-
   "page.ex.env": "/.env",
   "page.ex.git": ".git 훔치기",
   "page.ex.sqli": "SQL 주입",
@@ -356,7 +346,6 @@
   "page.ex.upload": "20MB 업로드 조각",
   "page.ex.login_window": "로그인 창문",
   "page.ex.cavebuild": "케이브빌드 허브",
-
   "page.brute_h": "비밀번호 찍어보기",
   "page.brute_note": "한 IP 가 로그인을 70번 보내면, 방패는 10분에 <strong>60번</strong>까지만 받고 나머지는 429 로 돌려보냅니다.",
   "page.brute_hint": "버튼을 누르면 70번 보내 봅니다.",
@@ -370,19 +359,17 @@
   "page.jail_home": "첫 화면",
   "page.jail_jailed": "막음 403 (갇힘)",
   "page.jail_done": "/.env 8번 → 모두 막음. 그 뒤 같은 IP 의 첫 화면: <strong>{same}</strong> · 다른 IP 의 첫 화면: <strong>{other}</strong>",
-
   "page.log_h": "검문 기록",
   "page.log_note": "미리 돌려 본 예 {n}가지와 직접 보낸 요청이 여기에 쌓입니다.",
   "page.col_result": "결과",
   "page.col_method": "방식",
   "page.col_url": "주소",
   "page.col_gate": "걸린 관문",
-
   "page.scan_h": "코드 검사",
   "page.scan_note": "TRIBE 검사기가 TRIBE 코드 {files}개 파일을 읽어 구멍을 찾았습니다 ({when}).",
   "page.scan_clean": "코드 · 배포 파일 · git 어디에도 비밀 열쇠는 없었습니다.",
   "page.places": "{n}곳",
-
+  "page.reviewed": "사람이 읽어 보고 괜찮다고 확인한 {n}곳은 점수에서 뺐습니다.",
   "page.use_h": "쓰는 법",
   "page.use_attach_h": "사이트에 방패 붙이기",
   "page.use_attach_note": "shield.js 를 블로그/cloudflare/ 에 두고, Worker 입구를 감쌉니다. 지금 TRIBE 12곳과 블로그에 「막기」로 붙어 있습니다 — /api/* · /f/* 로 오는 해킹 요청을 막습니다.",

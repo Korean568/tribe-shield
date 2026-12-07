@@ -4,7 +4,6 @@
   "level.medium": "Mittel",
   "level.info": "Info",
   "level.good": "Gut",
-
   "key.anthropic": "Anthropic(Claude)-API-Schlüssel",
   "key.openai": "OpenAI-API-Schlüssel",
   "key.aws": "AWS-Schlüssel",
@@ -18,7 +17,6 @@
   "key.private_key": "Privater Schlüssel (private key)",
   "key.payment": "Zahlungsschlüssel (Stripe · Toss)",
   "key.npm": "npm-Schlüssel",
-
   "scan.secret_in_code.title": "Geheimer Schlüssel im Code",
   "scan.secret_in_code.why": "{what} steht direkt in einer Code-Datei. Kommt die Datei auf GitHub oder online, kann ihn sich jeder nehmen.",
   "scan.secret_in_code.fix": "Lass den Schlüssel sofort neu ausstellen (den alten löschen) und lies ihn im Code über process.env / env.",
@@ -98,7 +96,6 @@
   "scan.npm_vuln.why": "{name} ({severity}) — {via}",
   "scan.npm_vuln.fix": "Lässt sich mit npm audit fix beheben.",
   "scan.npm_vuln.fix_wait": "Behalte es im Auge, bis eine neue Version rauskommt.",
-
   "scan.ui.no_folder": "Den Ordner gibt es nicht: {path}",
   "scan.ui.scanning": "Prüfe gerade: {path}",
   "scan.ui.verdict_critical": "Da ist etwas, das du sofort beheben solltest",
@@ -113,13 +110,17 @@
   "scan.ui.all": "Alle",
   "scan.ui.none": "Nichts gefunden",
   "scan.ui.footer": "TRIBE-Anti-Hacking-Programm — der Code wurde nur gelesen. Von geheimen Schlüsseln siehst du nur die ersten 8 Zeichen.",
-
+  "scan.ui.reviewed": "Von Mensch geprüft",
+  "scan.ui.reviewed_n": "{n} von Menschen geprüfte Stellen zählen nicht zur Punktzahl (검사기/확인함.json)",
+  "scan.ui.reviewed_added": "{n} Stellen zur Geprüft-Liste hinzugefügt: {file}",
+  "scan.ui.reviewed_none": "In {file} nichts zum Hinzufügen gefunden",
+  "scan.ui.need_reason": "Schreib mit --reason \"…\", warum es in Ordnung ist",
+  "scan.ui.reviewed_stale": "{n} Stellen auf der Geprüft-Liste tauchen nicht mehr auf — behoben oder geändert",
   "pc.sec.1": "① Windows-Sicherheit",
   "pc.sec.2": "② Offene Türen",
   "pc.sec.3": "③ Schlüssel von Dev-Tools",
   "pc.sec.4": "④ Herumliegende Geheimnisse",
   "pc.sec.5": "⑤ TRIBE von außen",
-
   "pc.ui.ask": "🖥  Darf ich deinen Computer durchsehen?\n\n  Wird dieser Computer, mit dem TRIBE gebaut wird, gehackt, sind auch die Cloudflare- · GitHub-Schlüssel weg. Deshalb schaue ich mir das an:\n   ① Windows-Sicherheit — sind Virenschutz · Firewall · Updates · Bildschirmsperre an?\n   ② Offene Türen     — gibt es Programme, in die Fremde im selben WLAN reinkommen?\n   ③ Schlüssel von Dev-Tools — liegen Cloudflare- · GitHub- · npm- · SSH-Schlüssel sicher?\n   ④ Herumliegende Geheimnisse — ich lese Dateien in {folders}: liegen .env · API-Schlüssel herum?\n\n  ✔ Ich lese nur. Ich ändere nichts und schicke nichts nach draußen.\n  ✔ Gefundene Schlüssel zeige ich nur mit den ersten 8 Zeichen, und der Bericht bleibt nur auf diesem Computer (보고서/컴퓨터.html).\n  ✘ Browser-Passwörter · Fotos · Mails schaue ich nicht an.\n\n  Sagst du nein, schaue ich den Computer nicht an und mache stattdessen einen „TRIBE-Seiten-Check von außen“.",
   "pc.ui.default_folders": "Desktop · Dokumente · Downloads",
   "pc.ui.no_tty": "(In diesem Fenster kann ich nicht fragen, also zählt das als Nein. Zum Erlauben häng --yes an.)",
@@ -139,10 +140,8 @@
   "pc.ui.port_proc": "Port {port} · {proc}",
   "pc.ui.iframe_block": "iframe-Sperre",
   "pc.ui.sites": "{n} Seiten",
-
   "pc.name.node_debugger": "Node-Debugger",
   "pc.name.chrome_debugger": "Chrome-Debugger",
-
   "pc.not_windows.title": "Das ist kein Windows",
   "pc.not_windows.why": "Dieser Check ist für Windows. Auf Mac · Linux werden nur ③ · ④ geprüft.",
   "pc.win_unreadable.title": "Windows-Sicherheit konnte nicht gelesen werden",
@@ -208,12 +207,10 @@
   "pc.ssh_no_pass.why": "Wer nur diese eine Datei mitnimmt, kommt direkt auf GitHub · Server.",
   "pc.ssh_no_pass.fix": "Setz mit ssh-keygen -p -f \"{path}\" ein Passwort.",
   "pc.ssh_locked.title": "SSH-Schlüssel ist mit Passwort gesichert",
-
   "pc.file.env": ".env-Datei",
   "pc.file.cert": "Schlüssel- · Zertifikatsdatei",
   "pc.file.ssh": "Privater SSH-Schlüssel",
   "pc.file.cloud": "Cloud-Schlüsseldatei",
-
   "pc.env_in_git.title": ".env ist in git",
   "pc.env_in_git.why": "Eine .env mit Schlüsseln ist in git. Lädst du es auf GitHub hoch, sieht es jeder (auch gelöscht bleibt es im Verlauf).",
   "pc.env_in_git.fix": "Mit git rm --cached rausnehmen und .env* in .gitignore — alle Schlüssel darin neu ausstellen lassen.",
@@ -233,7 +230,6 @@
   "pc.scanned.title": "{seen} Dateien durchgesehen, {read} gelesen",
   "pc.scanned.why": "Alle festgelegten Ordner wurden durchgesehen.",
   "pc.scanned.why_stopped": "Wegen Zeit- · Mengenlimit (45 Sekunden · 300.000 Dateien) nur einen Teil durchgesehen.",
-
   "pc.leak.env": ".env (alle Schlüssel)",
   "pc.leak.git": ".git (die ganze Code-Geschichte)",
   "pc.leak.git_config": ".git/config",
@@ -242,7 +238,6 @@
   "pc.leak.db_setup": "db-setup.mjs (Datenbank-Bauplan)",
   "pc.leak.api_db": "api/_db.js (Server-Code)",
   "pc.leak.dev_db": "dev.db (die ganze Datenbank)",
-
   "pc.site_down.title": "Lässt sich nicht öffnen",
   "pc.site_down.why": "Keine Verbindung ({err})",
   "pc.headers_missing.title": "Sicherheits-Header fehlen",
@@ -259,7 +254,6 @@
   "pc.cors_open.fix": "Leg eine Liste mit erlaubten Adressen fest.",
   "pc.outside_ok.title": "Keine undichten Dateien · kein offenes CORS",
   "pc.outside_ok.why": ".env · .git · Server-Code sind im Internet nicht zu sehen.",
-
   "kind.blocked_ip": "Gesperrte IP",
   "kind.jailed_ip": "Eingesperrte IP",
   "kind.bad_method": "Komische Anfrageart",
@@ -279,7 +273,6 @@
   "kind.too_large": "Zu großer Inhalt",
   "kind.too_many": "Zu oft",
   "kind.login_bruteforce": "Login-Raten",
-
   "kind.blocked_ip.why": "Die Anfrage kommt von einer IP, die der Admin gesperrt hat.",
   "kind.jailed_ip.why": "Diese IP hat mehrmals angegriffen und ist deshalb kurz eingesperrt.",
   "kind.bad_method.why": "Diese Anfrageart benutzt TRIBE nicht (z. B. TRACE · PROPFIND).",
@@ -299,7 +292,6 @@
   "kind.too_large.why": "Der Inhalt ist zu groß — vielleicht soll der Server lahmgelegt werden.",
   "kind.too_many.why": "Eine IP hat in 1 Minute zu viel geschickt.",
   "kind.login_bruteforce.why": "Zu viele Logins · Registrierungen — sieht aus, als würde jemand Passwörter raten.",
-
   "page.title": "TRIBE-Schild",
   "page.lang": "Sprache",
   "page.sub": "Ein Cloudflare-Worker-Schild, der am Eingang der TRIBE-Seiten Hacking-Anfragen durch neun Tore filtert. Der Checkpoint unten führt den echten Schild-Code (shield.js) direkt auf dieser Seite aus.",
@@ -324,7 +316,6 @@
   "page.gate_n": "Tor {n} · {name}",
   "page.all_gates": "Alle neun Tore passiert — weiter zur Seite",
   "page.pass_why": "Wird mit Sicherheits-Headern (nosniff · HSTS · frame-ancestors) zurückgeschickt.",
-
   "page.st.0": "Eingesperrte IP",
   "page.st.1": "Anfrageart",
   "page.st.2": "Hacking-Tool",
@@ -334,7 +325,6 @@
   "page.st.6": "Fremde Seite",
   "page.st.7": "Großer Inhalt",
   "page.st.8": "Limit",
-
   "page.ex.env": "/.env",
   "page.ex.git": ".git klauen",
   "page.ex.sqli": "SQL-Injection",
@@ -356,7 +346,6 @@
   "page.ex.upload": "20-MB-Upload-Stück",
   "page.ex.login_window": "Login-Fenster",
   "page.ex.cavebuild": "Cavebuild-Hub",
-
   "page.brute_h": "Passwort-Raten",
   "page.brute_note": "Schickt eine IP 70 Logins, nimmt der Schild in 10 Minuten nur <strong>60</strong> an und schickt den Rest mit 429 zurück.",
   "page.brute_hint": "Drück den Knopf, dann werden 70 geschickt.",
@@ -370,19 +359,17 @@
   "page.jail_home": "Startseite",
   "page.jail_jailed": "Geblockt 403 (eingesperrt)",
   "page.jail_done": "/.env 8 Mal → alles geblockt. Danach Startseite von derselben IP: <strong>{same}</strong> · von einer anderen IP: <strong>{other}</strong>",
-
   "page.log_h": "Checkpoint-Protokoll",
   "page.log_note": "Hier sammeln sich {n} vorab getestete Beispiele und deine eigenen Anfragen.",
   "page.col_result": "Ergebnis",
   "page.col_method": "Art",
   "page.col_url": "Adresse",
   "page.col_gate": "Tor",
-
   "page.scan_h": "Code-Check",
   "page.scan_note": "Der TRIBE-Checker hat {files} Dateien des TRIBE-Codes gelesen und nach Lücken gesucht ({when}).",
   "page.scan_clean": "Weder im Code noch in Deploy-Dateien noch in git gab es geheime Schlüssel.",
   "page.places": "{n} Stellen",
-
+  "page.reviewed": "{n} Stellen, die ein Mensch gelesen und als sicher bestätigt hat, zählen nicht zur Punktzahl.",
   "page.use_h": "So benutzt du es",
   "page.use_attach_h": "Schild an eine Seite anbringen",
   "page.use_attach_note": "Leg shield.js in 블로그/cloudflare/ und wickle den Worker-Eingang damit ein. Gerade hängt er an 12 TRIBE-Seiten und am Blog im Modus „blockieren“ (막기) — er stoppt Hacking-Anfragen an /api/* · /f/*.",

@@ -18,6 +18,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { execSync } from "node:child_process";
+import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
 import { 열쇠꼴, 가려 } from "./열쇠꼴.mjs";
 import { 말정하기, 옮기개, 등급열쇠 } from "../말/말.mjs";
@@ -26,6 +27,20 @@ const 여기 = path.dirname(fileURLToPath(import.meta.url));
 const 프로그램 = path.resolve(여기, "..");
 const 인자 = process.argv.slice(2);
 const t = 옮기개(말정하기(인자)); // --lang 은 여기서 빠진다
+/** 값이 붙는 옵션을 꺼낸다 (--확인함 games3d/home.js 처럼) */
+function 꺼내기(...이름들) {
+  const i = 인자.findIndex((a) => 이름들.includes(a));
+  if (i < 0) return "";
+  const v = 인자[i + 1] || "";
+  인자.splice(i, 2);
+  return v;
+}
+const 확인넣기 = {
+  파일: 꺼내기("--확인함", "--reviewed").split(path.sep).join("/"),
+  종류: 꺼내기("--종류", "--kind"),
+  까닭: 꺼내기("--까닭", "--reason"),
+  누가: 꺼내기("--누가", "--by"),
+};
 const npm도 = 인자.includes("--npm");
 const 폴더들 = 인자.filter((a) => !a.startsWith("--"));
 const 대상들 = (폴더들.length ? 폴더들 : [path.resolve(프로그램, "..", "블로그")]).map((p) => path.resolve(p));
@@ -298,39 +313,82 @@ for (const 뿌리 of 대상들) {
   if (npm도) npm검사(뿌리);
 }
 
+/* ───────────────────────── 사람이 확인함 ───────────────────────── */
+/**
+ * 검사기/확인함.json — 사람이 읽어 보고 「괜찮다」고 한 것. 점수에서 빼고 따로 보여 준다.
+ * 줄 번호가 아니라 그 줄의 글(조각)로 맞춘다. 줄이 옮겨져도 그대로 맞고, 같은 파일에 새로 생긴 것은 다시 걸린다.
+ *   node 검사기/scan.mjs --확인함 games3d/home.js --까닭 "사람 글은 GB.esc 로 escape" [--종류 xss_innerhtml] [--누가 이름]
+ */
+const 확인파일 = path.join(여기, "확인함.json");
+const 확인목록 = fs.existsSync(확인파일) ? JSON.parse(fs.readFileSync(확인파일, "utf8")) : [];
+const 지문 = (f) => createHash("sha1").update(f.종류 + "\n" + (f.조각 || "")).digest("hex").slice(0, 12);
+const 파일만 = (위치) => 위치.replace(/:\d+$/, "");
+const 맞는확인 = (f) => 확인목록.find((e) => e.대상 === f.대상 && e.종류 === f.종류 && e.파일 === 파일만(f.위치) && (!e.조각 || e.조각.includes(지문(f))));
+
+if (확인넣기.파일) {
+  if (!확인넣기.까닭) {
+    console.log("\n⚠️ ", t("scan.ui.need_reason"));
+    process.exit(1);
+  }
+  const 넣을것 = 찾은것.filter((f) => 파일만(f.위치) === 확인넣기.파일 && (!확인넣기.종류 || f.종류 === 확인넣기.종류) && !맞는확인(f));
+  const 묶음 = {};
+  for (const f of 넣을것) (묶음[f.대상 + "|" + f.종류] ||= []).push(f);
+  for (const 들 of Object.values(묶음)) {
+    const 있던 = 확인목록.find((e) => e.대상 === 들[0].대상 && e.종류 === 들[0].종류 && e.파일 === 확인넣기.파일 && e.조각);
+    const 지문들 = 들.map(지문);
+    if (있던) 있던.조각 = [...new Set([...있던.조각, ...지문들])];
+    else 확인목록.push({ 대상: 들[0].대상, 종류: 들[0].종류, 파일: 확인넣기.파일, 조각: 지문들, 까닭: 확인넣기.까닭, 누가: 확인넣기.누가 || "", 때: new Date().toISOString().slice(0, 10) });
+  }
+  fs.writeFileSync(확인파일, JSON.stringify(확인목록, null, 2) + "\n");
+  console.log("\n✔ ", 넣을것.length ? t("scan.ui.reviewed_added", { n: 넣을것.length, file: 확인넣기.파일 }) : t("scan.ui.reviewed_none", { file: 확인넣기.파일 }));
+}
+
+for (const f of 찾은것) {
+  const e = 맞는확인(f);
+  if (e) f.확인 = { 까닭: e.까닭, 누가: e.누가, 때: e.때 };
+}
+// 목록에 있는데 이제 안 나오는 것 (고쳐졌거나 줄이 바뀜) — 지금 검사한 대상 것만 센다
+const 검사한대상 = new Set(대상들.map((d) => path.basename(d)));
+const 안나옴 = 확인목록.filter((e) => 검사한대상.has(e.대상)).reduce((n, e) => n + (e.조각 ? e.조각.filter((c) => ![...찾은것].some((f) => f.확인 && f.대상 === e.대상 && 파일만(f.위치) === e.파일 && 지문(f) === c)).length : 0), 0);
+const 확인한것 = 찾은것.filter((f) => f.확인);
+const 남은것 = 찾은것.filter((f) => !f.확인);
+
 /* ───────────────────────── 보고서 ───────────────────────── */
 
 const 순서 = ["위험", "높음", "보통", "참고"];
-찾은것.sort((a, b) => 순서.indexOf(a.등급) - 순서.indexOf(b.등급) || a.위치.localeCompare(b.위치));
-const 셈 = Object.fromEntries(순서.map((g) => [g, 찾은것.filter((f) => f.등급 === g).length]));
-// 같은 종류는 3번까지만 깎는다 (한 가지 버릇이 수십 곳에 있어도 점수가 0 이 되지 않게)
+찾은것.sort((a, b) => !!a.확인 - !!b.확인 || 순서.indexOf(a.등급) - 순서.indexOf(b.등급) || a.위치.localeCompare(b.위치));
+남은것.sort((a, b) => 순서.indexOf(a.등급) - 순서.indexOf(b.등급) || a.위치.localeCompare(b.위치));
+const 셈 = Object.fromEntries(순서.map((g) => [g, 남은것.filter((f) => f.등급 === g).length]));
+// 같은 종류는 3번까지만 깎는다 (한 가지 버릇이 수십 곳에 있어도 점수가 0 이 되지 않게). 사람이 확인한 것은 안 깎는다
 const 깎은수 = {};
-const 점수 = Math.max(0, 100 - 찾은것.reduce((s, f) => ((깎은수[f.종류] = (깎은수[f.종류] || 0) + 1) <= 3 ? s + 등급[f.등급].점 : s), 0));
+const 점수 = Math.max(0, 100 - 남은것.reduce((s, f) => ((깎은수[f.종류] = (깎은수[f.종류] || 0) + 1) <= 3 ? s + 등급[f.등급].점 : s), 0));
 const 판정 = 셈.위험 ? "🚨 " + t("scan.ui.verdict_critical") : 셈.높음 ? "⚠️ " + t("scan.ui.verdict_high") : "✅ " + t("scan.ui.verdict_ok");
 const 초 = ((Date.now() - 시작) / 1000).toFixed(1);
 
 console.log(`\n${판정}  — ${t("scan.ui.summary", { score: 점수, files: 본파일, sec: 초 })}`);
 console.log(순서.map((g) => `${등급[g].표} ${등이름(g)} ${셈[g]}`).join("   "));
 const 종류별 = {};
-for (const f of 찾은것) (종류별[f.등급 + "|" + f.종류] ||= []).push(f);
+for (const f of 남은것) (종류별[f.등급 + "|" + f.종류] ||= []).push(f);
 for (const [k, 들] of Object.entries(종류별)) {
   const [등] = k.split("|");
   console.log(`\n${등급[등].표} ${들[0].제목} (${들.length})`);
   for (const f of 들.slice(0, 6)) console.log(`   ${f.위치}${f.조각 ? "  ·  " + f.조각.slice(0, 90) : ""}`);
   if (들.length > 6) console.log("   " + t("scan.ui.more", { n: 들.length - 6 }));
 }
+if (확인한것.length) console.log("\n✔ " + t("scan.ui.reviewed_n", { n: 확인한것.length }));
+if (안나옴) console.log("ℹ️  " + t("scan.ui.reviewed_stale", { n: 안나옴 }));
 
 const 보고서폴더 = path.join(프로그램, "보고서");
 fs.mkdirSync(보고서폴더, { recursive: true });
 const 때 = new Date();
-fs.writeFileSync(path.join(보고서폴더, "보고서.json"), JSON.stringify({ 때: 때.toISOString(), 말: t.말, 대상: 대상들.map((d) => path.basename(d)), 파일수: 본파일, 점수, 셈, 찾은것 }, null, 2));
+fs.writeFileSync(path.join(보고서폴더, "보고서.json"), JSON.stringify({ 때: 때.toISOString(), 말: t.말, 대상: 대상들.map((d) => path.basename(d)), 파일수: 본파일, 점수, 셈, 확인수: 확인한것.length, 찾은것 }, null, 2));
 
 const 이스 = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const 줄들html = 찾은것
   .map(
-    (f) => `<tr data-g="${f.등급}"><td><span class="tag" style="--c:${등급[f.등급].색}">${등급[f.등급].표} ${이스(등이름(f.등급))}</span></td>
+    (f) => `<tr data-g="${f.확인 ? "확인" : f.등급}"${f.확인 ? ' class="ok"' : ""}><td><span class="tag" style="--c:${f.확인 ? "#8b98a5" : 등급[f.등급].색}">${f.확인 ? "✔ " + 이스(t("scan.ui.reviewed")) : 등급[f.등급].표 + " " + 이스(등이름(f.등급))}</span></td>
 <td><b>${이스(f.제목)}</b><div class="loc">${이스(f.대상)} · ${이스(f.위치)}</div>${f.조각 ? `<pre dir="ltr">${이스(f.조각)}</pre>` : ""}</td>
-<td>${이스(f.설명)}</td><td class="fix">${이스(f.고치기)}</td></tr>`,
+<td>${이스(f.설명)}</td><td class="fix">${f.확인 ? `✔ ${이스(f.확인.까닭)}<div class="loc">${이스([f.확인.누가, f.확인.때].filter(Boolean).join(" · "))}</div>` : 이스(f.고치기)}</td></tr>`,
   )
   .join("\n");
 const html = `<!doctype html><html lang="${t.말}" dir="${t.rtl ? "rtl" : "ltr"}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -348,12 +406,12 @@ td{vertical-align:top;padding:12px 10px;border-bottom:1px solid #1d2633;text-ali
 .tag{border:1px solid var(--c);color:var(--c);border-radius:999px;padding:2px 10px;font-size:12px}
 .loc{color:#7cc4ff;font-family:ui-monospace,Consolas,monospace;font-size:12px;word-break:break-all;direction:ltr;unicode-bidi:isolate}
 pre{margin:6px 0 0;background:#0d1117;border:1px solid #1d2633;border-radius:8px;padding:6px 8px;white-space:pre-wrap;word-break:break-all;font-size:12px;color:#c9d1d9;text-align:left}
-.fix{color:#9be9a8}footer{color:#6e7b88;text-align:center;padding:24px}
+.fix{color:#9be9a8}tr.ok{opacity:.6}footer{color:#6e7b88;text-align:center;padding:24px}
 </style></head><body>
 <header><h1>🔍 ${이스(t("scan.ui.report_title"))}</h1><div class="sub">${이스(때.toLocaleString(t.지역))} · ${이스(대상들.map((d) => path.basename(d)).join(", "))} · ${이스(t("scan.ui.files", { n: 본파일 }))} · ${이스(판정)}</div></header>
 <div class="cards"><div class="card score"><div>${이스(t("scan.ui.score"))}</div><div class="n">${점수}<small>/100</small></div></div>
 ${순서.map((g) => `<div class="card"><div>${등급[g].표} ${이스(등이름(g))}</div><div class="n" style="color:${등급[g].색}">${셈[g]}</div></div>`).join("")}</div>
-<div class="bar"><button class="on" data-f="">${이스(t("scan.ui.all"))}</button>${순서.map((g) => `<button data-f="${g}">${등급[g].표} ${이스(등이름(g))}</button>`).join("")}</div>
+<div class="bar"><button class="on" data-f="">${이스(t("scan.ui.all"))}</button>${순서.map((g) => `<button data-f="${g}">${등급[g].표} ${이스(등이름(g))}</button>`).join("")}${확인한것.length ? `<button data-f="확인">✔ ${이스(t("scan.ui.reviewed"))} ${확인한것.length}</button>` : ""}</div>
 <main><table><tbody>${줄들html || `<tr><td colspan="4">${이스(t("scan.ui.none"))} 🎉</td></tr>`}</tbody></table></main>
 <footer>🛡 ${이스(t("scan.ui.footer"))}</footer>
 <script>document.querySelectorAll("button").forEach(b=>b.onclick=()=>{document.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));document.querySelectorAll("tr[data-g]").forEach(r=>r.style.display=!b.dataset.f||r.dataset.g===b.dataset.f?"":"none")})</script>

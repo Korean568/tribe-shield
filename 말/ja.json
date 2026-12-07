@@ -4,7 +4,6 @@
   "level.medium": "中",
   "level.info": "参考",
   "level.good": "良好",
-
   "key.anthropic": "Anthropic(Claude) API キー",
   "key.openai": "OpenAI API キー",
   "key.aws": "AWS キー",
@@ -18,7 +17,6 @@
   "key.private_key": "秘密鍵(private key)",
   "key.payment": "決済キー(Stripe · Toss)",
   "key.npm": "npm キー",
-
   "scan.secret_in_code.title": "秘密のキーがコードに",
   "scan.secret_in_code.why": "{what} がコードファイルにそのまま書かれています。このファイルが GitHub や公開先に上がると、誰でも持っていけます。",
   "scan.secret_in_code.fix": "今すぐキーを新しく発行し(古いものは無効に)、コードでは process.env / env で読みましょう。",
@@ -98,7 +96,6 @@
   "scan.npm_vuln.why": "{name} ({severity}) — {via}",
   "scan.npm_vuln.fix": "npm audit fix で直せます。",
   "scan.npm_vuln.fix_wait": "新しい版が出るまで様子を見ましょう。",
-
   "scan.ui.no_folder": "フォルダーがありません: {path}",
   "scan.ui.scanning": "検査中: {path}",
   "scan.ui.verdict_critical": "すぐ直すべきものがあります",
@@ -113,13 +110,17 @@
   "scan.ui.all": "すべて",
   "scan.ui.none": "見つかったものはありません",
   "scan.ui.footer": "TRIBE ハッキング防止プログラム — コードは読んだだけです。秘密のキーは最初の 8 文字だけ表示します。",
-
+  "scan.ui.reviewed": "人が確認済み",
+  "scan.ui.reviewed_n": "人が確認した {n} か所は点数から外しました (검사기/확인함.json)",
+  "scan.ui.reviewed_added": "確認済みリストに {n} か所を入れました: {file}",
+  "scan.ui.reviewed_none": "{file} に入れるものが見つかりませんでした",
+  "scan.ui.need_reason": "なぜ大丈夫なのかを --reason \"…\" で書いてください",
+  "scan.ui.reviewed_stale": "確認済みリストにあるのに出てこなくなったもの {n} か所 — 直ったか変わりました",
   "pc.sec.1": "① Windows のセキュリティ",
   "pc.sec.2": "② 開いているドア",
   "pc.sec.3": "③ 開発ツールのキー",
   "pc.sec.4": "④ 散らばっている秘密",
   "pc.sec.5": "⑤ 外から見た TRIBE",
-
   "pc.ui.ask": "🖥  このパソコンを調べてもいいですか?\n\n  TRIBE を作っているこのパソコンが乗っ取られると、Cloudflare · GitHub のキーも一緒に盗まれます。だからこれを見ます:\n   ① Windows のセキュリティ — ウイルス対策 · ファイアウォール · 更新 · 画面ロックがオンか\n   ② 開いているドア         — 同じ Wi-Fi の他人が入れるプログラムがないか\n   ③ 開発ツールのキー       — Cloudflare · GitHub · npm · SSH のキーが安全に置かれているか\n   ④ 散らばっている秘密     — {folders} のファイルを読んで、.env · API キーが散らばっていないか\n\n  ✔ 読むだけです。何も変えず、何も外に送りません。\n  ✔ 見つけたキーは最初の 8 文字だけ表示し、レポートはこのパソコン(보고서/컴퓨터.html)だけに残ります。\n  ✘ ブラウザーのパスワード · 写真 · メールは見ません。\n\n  断ると、パソコンは見ずに、代わりに「外から TRIBE サイトを検査」します。",
   "pc.ui.default_folders": "デスクトップ · ドキュメント · ダウンロード",
   "pc.ui.no_tty": "(質問できないウィンドウなので、断ったことにします。許可するには --yes を付けてください。)",
@@ -139,10 +140,8 @@
   "pc.ui.port_proc": "ポート {port} · {proc}",
   "pc.ui.iframe_block": "iframe ブロック",
   "pc.ui.sites": "{n} か所",
-
   "pc.name.node_debugger": "Node デバッガー",
   "pc.name.chrome_debugger": "Chrome デバッガー",
-
   "pc.not_windows.title": "Windows ではありません",
   "pc.not_windows.why": "この検査は Windows 用です。Mac · Linux では ③ · ④ だけ見ます。",
   "pc.win_unreadable.title": "Windows のセキュリティを読めませんでした",
@@ -208,12 +207,10 @@
   "pc.ssh_no_pass.why": "このファイル 1 つを持っていかれるだけで、GitHub · サーバーにすぐ入られます。",
   "pc.ssh_no_pass.fix": "ssh-keygen -p -f \"{path}\" でパスワードをかけましょう。",
   "pc.ssh_locked.title": "SSH キーはパスワードでロックされています",
-
   "pc.file.env": ".env ファイル",
   "pc.file.cert": "キー · 証明書ファイル",
   "pc.file.ssh": "SSH 秘密鍵",
   "pc.file.cloud": "クラウドのキーファイル",
-
   "pc.env_in_git.title": ".env が git に入っています",
   "pc.env_in_git.why": "キーが入った .env が git に入っています。GitHub に上げると誰でも見られます(消しても履歴に残ります)。",
   "pc.env_in_git.fix": "git rm --cached で外して .gitignore に .env* — 中のキーはすべて新しく発行しましょう。",
@@ -233,7 +230,6 @@
   "pc.scanned.title": "ファイル {seen} 個を調べ、{read} 個を読みました",
   "pc.scanned.why": "決められたフォルダーを全部見ました。",
   "pc.scanned.why_stopped": "時間 · 個数の上限(45 秒 · 30 万個)にかかって、一部だけ見ました。",
-
   "pc.leak.env": ".env (キー全部)",
   "pc.leak.git": ".git (コードの履歴全部)",
   "pc.leak.git_config": ".git/config",
@@ -242,7 +238,6 @@
   "pc.leak.db_setup": "db-setup.mjs (データベースの設計)",
   "pc.leak.api_db": "api/_db.js (サーバーのコード)",
   "pc.leak.dev_db": "dev.db (データベースまるごと)",
-
   "pc.site_down.title": "開きません",
   "pc.site_down.why": "つながりません ({err})",
   "pc.headers_missing.title": "セキュリティヘッダーが抜けています",
@@ -259,7 +254,6 @@
   "pc.cors_open.fix": "許可するアドレスをリストで決めましょう。",
   "pc.outside_ok.title": "漏れているファイル · 開いた CORS はありません",
   "pc.outside_ok.why": ".env · .git · サーバーのコードはインターネットから見えません。",
-
   "kind.blocked_ip": "ブロックされた IP",
   "kind.jailed_ip": "閉じ込められた IP",
   "kind.bad_method": "おかしなリクエスト方式",
@@ -279,7 +273,6 @@
   "kind.too_large": "大きすぎる本文",
   "kind.too_many": "多すぎる回数",
   "kind.login_bruteforce": "ログイン総当たり",
-
   "kind.blocked_ip.why": "管理者がブロックした IP からのリクエストです。",
   "kind.jailed_ip.why": "この IP が何度も攻撃を送ってきたので、しばらく閉じ込めました。",
   "kind.bad_method.why": "TRIBE が使わないリクエスト方式です (TRACE · PROPFIND など)。",
@@ -299,7 +292,6 @@
   "kind.too_large.why": "本文が大きすぎます — サーバーを遅くしようとしているのかもしれません。",
   "kind.too_many.why": "1 つの IP が 1 分間に送りすぎました。",
   "kind.login_bruteforce.why": "ログイン · 登録が多すぎます — パスワードを総当たりしているようです。",
-
   "page.title": "TRIBE シールド",
   "page.lang": "言語",
   "page.sub": "TRIBE サイトの入口で、ハッキングのリクエストを 9 つの関門でふるい落とす Cloudflare Worker のシールドです。下の検問所は、本物のシールドのコード(shield.js)をこの画面でそのまま動かします。",
@@ -324,7 +316,6 @@
   "page.gate_n": "第 {n} 関門 · {name}",
   "page.all_gates": "9 つの関門をすべて通ってサイトへ行きます",
   "page.pass_why": "セキュリティヘッダー(nosniff · HSTS · frame-ancestors)を付けて返します。",
-
   "page.st.0": "閉じ込めた IP",
   "page.st.1": "リクエスト方式",
   "page.st.2": "ハッキングツール",
@@ -334,7 +325,6 @@
   "page.st.6": "他人のサイト",
   "page.st.7": "大きな本文",
   "page.st.8": "回数制限",
-
   "page.ex.env": "/.env",
   "page.ex.git": ".git を盗む",
   "page.ex.sqli": "SQL インジェクション",
@@ -356,7 +346,6 @@
   "page.ex.upload": "20MB のアップロード片",
   "page.ex.login_window": "ログインウィンドウ",
   "page.ex.cavebuild": "ケイブビルド ハブ",
-
   "page.brute_h": "パスワード総当たり",
   "page.brute_note": "1 つの IP がログインを 70 回送ると、シールドは 10 分で <strong>60 回</strong>まで受け付け、残りは 429 で返します。",
   "page.brute_hint": "ボタンを押すと 70 回送ってみます。",
@@ -370,19 +359,17 @@
   "page.jail_home": "トップページ",
   "page.jail_jailed": "ブロック 403 (閉じ込め)",
   "page.jail_done": "/.env 8 回 → すべてブロック。その後、同じ IP のトップページ: <strong>{same}</strong> · 別の IP のトップページ: <strong>{other}</strong>",
-
   "page.log_h": "検問の記録",
   "page.log_note": "先に動かしてみた例 {n} 個と、自分で送ったリクエストがここにたまります。",
   "page.col_result": "結果",
   "page.col_method": "方式",
   "page.col_url": "アドレス",
   "page.col_gate": "かかった関門",
-
   "page.scan_h": "コード検査",
   "page.scan_note": "TRIBE 検査機が TRIBE のコード {files} 個のファイルを読んで、穴を探しました ({when})。",
   "page.scan_clean": "コード · 公開ファイル · git のどこにも秘密のキーはありませんでした。",
   "page.places": "{n} か所",
-
+  "page.reviewed": "人が読んで大丈夫と確認した {n} か所は点数から外しました。",
   "page.use_h": "使い方",
   "page.use_attach_h": "サイトにシールドを付ける",
   "page.use_attach_note": "shield.js を 블로그/cloudflare/ に置き、Worker の入口を包みます。今は TRIBE 12 か所とブログに「ブロック」モードで付いています — /api/* · /f/* へのハッキング要求を止めます。",

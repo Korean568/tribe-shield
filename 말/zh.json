@@ -4,7 +4,6 @@
   "level.medium": "中",
   "level.info": "参考",
   "level.good": "良好",
-
   "key.anthropic": "Anthropic(Claude) API 密钥",
   "key.openai": "OpenAI API 密钥",
   "key.aws": "AWS 密钥",
@@ -18,7 +17,6 @@
   "key.private_key": "私钥(private key)",
   "key.payment": "支付密钥（Stripe · Toss）",
   "key.npm": "npm 密钥",
-
   "scan.secret_in_code.title": "代码里有密钥",
   "scan.secret_in_code.why": "{what}直接写在代码文件里。这个文件一旦传到 GitHub 或部署上线，谁都能拿走。",
   "scan.secret_in_code.fix": "马上重新申请密钥（作废旧的），代码里改用 process.env / env 读取。",
@@ -98,7 +96,6 @@
   "scan.npm_vuln.why": "{name} ({severity}) — {via}",
   "scan.npm_vuln.fix": "可以用 npm audit fix 修复。",
   "scan.npm_vuln.fix_wait": "先关注着，等新版本出来。",
-
   "scan.ui.no_folder": "找不到文件夹：{path}",
   "scan.ui.scanning": "正在检查：{path}",
   "scan.ui.verdict_critical": "有必须马上修的问题",
@@ -113,13 +110,17 @@
   "scan.ui.all": "全部",
   "scan.ui.none": "什么也没找到",
   "scan.ui.footer": "TRIBE 防黑客程序——只读取了代码。密钥只显示前 8 个字符。",
-
+  "scan.ui.reviewed": "已人工确认",
+  "scan.ui.reviewed_n": "已人工确认的 {n} 处不计入分数（검사기/확인함.json）",
+  "scan.ui.reviewed_added": "已把 {n} 处加入确认列表：{file}",
+  "scan.ui.reviewed_none": "在 {file} 里没找到可加入的",
+  "scan.ui.need_reason": "请用 --reason \"…\" 写明为什么没问题",
+  "scan.ui.reviewed_stale": "确认列表里有 {n} 处已不再出现——已修好或已改动",
   "pc.sec.1": "① Windows 安全",
   "pc.sec.2": "② 敞开的门",
   "pc.sec.3": "③ 开发工具密钥",
   "pc.sec.4": "④ 乱放的机密",
   "pc.sec.5": "⑤ 从外面看 TRIBE",
-
   "pc.ui.ask": "🖥  可以检查一下这台电脑吗？\n\n  如果用来做 TRIBE 的这台电脑被攻破，Cloudflare · GitHub 密钥也会一起被偷。所以要看这些：\n   ① Windows 安全 — 杀毒 · 防火墙 · 更新 · 屏幕锁定有没有打开\n   ② 敞开的门     — 有没有同一 Wi-Fi 下的别人能连进来的程序\n   ③ 开发工具密钥 — Cloudflare · GitHub · npm · SSH 密钥有没有安全存放\n   ④ 乱放的机密 — 读取 {folders} 里的文件，看有没有乱放的 .env · API 密钥\n\n  ✔ 只读取。什么都不改，什么都不往外发。\n  ✔ 找到的密钥只显示前 8 个字符，报告只留在这台电脑上（보고서/컴퓨터.html）。\n  ✘ 不看浏览器密码 · 照片 · 邮件。\n\n  如果拒绝，就不看电脑，改为做「从外面检查 TRIBE 网站」。",
   "pc.ui.default_folders": "桌面 · 文档 · 下载",
   "pc.ui.no_tty": "（这个窗口没法提问，所以当作拒绝。如果同意，请加上 --yes。）",
@@ -139,10 +140,8 @@
   "pc.ui.port_proc": "端口 {port} · {proc}",
   "pc.ui.iframe_block": "禁止 iframe 嵌入",
   "pc.ui.sites": "{n} 个",
-
   "pc.name.node_debugger": "Node 调试器",
   "pc.name.chrome_debugger": "Chrome 调试器",
-
   "pc.not_windows.title": "不是 Windows",
   "pc.not_windows.why": "这项检查是给 Windows 用的。Mac · Linux 只看 ③ · ④。",
   "pc.win_unreadable.title": "读不到 Windows 安全信息",
@@ -208,12 +207,10 @@
   "pc.ssh_no_pass.why": "只要拿走这一个文件，就能直接进入 GitHub · 服务器。",
   "pc.ssh_no_pass.fix": "用 ssh-keygen -p -f \"{path}\" 设置密码。",
   "pc.ssh_locked.title": "SSH 密钥已用密码锁住",
-
   "pc.file.env": ".env 文件",
   "pc.file.cert": "密钥 · 证书文件",
   "pc.file.ssh": "SSH 私钥",
   "pc.file.cloud": "云服务密钥文件",
-
   "pc.env_in_git.title": ".env 已提交到 git",
   "pc.env_in_git.why": "装着密钥的 .env 在 git 里。传到 GitHub 后谁都能看到（删掉了也会留在历史记录里）。",
   "pc.env_in_git.fix": "用 git rm --cached 移出，在 .gitignore 里加 .env*——里面的密钥全部重新申请。",
@@ -233,7 +230,6 @@
   "pc.scanned.title": "扫过 {seen} 个文件，读取了 {read} 个",
   "pc.scanned.why": "指定的文件夹都看完了。",
   "pc.scanned.why_stopped": "碰到时间 · 数量上限（45 秒 · 30 万个），只看了一部分。",
-
   "pc.leak.env": ".env（全部密钥）",
   "pc.leak.git": ".git（全部代码历史）",
   "pc.leak.git_config": ".git/config",
@@ -242,7 +238,6 @@
   "pc.leak.db_setup": "db-setup.mjs（数据库设计）",
   "pc.leak.api_db": "api/_db.js（服务器代码）",
   "pc.leak.dev_db": "dev.db（整个数据库）",
-
   "pc.site_down.title": "打不开",
   "pc.site_down.why": "连接失败 ({err})",
   "pc.headers_missing.title": "缺少安全标头",
@@ -259,7 +254,6 @@
   "pc.cors_open.fix": "把允许的地址列成清单。",
   "pc.outside_ok.title": "没有泄露的文件 · 开放的 CORS",
   "pc.outside_ok.why": ".env · .git · 服务器代码在互联网上看不到。",
-
   "kind.blocked_ip": "被封的 IP",
   "kind.jailed_ip": "被关的 IP",
   "kind.bad_method": "奇怪的请求方式",
@@ -279,7 +273,6 @@
   "kind.too_large": "请求体太大",
   "kind.too_many": "太频繁",
   "kind.login_bruteforce": "暴力猜登录",
-
   "kind.blocked_ip.why": "请求来自管理员封禁的 IP。",
   "kind.jailed_ip.why": "这个 IP 发了好几次攻击，暂时把它关起来了。",
   "kind.bad_method.why": "这是 TRIBE 不用的请求方式（像 TRACE · PROPFIND 这些）。",
@@ -299,7 +292,6 @@
   "kind.too_large.why": "请求体太大了——可能是想拖慢服务器。",
   "kind.too_many.why": "一个 IP 在 1 分钟内发了太多请求。",
   "kind.login_bruteforce.why": "登录 · 注册次数太多——好像在暴力猜密码。",
-
   "page.title": "TRIBE 盾牌",
   "page.lang": "语言",
   "page.sub": "这是一个 Cloudflare Worker 盾牌，在 TRIBE 网站入口用九道关卡过滤黑客请求。下面的检查站会在这个页面上直接运行真正的盾牌代码(shield.js)。",
@@ -324,7 +316,6 @@
   "page.gate_n": "第 {n} 道关卡 · {name}",
   "page.all_gates": "通过全部九道关卡，进入网站",
   "page.pass_why": "加上安全标头（nosniff · HSTS · frame-ancestors）后返回。",
-
   "page.st.0": "被关的 IP",
   "page.st.1": "请求方式",
   "page.st.2": "黑客工具",
@@ -334,7 +325,6 @@
   "page.st.6": "别人的网站",
   "page.st.7": "过大请求体",
   "page.st.8": "次数限制",
-
   "page.ex.env": "/.env",
   "page.ex.git": "偷 .git",
   "page.ex.sqli": "SQL 注入",
@@ -356,7 +346,6 @@
   "page.ex.upload": "20MB 上传分块",
   "page.ex.login_window": "登录窗口",
   "page.ex.cavebuild": "CaveBuild 中心",
-
   "page.brute_h": "暴力猜密码",
   "page.brute_note": "一个 IP 发了 70 次登录时，盾牌在 10 分钟内最多只接收 <strong>60 次</strong>，其余的用 429 退回。",
   "page.brute_hint": "按下按钮就会发送 70 次。",
@@ -370,19 +359,17 @@
   "page.jail_home": "首页",
   "page.jail_jailed": "拦截 403（被关）",
   "page.jail_done": "/.env 8 次 → 全部拦截。之后同一 IP 打开首页：<strong>{same}</strong> · 其他 IP 打开首页：<strong>{other}</strong>",
-
   "page.log_h": "检查记录",
   "page.log_note": "预先跑过的 {n} 个例子和你亲自发送的请求都会记录在这里。",
   "page.col_result": "结果",
   "page.col_method": "方式",
   "page.col_url": "地址",
   "page.col_gate": "拦下的关卡",
-
   "page.scan_h": "代码检查",
   "page.scan_note": "TRIBE 检查器读取了 TRIBE 代码的 {files} 个文件来找漏洞（{when}）。",
   "page.scan_clean": "代码 · 部署文件 · git 里都没有密钥。",
   "page.places": "{n} 处",
-
+  "page.reviewed": "有 {n} 处经人工阅读确认没问题，不计入分数。",
   "page.use_h": "用法",
   "page.use_attach_h": "给网站装上盾牌",
   "page.use_attach_note": "把 shield.js 放在 블로그/cloudflare/ 里，把 Worker 入口包起来。现在 TRIBE 的 12 个网站和博客都以「拦截」模式装着——会拦下发往 /api/* · /f/* 的黑客请求。",
