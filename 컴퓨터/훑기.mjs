@@ -111,9 +111,11 @@ function 윈도우보안() {
   else if (o.def && o.def.rt) 적기("좋음", 묶음, "av_on", "", { names: "Microsoft Defender" });
   else 적기("위험", 묶음, "av_off");
   // Bitdefender 같은 다른 백신이 돌면 윈도우가 Defender 를 쉬게(passive) 한다 — 그때 Defender 사전이 오래된 건 괜찮다
-  const 다른백신 = 켜진백신.some((a) => !/defender/i.test(a.이름));
-  const 디펜더가주인 = o.def && !다른백신 && !/passive|수동|disabled|sxs/i.test(String(o.def.mode || ""));
-  if (디펜더가주인 && o.def.sig > 7) 적기("보통", 묶음, "av_old_signatures", "", { days: o.def.sig });
+  // (「Bitdefender」 에도 defender 가 들어 있다 — 그래서 Windows · Microsoft Defender 만 Defender 로 본다)
+  const 다른백신 = 켜진백신.some((a) => !/(windows|microsoft)\s*defender/i.test(a.이름));
+  const 디펜더가주인 = o.def && o.def.on !== false && !다른백신 && !/passive|수동|disabled|sxs|not running/i.test(String(o.def.mode || ""));
+  // 65535 는 「모름」(한 번도 안 받음 · 꺼짐) — 날짜로 보지 않는다
+  if (디펜더가주인 && o.def.sig > 7 && o.def.sig < 65535) 적기("보통", 묶음, "av_old_signatures", "", { days: o.def.sig });
 
   // 방화벽
   const 꺼진벽 = (o.fw || []).filter((f) => !f.e).map((f) => f.n);
