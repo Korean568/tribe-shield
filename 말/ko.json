@@ -393,5 +393,22 @@
   "alert.updated": "이슈를 고쳤어요: {url}",
   "alert.kept": "그대로예요 — 이미 열린 이슈: {url}",
   "alert.closed": "다 고쳐져서 이슈를 닫았어요: {url}",
-  "alert.ok": "큰 구멍이 안 보여요"
+  "alert.ok": "큰 구멍이 안 보여요",
+  "gate.title": "TRIBE 방패",
+  "gate.sub": "TRIBE 에 들어가기 전에 이 브라우저를 잠깐 살펴봐요.",
+  "gate.check": "해커가 아닙니다",
+  "gate.checking": "살펴보는 중…",
+  "gate.c_attack": "공격 기록",
+  "gate.c_tool": "해킹 도구",
+  "gate.c_spoof": "꾸민 브라우저",
+  "gate.c_hidden": "숨은 길 (Tor · 데이터센터)",
+  "gate.ok": "통과! 들어가요.",
+  "gate.slow_title": "다른 방법으로 확인할게요. 조금 더 오래 걸려요.",
+  "gate.slow_why": "이 접속에서 평소와 다른 점이 보여서, 다른 방법으로 확인할게요. 그대로 기다려 주세요.",
+  "gate.slow_wait": "확인하는 중… {pct}%",
+  "gate.other": "다른 방법으로 확인",
+  "gate.deny": "이 접속에서 공격 기록이나 해킹 도구가 보여서 들어갈 수 없어요.",
+  "gate.deny_help": "잘못된 것 같으면 운영자에게 이 사건 번호를 알려 주세요:",
+  "gate.error": "확인 서버에 닿지 않아요. 이번에는 그냥 들어가요.",
+  "gate.privacy": "브라우저 정보만 봐요. 파일 · 개인 정보는 안 봐요."
 }

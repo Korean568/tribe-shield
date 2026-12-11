@@ -393,5 +393,22 @@
   "alert.updated": "已更新 Issue：{url}",
   "alert.kept": "没有变化 — Issue 已打开：{url}",
   "alert.closed": "全部修复，已关闭 Issue：{url}",
-  "alert.ok": "没有发现严重漏洞"
+  "alert.ok": "没有发现严重漏洞",
+  "gate.title": "TRIBE 盾牌",
+  "gate.sub": "进入 TRIBE 之前，我们会快速检查一下这个浏览器。",
+  "gate.check": "我不是黑客",
+  "gate.checking": "检查中…",
+  "gate.c_attack": "攻击记录",
+  "gate.c_tool": "黑客工具",
+  "gate.c_spoof": "伪装的浏览器",
+  "gate.c_hidden": "隐藏线路（Tor·数据中心）",
+  "gate.ok": "通过！正在进入。",
+  "gate.slow_title": "我们换一种方式确认，需要稍长一点时间。",
+  "gate.slow_why": "这个连接看起来有些异常，所以换一种方式确认。请稍候。",
+  "gate.slow_wait": "确认中… {pct}%",
+  "gate.other": "换一种方式确认",
+  "gate.deny": "在这个连接上发现了攻击记录或黑客工具，因此无法进入。",
+  "gate.deny_help": "如果您认为这是误判，请把这个事件编号告诉管理员：",
+  "gate.error": "无法连接检查服务器。这次先让您进入。",
+  "gate.privacy": "只查看浏览器信息，不查看文件或个人信息。"
 }

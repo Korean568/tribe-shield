@@ -393,5 +393,22 @@
   "alert.updated": "Issue mise à jour : {url}",
   "alert.kept": "Aucun changement — issue déjà ouverte : {url}",
   "alert.closed": "Tout est corrigé, issue fermée : {url}",
-  "alert.ok": "Aucune faille grave"
+  "alert.ok": "Aucune faille grave",
+  "gate.title": "Bouclier TRIBE",
+  "gate.sub": "Avant d’entrer sur TRIBE, nous jetons un rapide coup d’œil à ce navigateur.",
+  "gate.check": "Je ne suis pas un pirate",
+  "gate.checking": "Vérification…",
+  "gate.c_attack": "Historique d’attaques",
+  "gate.c_tool": "Outils de piratage",
+  "gate.c_spoof": "Navigateur déguisé",
+  "gate.c_hidden": "Chemin caché (Tor · centre de données)",
+  "gate.ok": "Validé ! On entre.",
+  "gate.slow_title": "Nous vérifions autrement. Cela prend un peu plus de temps.",
+  "gate.slow_why": "Cette connexion semble un peu inhabituelle, nous vérifions donc autrement. Veuillez patienter.",
+  "gate.slow_wait": "Vérification… {pct} %",
+  "gate.other": "Vérifier autrement",
+  "gate.deny": "Un historique d’attaques ou des outils de piratage ont été détectés sur cette connexion : l’accès est refusé.",
+  "gate.deny_help": "Si vous pensez qu’il s’agit d’une erreur, donnez ce numéro d’incident à l’administrateur :",
+  "gate.error": "Impossible de joindre le serveur de vérification. Vous pouvez entrer cette fois.",
+  "gate.privacy": "Seules les infos du navigateur sont vérifiées. Ni fichiers ni données personnelles."
 }

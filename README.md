@@ -117,6 +117,33 @@ export default 감싸기({ fetch(…) { … }, async scheduled(…) { … } }, {
 
 ---
 
+## ☑ 해커가 아닙니다
+
+TRIBE 에 처음 들어오면 「☐ 해커가 아닙니다」 체크박스가 떠요. 누르면 브라우저와 접속으로 보이는 것만 몇 초 살펴봐요 (파일 · 개인 정보는 안 봐요).
+
+| 살피는 것 | 수상하면 |
+|---|---|
+| ① 공격 기록 — 방패에 막힌 적이 있나 | 1~2번: 다른 방법 · 3번 넘게 / 갇힘: 거절 |
+| ② 해킹 도구 — sqlmap · curl · 자동 조종 이름표 | 해킹 도구: 거절 · 그 밖: 다른 방법 |
+| ③ 꾸민 브라우저 — 이름표와 머리글 · webdriver · 머리 없는 브라우저 | 다른 방법 |
+| ④ 숨은 길 — Tor · 데이터센터 망 | 다른 방법 |
+
+- 통과하면 방패가 서명한 **증표**를 받아요(보통 30일). 다음부터는 아무것도 안 떠요.
+- **다른 방법**은 오래 걸리는 계산 문제(작업 증명)예요. 사람은 기다리면 되지만, 봇을 수천 개 돌리는 해커에게는 비싸요. 이렇게 받은 증표는 하루만 가요. 누구나 「다른 방법으로 확인」을 눌러 이 길로 갈 수 있어요.
+- 말: TRIBE 에서 고른 말(`tribe.<사이트>.lang` · `geulbeot.lang`) → 브라우저 말 → 9개 말에 없으면 영어.
+- iframe 안에서는 안 떠요 (바깥 페이지가 이미 했어요).
+
+붙이기 — 페이지 `<head>` 에 한 줄:
+
+```html
+<script src="/shield-gate.js" data-issuer="https://tribeblog.pages.dev" data-site="tribetv"></script>
+```
+
+- `방패/gate.js` 를 `shield-gate.js` 로 올려요. 고칠 때는 `방패/gate.src.js` 를 고치고 `npm run gate` 로 다시 만들어요.
+- 증표는 방패가 줘요: `GET /api/_shield/challenge` → `POST /api/_shield/pass`. 서명 열쇠는 `SHIELD_PASS_KEY` 이고, 없으면 `SHIELD_PROXY_KEY` 를 써요. 둘 다 없으면 창구가 꺼지고, 화면은 막지 않고 들여보내요.
+- **진짜 막기는 서버에서 해요.** `SHIELD_REQUIRE_PASS=1` 이면 `/api` 쓰기(POST · PUT · PATCH · DELETE)에 증표(`x-tribe-pass`)가 있어야 해요. 화면 체크박스는 해커가 건너뛸 수 있지만, 증표 없이는 글을 못 써요. 봇 · 웹훅 창구는 `증표면제` 로 빼요.
+- gate.js 는 같은 사이트로 가는 `fetch` 에 증표를 붙여요. 방패가 「증표 없음 · 공격」으로 막으면 증표를 버리고 체크박스를 다시 띄워요.
+
 ## 🔍 TRIBE 검사기
 
 ```powershell

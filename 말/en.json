@@ -393,5 +393,22 @@
   "alert.updated": "Updated the issue: {url}",
   "alert.kept": "No change — issue already open: {url}",
   "alert.closed": "Everything is fixed, closed the issue: {url}",
-  "alert.ok": "No serious holes"
+  "alert.ok": "No serious holes",
+  "gate.title": "TRIBE Shield",
+  "gate.sub": "Before you enter TRIBE, we take a quick look at this browser.",
+  "gate.check": "I'm not a hacker",
+  "gate.checking": "Checking…",
+  "gate.c_attack": "Attack record",
+  "gate.c_tool": "Hacking tools",
+  "gate.c_spoof": "Disguised browser",
+  "gate.c_hidden": "Hidden route (Tor · data center)",
+  "gate.ok": "Passed! Going in.",
+  "gate.slow_title": "We'll check another way. It takes a little longer.",
+  "gate.slow_why": "This connection looks a bit unusual, so we'll check another way. Please wait.",
+  "gate.slow_wait": "Checking… {pct}%",
+  "gate.other": "Check another way",
+  "gate.deny": "We saw an attack record or hacking tools on this connection, so you can't enter.",
+  "gate.deny_help": "If you think this is a mistake, give the site admin this incident number:",
+  "gate.error": "Can't reach the check server. Letting you in this time.",
+  "gate.privacy": "Only browser info is checked. No files or personal data."
 }

@@ -393,5 +393,22 @@
   "alert.updated": "Issue atualizada: {url}",
   "alert.kept": "Sem mudanças — issue já aberta: {url}",
   "alert.closed": "Tudo corrigido, issue fechada: {url}",
-  "alert.ok": "Nenhuma falha grave"
+  "alert.ok": "Nenhuma falha grave",
+  "gate.title": "Escudo TRIBE",
+  "gate.sub": "Antes de entrar no TRIBE, damos uma olhada rápida neste navegador.",
+  "gate.check": "Não sou um hacker",
+  "gate.checking": "Verificando…",
+  "gate.c_attack": "Histórico de ataques",
+  "gate.c_tool": "Ferramentas de invasão",
+  "gate.c_spoof": "Navegador disfarçado",
+  "gate.c_hidden": "Caminho oculto (Tor · data center)",
+  "gate.ok": "Aprovado! Entrando.",
+  "gate.slow_title": "Vamos verificar de outro jeito. Demora um pouco mais.",
+  "gate.slow_why": "Esta conexão parece um pouco incomum, então vamos verificar de outro jeito. Aguarde.",
+  "gate.slow_wait": "Verificando… {pct}%",
+  "gate.other": "Verificar de outro jeito",
+  "gate.deny": "Vimos histórico de ataques ou ferramentas de invasão nesta conexão, por isso não é possível entrar.",
+  "gate.deny_help": "Se achar que é um engano, informe este número de incidente ao administrador:",
+  "gate.error": "Não foi possível alcançar o servidor de verificação. Desta vez você pode entrar.",
+  "gate.privacy": "Só vemos informações do navegador. Nada de arquivos ou dados pessoais."
 }

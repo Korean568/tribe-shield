@@ -63,6 +63,8 @@ export const 기본설정 = {
   },
   /** 나가는 답에 보안 머리글을 붙일지 */
   보안머리글: true,
+  /** SHIELD_REQUIRE_PASS 를 켜도 증표 없이 되는 /api 쓰기 (정규식) — 예: 봇 · 웹훅 받는 곳 */
+  증표면제: [],
   /** 다른 사이트가 우리 화면을 <iframe> 으로 못 띄우게 (TRIBE 끼리는 된다) */
   틀막기: true,
 };
@@ -310,15 +312,15 @@ function 누적(ip, 설정, 지금) {
  */
 export const 말들 = ["ko", "en", "ja", "zh", "fr", "de", "ru", "pt", "ar"];
 const 말 = {
-  ko: { 제목: "TRIBE 방패가 이 요청을 막았어요", 공격: "해킹 시도처럼 보이는 요청이에요.", 잦음: "요청이 너무 잦아요. 조금 뒤에 다시 해 주세요.", 큼: "보낸 내용이 너무 커요.", 갇힘: "공격이 여러 번 보여서 잠깐 막았어요. 조금 뒤에 다시 해 주세요.", 도움: "잘못 막힌 것 같으면 운영자에게 사건 번호를 알려 주세요.", 번호: "사건 번호", 처음: "처음으로" },
-  en: { 제목: "TRIBE Shield blocked this request", 공격: "This request looks like a hacking attempt.", 잦음: "Too many requests. Please try again in a moment.", 큼: "What you sent is too large.", 갇힘: "We saw several attacks from your connection, so it is blocked for a while. Please try again later.", 도움: "If you think this is a mistake, send the incident number to the site admin.", 번호: "Incident number", 처음: "Back to home" },
-  ja: { 제목: "TRIBE シールドがこのリクエストをブロックしました", 공격: "ハッキングの試みのようなリクエストです。", 잦음: "リクエストが多すぎます。少し待ってからもう一度お試しください。", 큼: "送信された内容が大きすぎます。", 갇힘: "攻撃が何度も見られたため、しばらくブロックしています。後でもう一度お試しください。", 도움: "誤ってブロックされたと思う場合は、管理者にインシデント番号をお知らせください。", 번호: "インシデント番号", 처음: "トップへ戻る" },
-  zh: { 제목: "TRIBE 盾牌拦截了此请求", 공격: "此请求看起来像是黑客攻击。", 잦음: "请求过于频繁，请稍后再试。", 큼: "发送的内容太大了。", 갇힘: "检测到多次攻击，已暂时封锁。请稍后再试。", 도움: "如果您认为这是误拦截，请将事件编号告知管理员。", 번호: "事件编号", 처음: "返回首页" },
-  fr: { 제목: "Le bouclier TRIBE a bloqué cette requête", 공격: "Cette requête ressemble à une tentative de piratage.", 잦음: "Trop de requêtes. Veuillez réessayer dans un instant.", 큼: "Le contenu envoyé est trop volumineux.", 갇힘: "Plusieurs attaques ont été détectées, l’accès est donc bloqué pour un moment. Veuillez réessayer plus tard.", 도움: "Si vous pensez qu’il s’agit d’une erreur, communiquez le numéro d’incident à l’administrateur.", 번호: "Numéro d’incident", 처음: "Retour à l’accueil" },
-  de: { 제목: "Der TRIBE-Schild hat diese Anfrage blockiert", 공격: "Diese Anfrage sieht nach einem Hackerangriff aus.", 잦음: "Zu viele Anfragen. Bitte versuchen Sie es gleich noch einmal.", 큼: "Der gesendete Inhalt ist zu groß.", 갇힘: "Es wurden mehrere Angriffe erkannt, daher ist der Zugang vorübergehend gesperrt. Bitte versuchen Sie es später erneut.", 도움: "Wenn Sie glauben, dass dies ein Fehler ist, nennen Sie dem Administrator die Vorfallsnummer.", 번호: "Vorfallsnummer", 처음: "Zur Startseite" },
-  ru: { 제목: "Щит TRIBE заблокировал этот запрос", 공격: "Этот запрос похож на попытку взлома.", 잦음: "Слишком много запросов. Попробуйте ещё раз чуть позже.", 큼: "Отправленные данные слишком большие.", 갇힘: "Мы заметили несколько атак, поэтому доступ временно заблокирован. Попробуйте позже.", 도움: "Если вы считаете, что это ошибка, сообщите номер инцидента администратору.", 번호: "Номер инцидента", 처음: "На главную" },
-  pt: { 제목: "O escudo TRIBE bloqueou esta solicitação", 공격: "Esta solicitação parece uma tentativa de invasão.", 잦음: "Muitas solicitações. Tente novamente em instantes.", 큼: "O conteúdo enviado é grande demais.", 갇힘: "Detectamos vários ataques, então o acesso foi bloqueado por um tempo. Tente novamente mais tarde.", 도움: "Se achar que foi um engano, informe o número do incidente ao administrador.", 번호: "Número do incidente", 처음: "Voltar ao início" },
-  ar: { 제목: "حظر درع TRIBE هذا الطلب", 공격: "يبدو هذا الطلب كمحاولة اختراق.", 잦음: "طلبات كثيرة جدًا. يُرجى المحاولة مرة أخرى بعد قليل.", 큼: "المحتوى المُرسَل كبير جدًا.", 갇힘: "رصدنا عدة هجمات، لذلك تم الحظر مؤقتًا. يُرجى المحاولة لاحقًا.", 도움: "إذا كنت تعتقد أن هذا خطأ، فأرسل رقم الحادثة إلى مسؤول الموقع.", 번호: "رقم الحادثة", 처음: "العودة إلى الصفحة الرئيسية" },
+  ko: { 제목: "TRIBE 방패가 이 요청을 막았어요", 공격: "해킹 시도처럼 보이는 요청이에요.", 잦음: "요청이 너무 잦아요. 조금 뒤에 다시 해 주세요.", 큼: "보낸 내용이 너무 커요.", 갇힘: "공격이 여러 번 보여서 잠깐 막았어요. 조금 뒤에 다시 해 주세요.", 증표: "「해커가 아닙니다」 확인이 필요해요. 화면을 새로 고쳐 주세요.", 도움: "잘못 막힌 것 같으면 운영자에게 사건 번호를 알려 주세요.", 번호: "사건 번호", 처음: "처음으로" },
+  en: { 제목: "TRIBE Shield blocked this request", 공격: "This request looks like a hacking attempt.", 잦음: "Too many requests. Please try again in a moment.", 큼: "What you sent is too large.", 갇힘: "We saw several attacks from your connection, so it is blocked for a while. Please try again later.", 증표: "Please confirm “I'm not a hacker” first. Reload the page.", 도움: "If you think this is a mistake, send the incident number to the site admin.", 번호: "Incident number", 처음: "Back to home" },
+  ja: { 제목: "TRIBE シールドがこのリクエストをブロックしました", 공격: "ハッキングの試みのようなリクエストです。", 잦음: "リクエストが多すぎます。少し待ってからもう一度お試しください。", 큼: "送信された内容が大きすぎます。", 갇힘: "攻撃が何度も見られたため、しばらくブロックしています。後でもう一度お試しください。", 증표: "「ハッカーではありません」の確認が必要です。ページを再読み込みしてください。", 도움: "誤ってブロックされたと思う場合は、管理者にインシデント番号をお知らせください。", 번호: "インシデント番号", 처음: "トップへ戻る" },
+  zh: { 제목: "TRIBE 盾牌拦截了此请求", 공격: "此请求看起来像是黑客攻击。", 잦음: "请求过于频繁，请稍后再试。", 큼: "发送的内容太大了。", 갇힘: "检测到多次攻击，已暂时封锁。请稍后再试。", 증표: "需要先确认「我不是黑客」。请刷新页面。", 도움: "如果您认为这是误拦截，请将事件编号告知管理员。", 번호: "事件编号", 처음: "返回首页" },
+  fr: { 제목: "Le bouclier TRIBE a bloqué cette requête", 공격: "Cette requête ressemble à une tentative de piratage.", 잦음: "Trop de requêtes. Veuillez réessayer dans un instant.", 큼: "Le contenu envoyé est trop volumineux.", 갇힘: "Plusieurs attaques ont été détectées, l’accès est donc bloqué pour un moment. Veuillez réessayer plus tard.", 증표: "Veuillez d’abord confirmer « Je ne suis pas un pirate ». Rechargez la page.", 도움: "Si vous pensez qu’il s’agit d’une erreur, communiquez le numéro d’incident à l’administrateur.", 번호: "Numéro d’incident", 처음: "Retour à l’accueil" },
+  de: { 제목: "Der TRIBE-Schild hat diese Anfrage blockiert", 공격: "Diese Anfrage sieht nach einem Hackerangriff aus.", 잦음: "Zu viele Anfragen. Bitte versuchen Sie es gleich noch einmal.", 큼: "Der gesendete Inhalt ist zu groß.", 갇힘: "Es wurden mehrere Angriffe erkannt, daher ist der Zugang vorübergehend gesperrt. Bitte versuchen Sie es später erneut.", 증표: "Bitte bestätigen Sie zuerst „Ich bin kein Hacker“. Laden Sie die Seite neu.", 도움: "Wenn Sie glauben, dass dies ein Fehler ist, nennen Sie dem Administrator die Vorfallsnummer.", 번호: "Vorfallsnummer", 처음: "Zur Startseite" },
+  ru: { 제목: "Щит TRIBE заблокировал этот запрос", 공격: "Этот запрос похож на попытку взлома.", 잦음: "Слишком много запросов. Попробуйте ещё раз чуть позже.", 큼: "Отправленные данные слишком большие.", 갇힘: "Мы заметили несколько атак, поэтому доступ временно заблокирован. Попробуйте позже.", 증표: "Сначала подтвердите «Я не хакер». Обновите страницу.", 도움: "Если вы считаете, что это ошибка, сообщите номер инцидента администратору.", 번호: "Номер инцидента", 처음: "На главную" },
+  pt: { 제목: "O escudo TRIBE bloqueou esta solicitação", 공격: "Esta solicitação parece uma tentativa de invasão.", 잦음: "Muitas solicitações. Tente novamente em instantes.", 큼: "O conteúdo enviado é grande demais.", 갇힘: "Detectamos vários ataques, então o acesso foi bloqueado por um tempo. Tente novamente mais tarde.", 증표: "Confirme primeiro “Não sou um hacker”. Recarregue a página.", 도움: "Se achar que foi um engano, informe o número do incidente ao administrador.", 번호: "Número do incidente", 처음: "Voltar ao início" },
+  ar: { 제목: "حظر درع TRIBE هذا الطلب", 공격: "يبدو هذا الطلب كمحاولة اختراق.", 잦음: "طلبات كثيرة جدًا. يُرجى المحاولة مرة أخرى بعد قليل.", 큼: "المحتوى المُرسَل كبير جدًا.", 갇힘: "رصدنا عدة هجمات، لذلك تم الحظر مؤقتًا. يُرجى المحاولة لاحقًا.", 증표: "يُرجى تأكيد «لست مخترقًا» أولًا. أعد تحميل الصفحة.", 도움: "إذا كنت تعتقد أن هذا خطأ، فأرسل رقم الحادثة إلى مسؤول الموقع.", 번호: "رقم الحادثة", 처음: "العودة إلى الصفحة الرئيسية" },
 };
 
 /**
@@ -350,12 +352,12 @@ function 막는답(request, 걸린것, 번호) {
   const u = new URL(request.url);
   const 고른말 = 말고르기(request);
   const m = 말[고른말];
-  const 까닭 = /IP$/.test(걸린것.종류) ? m.갇힘 : 걸린것.상태 === 429 ? m.잦음 : 걸린것.상태 === 413 ? m.큼 : m.공격;
+  const 까닭 = 걸린것.증표 ? m.증표 : /IP$/.test(걸린것.종류) ? m.갇힘 : 걸린것.상태 === 429 ? m.잦음 : 걸린것.상태 === 413 ? m.큼 : m.공격;
   const 머리 = { "cache-control": "no-store", "x-tribe-shield": 번호, "content-language": 고른말, vary: "Accept-Language, Cookie" };
   if (걸린것.다시) 머리["retry-after"] = String(걸린것.다시);
   if (u.pathname.startsWith("/api/") || (request.headers.get("accept") || "").includes("json")) {
     // error 는 그 사람의 말로 · kind 는 기계가 읽는 영어 이름 · 사건번호는 운영자에게 알려 줄 번호
-    const kind = 걸린것.상태 === 429 ? "rate_limited" : 걸린것.상태 === 413 ? "too_large" : /IP$/.test(걸린것.종류) ? "ip_blocked" : "attack_blocked";
+    const kind = 걸린것.증표 ? "pass_required" : 걸린것.상태 === 429 ? "rate_limited" : 걸린것.상태 === 413 ? "too_large" : /IP$/.test(걸린것.종류) ? "ip_blocked" : "attack_blocked";
     return new Response(JSON.stringify({ error: `🛡 ${m.제목} — ${까닭}`, kind, 사건번호: 번호, incident: 번호, lang: 고른말 }), {
       status: 걸린것.상태,
       headers: { ...머리, "content-type": "application/json; charset=utf-8" },
@@ -429,6 +431,182 @@ function 기록(사건, env, ctx) {
   if (ctx && ctx.waitUntil) ctx.waitUntil(p);
 }
 
+/* ───────────────────────── 해커가 아닙니다 (통과 증표) ─────────────────────────
+ * 화면의 「☐ 해커가 아닙니다」(방패/gate.js)가 부르는 창구. 방패가 직접 답한다 (뒤의 Worker 는 모른다).
+ *   GET  /api/_shield/challenge?mode=normal|slow  → 문제 (서명된 도전 + 어려움)
+ *   POST /api/_shield/pass                         → 푼 답 + 브라우저 신호 → 통과 증표 (서명)
+ * 브라우저 · 접속으로 보이는 것만 본다: ① 공격 기록 ② 해킹 도구 ③ 꾸민 브라우저 ④ 숨은 길(Tor · 데이터센터)
+ *   · ① 은 거절 · ②③④ 가 수상하면 「다른 방법」(오래 걸리는 문제, 증표는 하루만)
+ * 증표는 localStorage 에 두고 x-tribe-pass 머리글로 보낸다 (*.pages.dev 는 쿠키가 사이트를 못 넘는다).
+ * 열쇠: SHIELD_PASS_KEY (없으면 SHIELD_PROXY_KEY). 둘 다 없으면 창구가 꺼진다 (화면은 그냥 들여보낸다).
+ * SHIELD_REQUIRE_PASS="1" 이면 /api 쓰기(POST · PUT · PATCH · DELETE)에 증표가 있어야 한다.
+ */
+const 통과길 = /^\/api\/_shield\/(challenge|pass)$/;
+export const 통과설정 = {
+  /** 앞 0 비트 수 — 보통은 크롬북에서도 1초 안 · 다른 방법은 몇 초~수십 초 */
+  어려움: { normal: 16, slow: 21 },
+  /** 증표 수명 */
+  수명: { normal: 30 * 24 * 3600_000, slow: 24 * 3600_000 },
+  /** 도전을 풀 수 있는 시간 */
+  도전수명: 10 * 60_000,
+};
+/** 데이터센터 · 클라우드 망 (사람 집 · 학교 · 폰 망이 아님) — Cloudflare 가 주는 request.cf.asn */
+const 데이터센터 = new Set([16509, 14618, 8987, 15169, 396982, 19527, 8075, 14061, 16276, 24940, 63949, 20473, 31898, 45102, 37963, 132203, 45090, 12876, 51167, 9009, 60068, 212238, 136787, 53667, 46606, 36352, 55286, 209242]);
+const 쓴도전 = new Map(); // 도전 → 끝나는 때 (한 도전으로 증표 하나만)
+
+const 글로 = (s) => new TextEncoder().encode(s);
+const b64u = (바이트) => btoa(String.fromCharCode(...new Uint8Array(바이트))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+const b64u글 = (s) => b64u(글로(s));
+const 글b64u = (s) => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/")), (c) => c.charCodeAt(0)));
+const 열쇠캐시 = new Map();
+async function 서명(열쇠, 글) {
+  let k = 열쇠캐시.get(열쇠);
+  if (!k) {
+    k = await crypto.subtle.importKey("raw", 글로(열쇠), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+    열쇠캐시.set(열쇠, k);
+  }
+  return b64u(await crypto.subtle.sign("HMAC", k, 글로(글)));
+}
+const 같나 = (a, b) => {
+  if (a.length !== b.length) return false;
+  let d = 0;
+  for (let i = 0; i < a.length; i++) d |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  return d === 0;
+};
+async function 서명묶기(열쇠, 몸) {
+  const 앞 = b64u글(JSON.stringify(몸));
+  return 앞 + "." + (await 서명(열쇠, 앞));
+}
+async function 서명풀기(열쇠, 글) {
+  const [앞, 뒤] = String(글 || "").split(".");
+  if (!앞 || !뒤 || !같나(뒤, await 서명(열쇠, 앞))) return null;
+  try {
+    return JSON.parse(글b64u(앞));
+  } catch {
+    return null;
+  }
+}
+async function 해시16(s) {
+  return b64u(await crypto.subtle.digest("SHA-256", 글로(s))).slice(0, 16);
+}
+async function 앞0비트(s) {
+  const h = new Uint8Array(await crypto.subtle.digest("SHA-256", 글로(s)));
+  let n = 0;
+  for (const b of h) {
+    if (b === 0) {
+      n += 8;
+      continue;
+    }
+    n += Math.clz32(b) - 24;
+    break;
+  }
+  return n;
+}
+const 통과열쇠 = (env) => (env && (env.SHIELD_PASS_KEY || env.SHIELD_PROXY_KEY)) || "";
+
+/** 접속으로 보이는 것 — { 공격, 도구, 꾸밈, 숨은길 } 각각 "ok" | "warn" | "bad" */
+export function 접속살피기(request, ip, 지금 = Date.now()) {
+  const h = request.headers;
+  const 이름표 = h.get("user-agent") || "";
+  const 결과 = { attack: "ok", tool: "ok", spoof: "ok", hidden: "ok" };
+  const 까닭 = [];
+  const 누 = 셈.get("누적|" + ip);
+  const 풀림 = 갇힘.get(ip);
+  const 최근 = 누 && 지금 - 누.시작 < 기본설정.횟수.누적.창 ? 누.수 : 0;
+  // 갇혔거나 3번 넘게 막혔으면 거절 · 한두 번(주소를 잘못 친 것일 수도)이면 다른 방법
+  if ((풀림 && 풀림 > 지금) || 최근 >= 3) {
+    결과.attack = "bad";
+    까닭.push("공격 기록");
+  } else if (최근 > 0) {
+    결과.attack = "warn";
+    까닭.push("막힌 요청 " + 최근 + "번");
+  }
+  if (훑개.test(이름표) || /(curl|wget|python-requests|python-urllib|aiohttp|httpx|go-http-client|java\/|okhttp|libwww|scrapy|node-fetch|axios|undici|postman|insomnia|headlesschrome|phantomjs|puppeteer|playwright|selenium)/i.test(이름표) || !이름표) {
+    결과.tool = 이름표 && 훑개.test(이름표) ? "bad" : "warn";
+    까닭.push("도구 이름표");
+  }
+  const 크롬이라함 = /Chrome\/\d+/.test(이름표) && !/Edge\/\d+/.test(이름표);
+  const https = new URL(request.url).protocol === "https:";
+  if (!h.get("accept-language") || (크롬이라함 && https && !h.get("sec-ch-ua")) || (크롬이라함 && !h.get("sec-fetch-mode"))) {
+    결과.spoof = "warn";
+    까닭.push("브라우저 머리글이 안 맞음");
+  }
+  const cf = request.cf || {};
+  if (cf.country === "T1" || 데이터센터.has(Number(cf.asn))) {
+    결과.hidden = "warn";
+    까닭.push(cf.country === "T1" ? "Tor" : `데이터센터 망 AS${cf.asn}`);
+  }
+  return { 결과, 까닭 };
+}
+
+/** 화면이 보낸 신호 — 자동 조종 · 머리 없는 브라우저 흔적 */
+function 화면신호(s = {}) {
+  const 까닭 = [];
+  if (s.webdriver) 까닭.push("webdriver");
+  if (s.headless) 까닭.push("headless");
+  if (s.noLang) 까닭.push("말 목록 없음");
+  if (s.uaMismatch) 까닭.push("이름표와 브라우저가 다름");
+  return 까닭;
+}
+
+function 통과CORS(request, 설정) {
+  const 출처 = request.headers.get("origin");
+  const 로컬 = (o) => /^https?:\/\/(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/.test(o);
+  const 허용 = 출처 && (출처 === new URL(request.url).origin || (설정.허용출처 || []).includes(출처) || 로컬(출처));
+  return 허용 ? { "access-control-allow-origin": 출처, "access-control-allow-methods": "GET, POST", "access-control-allow-headers": "content-type", "access-control-max-age": "600", vary: "Origin" } : {};
+}
+
+/** /api/_shield/* 에 답한다 — 이 길이 아니면 null */
+export async function 통과창구(request, env = {}, 설정 = 기본설정, ip = IP(request), 지금 = Date.now()) {
+  const u = new URL(request.url);
+  const 길 = 통과길.exec(u.pathname);
+  if (!길) return null;
+  const 머리 = { "cache-control": "no-store", "content-type": "application/json; charset=utf-8", ...통과CORS(request, 설정) };
+  const 답 = (몸, 상태 = 200) => new Response(JSON.stringify(몸), { status: 상태, headers: 머리 });
+  if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: 머리 });
+  const 열쇠 = 통과열쇠(env);
+  if (!열쇠) return 답({ off: true });
+  const 살핌 = 접속살피기(request, ip, 지금);
+
+  if (길[1] === "challenge" && request.method === "GET") {
+    if (살핌.결과.attack === "bad" || 살핌.결과.tool === "bad") return 답({ deny: true, checks: 살핌.결과, incident: 사건번호() }, 403);
+    const 수상 = Object.values(살핌.결과).includes("warn");
+    const 방법 = u.searchParams.get("mode") === "slow" || 수상 ? "slow" : "normal";
+    const c = await 서명묶기(열쇠, { r: b64u(crypto.getRandomValues(new Uint8Array(12))), t: 지금, d: 통과설정.어려움[방법], m: 방법 });
+    return 답({ c, d: 통과설정.어려움[방법], mode: 방법, checks: 살핌.결과, need: 수상 && u.searchParams.get("mode") !== "slow" ? "slow" : undefined });
+  }
+
+  if (길[1] === "pass" && request.method === "POST") {
+    let 몸 = {};
+    try {
+      몸 = JSON.parse((await request.text()).slice(0, 4000));
+    } catch {}
+    const 도전 = await 서명풀기(열쇠, 몸.c);
+    if (!도전 || 지금 - 도전.t > 통과설정.도전수명 || 도전.t > 지금 + 60_000) return 답({ error: "bad_challenge" }, 400);
+    for (const [k, v] of 쓴도전) if (v <= 지금) 쓴도전.delete(k);
+    if (쓴도전.has(몸.c)) return 답({ error: "used_challenge" }, 400);
+    if ((await 앞0비트(몸.c + ":" + String(몸.x ?? "").slice(0, 32))) < 도전.d) return 답({ error: "bad_work" }, 400);
+    쓴도전.set(몸.c, 지금 + 통과설정.도전수명);
+    if (살핌.결과.attack === "bad" || 살핌.결과.tool === "bad") return 답({ deny: true, checks: 살핌.결과, incident: 사건번호() }, 403);
+    const 화면 = 화면신호(몸.s || {});
+    if (화면.length) 살핌.결과.spoof = "warn";
+    if (도전.m !== "slow" && (화면.length || Object.values(살핌.결과).includes("warn"))) return 답({ need: "slow", checks: 살핌.결과 });
+    const 증표 = await 서명묶기(열쇠, { e: 지금 + 통과설정.수명[도전.m], m: 도전.m, u: await 해시16(request.headers.get("user-agent") || "") });
+    return 답({ pass: 증표, exp: 지금 + 통과설정.수명[도전.m], mode: 도전.m, checks: 살핌.결과 });
+  }
+  return 답({ error: "method" }, 405);
+}
+
+/** x-tribe-pass 증표가 맞나 — 맞으면 그 안의 내용, 아니면 null */
+export async function 증표확인(request, env = {}, 지금 = Date.now()) {
+  const 열쇠 = 통과열쇠(env);
+  if (!열쇠) return null;
+  const 몸 = await 서명풀기(열쇠, request.headers.get("x-tribe-pass"));
+  if (!몸 || !(몸.e > 지금)) return null;
+  if (몸.u !== (await 해시16(request.headers.get("user-agent") || ""))) return null;
+  return 몸;
+}
+
 /* ───────────────────────── 감싸기 ───────────────────────── */
 
 /**
@@ -441,6 +619,8 @@ function 기록(사건, env, ctx) {
  *   SHIELD_WEBHOOK    디스코드 웹훅 주소 — 막을 때 알림
  *   SHIELD_RL         Cloudflare ratelimits 묶음 (있으면 같이 씀)
  *   SHIELD_OFF        "1" 이면 방패를 끈다 (급할 때)
+ *   SHIELD_PASS_KEY   「해커가 아닙니다」 증표 서명 열쇠 (없으면 SHIELD_PROXY_KEY)
+ *   SHIELD_REQUIRE_PASS "1" 이면 /api 쓰기에 증표(x-tribe-pass)가 있어야 한다
  *   SHIELD_SCAN_KEY   우리 검사(GitHub Actions 바깥 검사)가 x-tribe-scan 머리글로 보내는 비밀 —
  *                     맞으면 막는 건 그대로 하되, 사건 기록 · 알림 · 가두기에서 뺀다 (가짜 사건이 쌓이지 않게)
  */
@@ -459,6 +639,13 @@ export function 감싸기(worker, 내설정 = {}) {
       const ip = 진짜IP(request, env);
       통계.본것++;
       let 걸린것 = 검사(request, 설정, 지금, ip);
+
+      // 「해커가 아닙니다」 증표 — 쓰기에 증표가 있어야 (켰을 때만)
+      if (!걸린것 && env.SHIELD_REQUIRE_PASS === "1" && 통과열쇠(env) && !["GET", "HEAD", "OPTIONS"].includes(request.method.toUpperCase())) {
+        const 길 = new URL(request.url).pathname;
+        const 면제 = 통과길.test(길) || !길.startsWith("/api/") || (설정.증표면제 || []).some((r) => r.test(길));
+        if (!면제 && !(await 증표확인(request, env, 지금))) 걸린것 = 걸림("「해커가 아닙니다」 증표가 없어요", "증표 없음", 403, { 횟수만: true, 증표: true });
+      }
 
       // Cloudflare 횟수 제한 묶음이 있으면 그것도 (Worker 여러 개에 걸쳐 정확히 센다)
       if (!걸린것 && env.SHIELD_RL && typeof env.SHIELD_RL.limit === "function") {
@@ -498,6 +685,9 @@ export function 감싸기(worker, 내설정 = {}) {
         }
         통계.지켜본것++;
       }
+
+      const 통과답 = await 통과창구(request, env, 설정, ip, 지금);
+      if (통과답) return 설정.보안머리글 ? 머리글붙이기(통과답, request, 설정) : 통과답;
 
       const 답 = await worker.fetch(request, env, ctx);
       return 설정.보안머리글 ? 머리글붙이기(답, request, 설정) : 답;

@@ -393,5 +393,22 @@
   "alert.updated": "Issue aktualisiert: {url}",
   "alert.kept": "Keine Änderung — Issue ist schon offen: {url}",
   "alert.closed": "Alles behoben, Issue geschlossen: {url}",
-  "alert.ok": "Keine ernsten Lücken"
+  "alert.ok": "Keine ernsten Lücken",
+  "gate.title": "TRIBE-Schild",
+  "gate.sub": "Bevor du TRIBE betrittst, schauen wir uns kurz diesen Browser an.",
+  "gate.check": "Ich bin kein Hacker",
+  "gate.checking": "Wird geprüft…",
+  "gate.c_attack": "Angriffsverlauf",
+  "gate.c_tool": "Hacking-Tools",
+  "gate.c_spoof": "Getarnter Browser",
+  "gate.c_hidden": "Versteckter Weg (Tor · Rechenzentrum)",
+  "gate.ok": "Bestanden! Es geht los.",
+  "gate.slow_title": "Wir prüfen auf andere Weise. Das dauert etwas länger.",
+  "gate.slow_why": "Diese Verbindung wirkt etwas ungewöhnlich, daher prüfen wir auf andere Weise. Bitte warten.",
+  "gate.slow_wait": "Wird geprüft… {pct} %",
+  "gate.other": "Auf andere Weise prüfen",
+  "gate.deny": "Auf dieser Verbindung wurden Angriffe oder Hacking-Tools erkannt, daher ist der Zutritt nicht möglich.",
+  "gate.deny_help": "Wenn du das für einen Fehler hältst, gib dem Administrator diese Vorfallsnummer:",
+  "gate.error": "Der Prüfserver ist nicht erreichbar. Diesmal darfst du so hinein.",
+  "gate.privacy": "Nur Browserdaten werden geprüft. Keine Dateien oder persönlichen Daten."
 }

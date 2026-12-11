@@ -393,5 +393,22 @@
   "alert.updated": "Issue を更新しました: {url}",
   "alert.kept": "変化なし — すでに開いている Issue: {url}",
   "alert.closed": "すべて直ったので Issue を閉じました: {url}",
-  "alert.ok": "大きな穴は見当たりません"
+  "alert.ok": "大きな穴は見当たりません",
+  "gate.title": "TRIBE シールド",
+  "gate.sub": "TRIBE に入る前に、このブラウザを少しだけ確認します。",
+  "gate.check": "ハッカーではありません",
+  "gate.checking": "確認中…",
+  "gate.c_attack": "攻撃の記録",
+  "gate.c_tool": "ハッキングツール",
+  "gate.c_spoof": "偽装されたブラウザ",
+  "gate.c_hidden": "隠れた経路（Tor・データセンター）",
+  "gate.ok": "通過！入ります。",
+  "gate.slow_title": "別の方法で確認します。少し時間がかかります。",
+  "gate.slow_why": "この接続にいつもと違う点があるため、別の方法で確認します。そのままお待ちください。",
+  "gate.slow_wait": "確認中… {pct}%",
+  "gate.other": "別の方法で確認",
+  "gate.deny": "この接続に攻撃の記録またはハッキングツールが見られるため、入れません。",
+  "gate.deny_help": "誤りだと思う場合は、管理者にこのインシデント番号を伝えてください：",
+  "gate.error": "確認サーバーにつながりません。今回はそのまま入ります。",
+  "gate.privacy": "ブラウザの情報だけを見ます。ファイルや個人情報は見ません。"
 }

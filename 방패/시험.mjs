@@ -230,5 +230,88 @@ console.log("🔎 우리 검사 요청");
   맞나(틀린열쇠.status === 404 && 찍힌.some((x) => x.includes("4.4.4.5")), "열쇠가 틀리면 보통처럼 기록해야 해요");
 }
 
+console.log("☑ 해커가 아닙니다");
+{
+  const fs = await import("node:fs");
+  const 원 = fs.readFileSync(new URL("./gate.src.js", import.meta.url), "utf8");
+  const 일꾼 = new Function(원.slice(원.indexOf("function 일꾼()"), 원.indexOf("const 일꾼글")) + "; return 일꾼;")()();
+  const { 통과창구, 증표확인 } = await import("./shield.js");
+  기억비우기();
+  const env = { SHIELD_PASS_KEY: "pass-secret" };
+  const 크롬 = { "user-agent": "Mozilla/5.0 (Windows NT 10.0) Chrome/131.0 Safari/537.36", "accept-language": "ko", "sec-ch-ua": '"Chromium";v="131"', "sec-fetch-mode": "cors", origin: "https://tribetv.pages.dev" };
+  const 블로그 = "https://tribeblog.pages.dev";
+  const 받기 = async (경로, 머리 = 크롬, 더 = {}) => {
+    const r = await 통과창구(new Request(블로그 + 경로, { headers: { "cf-connecting-ip": "5.5.5.5", ...머리 }, ...더 }), 더.env || env);
+    return { r, j: r && r.status !== 204 ? await r.json() : null };
+  };
+  const 풀어서 = async (도전, 머리 = 크롬, 신호 = {}, ip = "5.5.5.5") => {
+    const x = 일꾼.풀기(도전.c, 도전.d, 0, 1e8);
+    const r = await 통과창구(new Request(블로그 + "/api/_shield/pass", { method: "POST", headers: { "cf-connecting-ip": ip, ...머리, "content-type": "text/plain" }, body: JSON.stringify({ c: 도전.c, x: String(x), s: 신호 }) }), env);
+    return r.json();
+  };
+
+  맞나((await 통과창구(new Request(블로그 + "/api/videos"), env)) === null, "다른 길은 통과창구가 안 건드려야 해요");
+  const 꺼짐 = await 받기("/api/_shield/challenge", 크롬, { env: {} });
+  맞나(꺼짐.j.off === true, "열쇠가 없으면 창구가 꺼져야 해요 (off)");
+
+  const 보통 = await 받기("/api/_shield/challenge?mode=normal");
+  맞나(보통.j.mode === "normal" && 보통.j.d === 16 && !보통.j.need, "평범한 크롬은 보통 문제를 받아야 해요");
+  맞나(보통.r.headers.get("access-control-allow-origin") === "https://tribetv.pages.dev", "TRIBE 사이트에는 CORS 를 열어 줘야 해요");
+  const 남 = await 받기("/api/_shield/challenge", { ...크롬, origin: "https://evil.example" });
+  맞나(!남.r.headers.get("access-control-allow-origin"), "남의 사이트에는 CORS 를 안 열어야 해요");
+
+  const 통과 = await 풀어서(보통.j);
+  맞나(typeof 통과.pass === "string" && 통과.mode === "normal" && 통과.exp > Date.now() + 29 * 86400_000, "풀면 30일 증표를 받아야 해요");
+  const 또 = await 풀어서(보통.j);
+  맞나(또.error === "used_challenge", "같은 문제로 증표를 두 번 받으면 안 돼요");
+  const 틀림 = await (await 통과창구(new Request(블로그 + "/api/_shield/pass", { method: "POST", headers: 크롬, body: JSON.stringify({ c: (await 받기("/api/_shield/challenge")).j.c, x: "0" }) }), env)).json();
+  맞나(틀림.error === "bad_work" || typeof 틀림.pass === "string", "틀린 답은 안 받아야 해요");
+  const 가짜도전 = await (await 통과창구(new Request(블로그 + "/api/_shield/pass", { method: "POST", headers: 크롬, body: JSON.stringify({ c: "eyJkIjowfQ.가짜", x: "1" }) }), env)).json();
+  맞나(가짜도전.error === "bad_challenge", "서명이 틀린 문제는 안 받아야 해요");
+
+  const 로봇 = await 풀어서((await 받기("/api/_shield/challenge")).j, 크롬, { webdriver: true });
+  맞나(로봇.need === "slow" && !로봇.pass, "자동 조종(webdriver)이면 다른 방법(오래 걸리는 문제)으로 가야 해요");
+  const 수상 = await 받기("/api/_shield/challenge?mode=normal", { "user-agent": "Mozilla/5.0 Chrome/131.0" });
+  맞나(수상.j.mode === "slow" && 수상.j.need === "slow" && 수상.j.d === 21 && 수상.j.checks.spoof === "warn", "머리글이 안 맞는 크롬은 다른 방법으로 가야 해요");
+  const 느린 = await 풀어서(수상.j, { "user-agent": "Mozilla/5.0 Chrome/131.0" });
+  맞나(느린.mode === "slow" && 느린.exp < Date.now() + 2 * 86400_000, "다른 방법으로 풀면 하루 증표를 받아야 해요");
+  const 도구 = await 받기("/api/_shield/challenge", { "user-agent": "curl/8.4" });
+  맞나(도구.j.mode === "slow" && 도구.j.checks.tool === "warn", "curl 같은 도구 이름표는 다른 방법으로 가야 해요");
+  const 훑개 = await 받기("/api/_shield/challenge", { "user-agent": "sqlmap/1.7" });
+  맞나(훑개.r.status === 403 && 훑개.j.deny && 훑개.j.checks.tool === "bad", "해킹 도구는 거절해야 해요");
+
+  // 공격 기록이 있는 IP 는 거절
+  const 조용 = console.log;
+  console.log = () => {};
+  const 앱 = 감싸기({ fetch: async () => new Response("ok") });
+  await 앱.fetch(요청("/.env", { headers: { "cf-connecting-ip": "5.5.5.9" } }), env, {});
+  const 한번뒤 = await (await 앱.fetch(new Request(블로그 + "/api/_shield/challenge", { headers: { ...크롬, "cf-connecting-ip": "5.5.5.9" } }), env, {})).json();
+  await 앱.fetch(요청("/.git/config", { headers: { "cf-connecting-ip": "5.5.5.9" } }), env, {});
+  await 앱.fetch(요청("/wp-admin/", { headers: { "cf-connecting-ip": "5.5.5.9" } }), env, {});
+  const 공격뒤 = await 앱.fetch(new Request(블로그 + "/api/_shield/challenge", { headers: { ...크롬, "cf-connecting-ip": "5.5.5.9" } }), env, {});
+  console.log = 조용;
+  const 공격뒤j = await 공격뒤.json();
+  맞나(한번뒤.mode === "slow" && 한번뒤.checks.attack === "warn", "한 번 막힌 IP 는 다른 방법으로 가야 해요 (주소를 잘못 쳤을 수도)");
+  맞나(공격뒤.status === 403 && 공격뒤j.checks.attack === "bad", "세 번 막힌 IP 는 거절해야 해요");
+
+  // 증표 확인 · 쓰기에 증표 필요
+  const 증표요청 = (증표, ua = 크롬["user-agent"]) => new Request(블로그 + "/api/posts", { method: "POST", headers: { "cf-connecting-ip": "5.5.5.6", "user-agent": ua, "x-tribe-pass": 증표 || "" } });
+  맞나(!!(await 증표확인(증표요청(통과.pass), env)), "맞는 증표는 받아야 해요");
+  맞나(!(await 증표확인(증표요청(통과.pass, "Mozilla/5.0 Other"), env)), "다른 브라우저로 옮긴 증표는 안 받아야 해요");
+  맞나(!(await 증표확인(증표요청(통과.pass.slice(0, -2) + "xx"), env)), "고친 증표는 안 받아야 해요");
+  맞나(!(await 증표확인(증표요청(통과.pass), { SHIELD_PASS_KEY: "다른열쇠" })), "다른 열쇠로 만든 증표는 안 받아야 해요");
+  console.log = () => {};
+  const 켬 = { ...env, SHIELD_REQUIRE_PASS: "1" };
+  const 없이 = await 앱.fetch(증표요청(""), 켬, {});
+  const 있게 = await 앱.fetch(증표요청(통과.pass), 켬, {});
+  const 읽기 = await 앱.fetch(new Request(블로그 + "/api/posts", { headers: { "cf-connecting-ip": "5.5.5.6" } }), 켬, {});
+  const 안켬 = await 앱.fetch(증표요청(""), env, {});
+  const 창구 = await 앱.fetch(new Request(블로그 + "/api/_shield/challenge", { headers: { ...크롬, "cf-connecting-ip": "5.5.5.6" } }), 켬, {});
+  console.log = 조용;
+  맞나(없이.status === 403 && (await 없이.json()).kind === "pass_required", "켜면 증표 없는 쓰기는 막아야 해요 (pass_required)");
+  맞나(있게.status === 200 && 읽기.status === 200 && 안켬.status === 200, "증표가 있거나 · 읽기거나 · 안 켰으면 지나가야 해요");
+  맞나(창구.status === 200 && 창구.headers.get("x-content-type-options") === "nosniff", "통과창구는 방패가 답하고 보안 머리글도 붙어야 해요");
+}
+
 console.log(`\n${실패 ? "❌" : "✅"} ${통과}개 통과 · ${실패}개 실패  (통계: 본 것 ${통계.본것} · 막은 것 ${통계.막은것})`);
 process.exit(실패 ? 1 : 0);
