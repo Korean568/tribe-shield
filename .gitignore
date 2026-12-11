@@ -2,3 +2,4 @@ node_modules/
 보고서/
 .env*
 아티팩트/index.html
+.wrangler/
