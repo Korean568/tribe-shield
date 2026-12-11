@@ -381,5 +381,17 @@
   "page.code": "コード",
   "page.copy": "コピー",
   "page.copied": "コピーしました",
-  "page.copy_fail": "自分で選んでコピーしてください"
+  "page.copy_fail": "自分で選んでコピーしてください",
+  "alert.no_report": "レポートがありません: {path}",
+  "alert.no_token": "GITHUB_TOKEN がないため Issue は作りません（見つかったものを表示するだけ）",
+  "alert.title": "🚨 {name}: 🔴 {critical} · 🟠 {high}",
+  "alert.body_head": "TRIBE シールドの検査で大きな穴が見つかりました。直すと次の検査でこの Issue は自動で閉じます。",
+  "alert.run": "検査ログ: {url}",
+  "alert.changed": "見つかったものが変わりました:",
+  "alert.clear": "✅ 元に戻りました — 大きな穴は見当たりません。",
+  "alert.open": "新しい Issue を開きました: {url}",
+  "alert.updated": "Issue を更新しました: {url}",
+  "alert.kept": "変化なし — すでに開いている Issue: {url}",
+  "alert.closed": "すべて直ったので Issue を閉じました: {url}",
+  "alert.ok": "大きな穴は見当たりません"
 }

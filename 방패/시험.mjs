@@ -211,5 +211,24 @@ console.log = 조용히;
 const 크론앱 = 감싸기({ fetch: async () => new Response("x"), scheduled: () => "크론" });
 맞나(크론앱.scheduled() === "크론", "scheduled 가 사라졌어요");
 
+console.log("🔎 우리 검사 요청");
+{
+  기억비우기();
+  const 찍힌 = [];
+  const 원래 = console.log;
+  console.log = (x) => 찍힌.push(String(x));
+  const 검사앱 = 감싸기({ fetch: async () => new Response("ok") });
+  const 열쇠env = { SHIELD_SCAN_KEY: "scan-secret" };
+  let 마지막;
+  for (let i = 0; i < 10; i++) 마지막 = await 검사앱.fetch(요청("/.env", { headers: { "cf-connecting-ip": "4.4.4.4", "x-tribe-scan": "scan-secret" } }), 열쇠env, {});
+  const 다음 = await 검사앱.fetch(요청("/", { headers: { "cf-connecting-ip": "4.4.4.4", "x-tribe-scan": "scan-secret" } }), 열쇠env, {});
+  const 틀린열쇠 = await 검사앱.fetch(요청("/.env", { headers: { "cf-connecting-ip": "4.4.4.5", "x-tribe-scan": "wrong" } }), 열쇠env, {});
+  console.log = 원래;
+  맞나(마지막.status === 404, "우리 검사의 /.env 도 막혀야 해요");
+  맞나(다음.status === 200, "우리 검사 IP 는 가두지 않아야 해요");
+  맞나(찍힌.filter((x) => x.includes("4.4.4.4")).length === 0, "우리 검사 요청은 사건 기록에 안 남아야 해요");
+  맞나(틀린열쇠.status === 404 && 찍힌.some((x) => x.includes("4.4.4.5")), "열쇠가 틀리면 보통처럼 기록해야 해요");
+}
+
 console.log(`\n${실패 ? "❌" : "✅"} ${통과}개 통과 · ${실패}개 실패  (통계: 본 것 ${통계.본것} · 막은 것 ${통계.막은것})`);
 process.exit(실패 ? 1 : 0);

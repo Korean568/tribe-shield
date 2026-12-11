@@ -381,5 +381,17 @@
   "page.code": "代码",
   "page.copy": "复制",
   "page.copied": "已复制",
-  "page.copy_fail": "请手动选中复制"
+  "page.copy_fail": "请手动选中复制",
+  "alert.no_report": "没有报告：{path}",
+  "alert.no_token": "没有 GITHUB_TOKEN，因此不创建 Issue（只打印发现的问题）",
+  "alert.title": "🚨 {name}: 🔴 {critical} · 🟠 {high}",
+  "alert.body_head": "TRIBE 盾牌检查发现了严重漏洞。修复后，下次检查时此 Issue 会自动关闭。",
+  "alert.run": "检查记录：{url}",
+  "alert.changed": "发现的问题有变化：",
+  "alert.clear": "✅ 恢复正常 — 没有发现严重漏洞。",
+  "alert.open": "已新建 Issue：{url}",
+  "alert.updated": "已更新 Issue：{url}",
+  "alert.kept": "没有变化 — Issue 已打开：{url}",
+  "alert.closed": "全部修复，已关闭 Issue：{url}",
+  "alert.ok": "没有发现严重漏洞"
 }

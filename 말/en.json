@@ -381,5 +381,17 @@
   "page.code": "Code",
   "page.copy": "Copy",
   "page.copied": "Copied",
-  "page.copy_fail": "Select it and copy it yourself"
+  "page.copy_fail": "Select it and copy it yourself",
+  "alert.no_report": "No report: {path}",
+  "alert.no_token": "No GITHUB_TOKEN, so no issue is made (findings are only printed)",
+  "alert.title": "🚨 {name}: 🔴 {critical} · 🟠 {high}",
+  "alert.body_head": "The TRIBE Shield check found serious holes. Once they are fixed, this issue closes by itself at the next check.",
+  "alert.run": "Check log: {url}",
+  "alert.changed": "The findings changed:",
+  "alert.clear": "✅ All good again — no serious holes.",
+  "alert.open": "Opened a new issue: {url}",
+  "alert.updated": "Updated the issue: {url}",
+  "alert.kept": "No change — issue already open: {url}",
+  "alert.closed": "Everything is fixed, closed the issue: {url}",
+  "alert.ok": "No serious holes"
 }

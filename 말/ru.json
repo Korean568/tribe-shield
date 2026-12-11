@@ -381,5 +381,17 @@
   "page.code": "Код",
   "page.copy": "Копировать",
   "page.copied": "Скопировано",
-  "page.copy_fail": "Выдели и скопируй вручную"
+  "page.copy_fail": "Выдели и скопируй вручную",
+  "alert.no_report": "Нет отчёта: {path}",
+  "alert.no_token": "Нет GITHUB_TOKEN, поэтому issue не создаётся (находки только выводятся)",
+  "alert.title": "🚨 {name}: 🔴 {critical} · 🟠 {high}",
+  "alert.body_head": "Проверка щита TRIBE нашла серьёзные дыры. Когда их исправят, этот issue закроется сам при следующей проверке.",
+  "alert.run": "Журнал проверки: {url}",
+  "alert.changed": "Находки изменились:",
+  "alert.clear": "✅ Снова всё в порядке — серьёзных дыр нет.",
+  "alert.open": "Открыт новый issue: {url}",
+  "alert.updated": "Issue обновлён: {url}",
+  "alert.kept": "Без изменений — issue уже открыт: {url}",
+  "alert.closed": "Всё исправлено, issue закрыт: {url}",
+  "alert.ok": "Серьёзных дыр нет"
 }

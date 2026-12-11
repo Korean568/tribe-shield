@@ -381,5 +381,17 @@
   "page.code": "Código",
   "page.copy": "Copiar",
   "page.copied": "Copiado",
-  "page.copy_fail": "Selecione e copie você mesmo"
+  "page.copy_fail": "Selecione e copie você mesmo",
+  "alert.no_report": "Nenhum relatório: {path}",
+  "alert.no_token": "Sem GITHUB_TOKEN, então nenhuma issue é criada (os achados são apenas exibidos)",
+  "alert.title": "🚨 {name}: 🔴 {critical} · 🟠 {high}",
+  "alert.body_head": "A verificação do escudo TRIBE encontrou falhas graves. Depois de corrigidas, esta issue fecha sozinha na próxima verificação.",
+  "alert.run": "Registro da verificação: {url}",
+  "alert.changed": "Os achados mudaram:",
+  "alert.clear": "✅ Tudo certo de novo — nenhuma falha grave.",
+  "alert.open": "Nova issue aberta: {url}",
+  "alert.updated": "Issue atualizada: {url}",
+  "alert.kept": "Sem mudanças — issue já aberta: {url}",
+  "alert.closed": "Tudo corrigido, issue fechada: {url}",
+  "alert.ok": "Nenhuma falha grave"
 }

@@ -441,6 +441,8 @@ function 기록(사건, env, ctx) {
  *   SHIELD_WEBHOOK    디스코드 웹훅 주소 — 막을 때 알림
  *   SHIELD_RL         Cloudflare ratelimits 묶음 (있으면 같이 씀)
  *   SHIELD_OFF        "1" 이면 방패를 끈다 (급할 때)
+ *   SHIELD_SCAN_KEY   우리 검사(GitHub Actions 바깥 검사)가 x-tribe-scan 머리글로 보내는 비밀 —
+ *                     맞으면 막는 건 그대로 하되, 사건 기록 · 알림 · 가두기에서 뺀다 (가짜 사건이 쌓이지 않게)
  */
 export function 감싸기(worker, 내설정 = {}) {
   const 바탕 = { ...기본설정, ...내설정 };
@@ -468,7 +470,9 @@ export function 감싸기(worker, 내설정 = {}) {
 
       if (걸린것) {
         const u = new URL(request.url);
-        const 가둠 = !걸린것.횟수만 && 걸린것.종류 !== "갇힌 IP" && 걸린것.종류 !== "막힌 IP" && 설정.모드 === "막기" && 누적(ip, 설정, 지금);
+        // 우리 검사 요청이면 막기만 하고 기록 · 가두기는 안 한다
+        const 우리검사 = !!env.SHIELD_SCAN_KEY && request.headers.get("x-tribe-scan") === env.SHIELD_SCAN_KEY;
+        const 가둠 = !우리검사 && !걸린것.횟수만 && 걸린것.종류 !== "갇힌 IP" && 걸린것.종류 !== "막힌 IP" && 설정.모드 === "막기" && 누적(ip, 설정, 지금);
         const 번호 = 사건번호();
         통계.종류[걸린것.종류] = (통계.종류[걸린것.종류] || 0) + 1;
         const 사건 = {
@@ -487,7 +491,7 @@ export function 감싸기(worker, 내설정 = {}) {
           횟수만: 걸린것.횟수만,
         };
         // 갇힌 IP 가 계속 두드리는 것까지 다 찍으면 기록이 넘친다 — 그건 조용히
-        if (걸린것.종류 !== "갇힌 IP") 기록(사건, env, ctx);
+        if (걸린것.종류 !== "갇힌 IP" && !우리검사) 기록(사건, env, ctx);
         if (설정.모드 === "막기") {
           통계.막은것++;
           return 막는답(request, 걸린것, 번호);

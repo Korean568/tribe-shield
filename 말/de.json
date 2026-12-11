@@ -381,5 +381,17 @@
   "page.code": "Code",
   "page.copy": "Kopieren",
   "page.copied": "Kopiert",
-  "page.copy_fail": "Markier es selbst und kopiere es"
+  "page.copy_fail": "Markier es selbst und kopiere es",
+  "alert.no_report": "Kein Bericht: {path}",
+  "alert.no_token": "Kein GITHUB_TOKEN, daher wird kein Issue erstellt (Funde werden nur ausgegeben)",
+  "alert.title": "🚨 {name}: 🔴 {critical} · 🟠 {high}",
+  "alert.body_head": "Die TRIBE-Schild-Prüfung hat ernste Lücken gefunden. Sobald sie behoben sind, schließt sich dieses Issue bei der nächsten Prüfung von selbst.",
+  "alert.run": "Prüfprotokoll: {url}",
+  "alert.changed": "Die Funde haben sich geändert:",
+  "alert.clear": "✅ Wieder alles in Ordnung — keine ernsten Lücken.",
+  "alert.open": "Neues Issue eröffnet: {url}",
+  "alert.updated": "Issue aktualisiert: {url}",
+  "alert.kept": "Keine Änderung — Issue ist schon offen: {url}",
+  "alert.closed": "Alles behoben, Issue geschlossen: {url}",
+  "alert.ok": "Keine ernsten Lücken"
 }

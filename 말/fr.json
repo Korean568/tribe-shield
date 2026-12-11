@@ -381,5 +381,17 @@
   "page.code": "Code",
   "page.copy": "Copier",
   "page.copied": "Copié",
-  "page.copy_fail": "Sélectionne et copie à la main"
+  "page.copy_fail": "Sélectionne et copie à la main",
+  "alert.no_report": "Aucun rapport : {path}",
+  "alert.no_token": "Pas de GITHUB_TOKEN : aucune issue n’est créée (les résultats sont seulement affichés)",
+  "alert.title": "🚨 {name} : 🔴 {critical} · 🟠 {high}",
+  "alert.body_head": "La vérification du bouclier TRIBE a trouvé des failles graves. Une fois corrigées, cette issue se fermera d’elle-même à la prochaine vérification.",
+  "alert.run": "Journal de vérification : {url}",
+  "alert.changed": "Les résultats ont changé :",
+  "alert.clear": "✅ Tout va bien à nouveau — aucune faille grave.",
+  "alert.open": "Nouvelle issue ouverte : {url}",
+  "alert.updated": "Issue mise à jour : {url}",
+  "alert.kept": "Aucun changement — issue déjà ouverte : {url}",
+  "alert.closed": "Tout est corrigé, issue fermée : {url}",
+  "alert.ok": "Aucune faille grave"
 }

@@ -381,5 +381,17 @@
   "page.code": "الكود",
   "page.copy": "نسخ",
   "page.copied": "تم النسخ",
-  "page.copy_fail": "حدّد النص وانسخه بنفسك"
+  "page.copy_fail": "حدّد النص وانسخه بنفسك",
+  "alert.no_report": "لا يوجد تقرير: {path}",
+  "alert.no_token": "لا يوجد GITHUB_TOKEN، لذلك لن تُنشأ مشكلة (تُطبع النتائج فقط)",
+  "alert.title": "🚨 {name}: 🔴 {critical} · 🟠 {high}",
+  "alert.body_head": "وجد فحص درع TRIBE ثغرات خطيرة. بعد إصلاحها، ستُغلق هذه المشكلة تلقائيًا في الفحص التالي.",
+  "alert.run": "سجل الفحص: {url}",
+  "alert.changed": "تغيّرت النتائج:",
+  "alert.clear": "✅ عاد كل شيء على ما يرام — لا ثغرات خطيرة.",
+  "alert.open": "فُتحت مشكلة جديدة: {url}",
+  "alert.updated": "حُدّثت المشكلة: {url}",
+  "alert.kept": "لا تغيير — المشكلة مفتوحة بالفعل: {url}",
+  "alert.closed": "تم إصلاح كل شيء وأُغلقت المشكلة: {url}",
+  "alert.ok": "لا ثغرات خطيرة"
 }

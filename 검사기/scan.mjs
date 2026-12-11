@@ -4,6 +4,7 @@
  *   node 검사기/scan.mjs                    ← ../블로그 (TRIBE) 를 검사
  *   node 검사기/scan.mjs <폴더> [<폴더> …]   ← 다른 폴더도
  *   node 검사기/scan.mjs --npm              ← npm audit (알려진 구멍 있는 꾸러미) 도 같이
+ *   node 검사기/scan.mjs <폴더> --대상 블로그  ← 이름을 정해서 (Actions 처럼 폴더 이름이 다를 때)
  *   node 검사기/scan.mjs --lang en          ← 9개 말 (ko en ja zh fr de ru pt ar) — 없으면 컴퓨터 말
  *
  * 결과: 화면 + 보고서/보고서.html · 보고서/보고서.json
@@ -41,6 +42,9 @@ const 확인넣기 = {
   까닭: 꺼내기("--까닭", "--reason"),
   누가: 꺼내기("--누가", "--by"),
 };
+/** --대상 블로그 — 검사한 곳의 이름 (확인함.json 의 대상과 맞춘다 · Actions 에서는 폴더 이름이 다르니까) */
+const 정한이름 = 꺼내기("--대상", "--name");
+const 이름 = (뿌리) => 정한이름 || path.basename(뿌리);
 const npm도 = 인자.includes("--npm");
 const 폴더들 = 인자.filter((a) => !a.startsWith("--"));
 const 대상들 = (폴더들.length ? 폴더들 : [path.resolve(프로그램, "..", "블로그")]).map((p) => path.resolve(p));
@@ -99,7 +103,7 @@ function 적기(등, 종류, 파일, 줄, 값 = {}, 조각 = "", 고침 = "fix")
     제목: t(`scan.${종류}.title`, 값),
     설명: t(`scan.${종류}.why`, 값),
     고치기: t(`scan.${종류}.${고침}`, 값),
-    대상: path.basename(뿌리지금),
+    대상: 이름(뿌리지금),
     위치,
     조각: 조각.trim().slice(0, 160),
   });
@@ -348,7 +352,7 @@ for (const f of 찾은것) {
   if (e) f.확인 = { 까닭: e.까닭, 누가: e.누가, 때: e.때 };
 }
 // 목록에 있는데 이제 안 나오는 것 (고쳐졌거나 줄이 바뀜) — 지금 검사한 대상 것만 센다
-const 검사한대상 = new Set(대상들.map((d) => path.basename(d)));
+const 검사한대상 = new Set(대상들.map(이름));
 const 안나옴 = 확인목록.filter((e) => 검사한대상.has(e.대상)).reduce((n, e) => n + (e.조각 ? e.조각.filter((c) => ![...찾은것].some((f) => f.확인 && f.대상 === e.대상 && 파일만(f.위치) === e.파일 && 지문(f) === c)).length : 0), 0);
 const 확인한것 = 찾은것.filter((f) => f.확인);
 const 남은것 = 찾은것.filter((f) => !f.확인);
@@ -381,7 +385,7 @@ if (안나옴) console.log("ℹ️  " + t("scan.ui.reviewed_stale", { n: 안나�
 const 보고서폴더 = path.join(프로그램, "보고서");
 fs.mkdirSync(보고서폴더, { recursive: true });
 const 때 = new Date();
-fs.writeFileSync(path.join(보고서폴더, "보고서.json"), JSON.stringify({ 때: 때.toISOString(), 말: t.말, 대상: 대상들.map((d) => path.basename(d)), 파일수: 본파일, 점수, 셈, 확인수: 확인한것.length, 찾은것 }, null, 2));
+fs.writeFileSync(path.join(보고서폴더, "보고서.json"), JSON.stringify({ 때: 때.toISOString(), 말: t.말, 대상: 대상들.map(이름), 파일수: 본파일, 점수, 셈, 확인수: 확인한것.length, 찾은것 }, null, 2));
 
 const 이스 = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const 줄들html = 찾은것
@@ -408,7 +412,7 @@ td{vertical-align:top;padding:12px 10px;border-bottom:1px solid #1d2633;text-ali
 pre{margin:6px 0 0;background:#0d1117;border:1px solid #1d2633;border-radius:8px;padding:6px 8px;white-space:pre-wrap;word-break:break-all;font-size:12px;color:#c9d1d9;text-align:left}
 .fix{color:#9be9a8}tr.ok{opacity:.6}footer{color:#6e7b88;text-align:center;padding:24px}
 </style></head><body>
-<header><h1>🔍 ${이스(t("scan.ui.report_title"))}</h1><div class="sub">${이스(때.toLocaleString(t.지역))} · ${이스(대상들.map((d) => path.basename(d)).join(", "))} · ${이스(t("scan.ui.files", { n: 본파일 }))} · ${이스(판정)}</div></header>
+<header><h1>🔍 ${이스(t("scan.ui.report_title"))}</h1><div class="sub">${이스(때.toLocaleString(t.지역))} · ${이스(대상들.map(이름).join(", "))} · ${이스(t("scan.ui.files", { n: 본파일 }))} · ${이스(판정)}</div></header>
 <div class="cards"><div class="card score"><div>${이스(t("scan.ui.score"))}</div><div class="n">${점수}<small>/100</small></div></div>
 ${순서.map((g) => `<div class="card"><div>${등급[g].표} ${이스(등이름(g))}</div><div class="n" style="color:${등급[g].색}">${셈[g]}</div></div>`).join("")}</div>
 <div class="bar"><button class="on" data-f="">${이스(t("scan.ui.all"))}</button>${순서.map((g) => `<button data-f="${g}">${등급[g].표} ${이스(등이름(g))}</button>`).join("")}${확인한것.length ? `<button data-f="확인">✔ ${이스(t("scan.ui.reviewed"))} ${확인한것.length}</button>` : ""}</div>

@@ -6,6 +6,8 @@
  *   node 컴퓨터/훑기.mjs --아니오          ← 거절한 것으로 → 「바깥에서 TRIBE 사이트 검사」를 대신 한다 (--no)
  *   node 컴퓨터/훑기.mjs --예 --폴더 <경로> ← 훑을 폴더를 정한다 (기본: 바탕화면 · 문서 · 다운로드)
  *   node 컴퓨터/훑기.mjs --lang en         ← 9개 말 (ko en ja zh fr de ru pt ar) — 없으면 컴퓨터 말
+ *   node 컴퓨터/훑기.mjs --ci              ← GitHub Actions 용: 컴퓨터는 안 보고 바깥 검사만, 늘 0 으로 끝냄
+ *                                           (/api 를 찌르는 검사는 --api 를 줄 때만 · TRIBE_SCAN_KEY 가 있으면 x-tribe-scan 머리글로 보냄)
  *
  * 허락하면 (읽기만 한다 — 아무것도 안 바꾸고, 밖으로 아무것도 안 보낸다)
  *   ① 윈도우 보안   — 백신 · 실시간 보호 · 방화벽 · 사용자 계정 컨트롤 · 업데이트 · 화면 잠금
@@ -34,6 +36,7 @@ const 집 = os.homedir();
 const 윈도우 = process.platform === "win32";
 const 인자 = process.argv.slice(2);
 const t = 옮기개(말정하기(인자)); // --lang 은 여기서 빠진다
+const CI = 인자.includes("--ci");
 const 폴더자리 = 인자.indexOf("--폴더");
 const 정한폴더 = 폴더자리 >= 0 ? 인자.slice(폴더자리 + 1).filter((a) => !a.startsWith("--")) : [];
 /** --만 1,4  ← 몇 가지만 (1 윈도우 보안 · 2 열린 문 · 3 개발 도구 열쇠 · 4 굴러다니는 비밀) */
@@ -62,7 +65,7 @@ const 예말 = /^(예|네|응|ㅇ|좋아|y|yes|ok|okay|sure|はい|うん|ええ
 
 async function 물어보기() {
   if (인자.includes("--예") || 인자.includes("--yes")) return true;
-  if (인자.includes("--아니오") || 인자.includes("--no")) return false;
+  if (CI || 인자.includes("--아니오") || 인자.includes("--no")) return false;
   console.log("\n" + t("pc.ui.ask", { folders: 정한폴더.length ? 정한폴더.join(", ") : t("pc.ui.default_folders") }) + "\n");
   if (!process.stdin.isTTY) {
     console.log("  " + t("pc.ui.no_tty") + "\n");
@@ -329,7 +332,8 @@ function 굴러다니는비밀() {
 
 async function 가져오기(주소, 머리 = {}) {
   try {
-    const r = await fetch(주소, { redirect: "manual", headers: { "user-agent": "TRIBE-shield-check/1.0", ...머리 }, signal: AbortSignal.timeout(10_000) });
+    const 검사열쇠 = process.env.TRIBE_SCAN_KEY ? { "x-tribe-scan": process.env.TRIBE_SCAN_KEY } : {};
+    const r = await fetch(주소, { redirect: "manual", headers: { "user-agent": "TRIBE-shield-check/1.0", ...검사열쇠, ...머리 }, signal: AbortSignal.timeout(10_000) });
     const 몸 = r.status === 200 ? (await r.text()).slice(0, 4000) : "";
     return { 상태: r.status, 머리: r.headers, 몸 };
   } catch (e) {
@@ -349,6 +353,9 @@ const 새는곳 = [
   ["/dev.db", (b) => /^SQLite format/.test(b), "위험", "dev_db"],
 ];
 
+/** CI 에서는 /api 를 찌르는 검사(Worker 를 부름)를 --api 를 줄 때만 (워크플로가 한 시간에 한 번 준다) */
+const api도 = !CI || 인자.includes("--api");
+
 async function 사이트검사() {
   const 묶음 = 5;
   const 사이트들 = TRIBE출처.filter((o) => o.endsWith(".pages.dev"));
@@ -366,11 +373,12 @@ async function 사이트검사() {
     if (빠진.length) 적기(iframe ? "보통" : "참고", 묶음, "headers_missing", 이름, { list: 빠진.join(" · ") });
     if (h.get("x-powered-by")) 적기("참고", 묶음, "powered_by", 이름, { value: h.get("x-powered-by") });
     for (const [길, 맞나, 등, 무엇] of 새는곳) {
+      if (!api도 && 길.startsWith("/api/")) continue;
       const r = await 가져오기(o + 길);
       if (r.상태 === 200 && !/^\s*<!doctype html|^\s*<html/i.test(r.몸) && 맞나(r.몸)) 적기(등, 묶음, "leak", o + 길, { what: "@pc.leak." + 무엇 });
     }
     // CORS: 남의 사이트가 쿠키를 들고 /api/me 를 읽을 수 있나
-    const c = await 가져오기(o + "/api/me", { origin: "https://evil.example" });
+    const c = api도 ? await 가져오기(o + "/api/me", { origin: "https://evil.example" }) : { 머리: new Headers() };
     const 허용 = c.머리.get("access-control-allow-origin");
     if (허용 && (허용 === "https://evil.example" || 허용 === "*") && c.머리.get("access-control-allow-credentials") === "true") 적기("높음", 묶음, "cors_open", o + "/api/me");
     process.stdout.write(`  ${빠진.length ? "·" : "✓"} ${이름}\n`);
@@ -412,7 +420,7 @@ ${[...new Set(찾은것.map((f) => f.묶음))].map((m) => `<h2>${이스(묶음�
   fs.writeFileSync(path.join(곳, "컴퓨터.html"), html);
   fs.writeFileSync(path.join(곳, "컴퓨터.json"), JSON.stringify({ 때: new Date().toISOString(), 말: t.말, 허락, 점수, 셈, 찾은것 }, null, 2));
   console.log("\n📄 " + t("scan.ui.report", { path: path.join(곳, "컴퓨터.html") }));
-  process.exitCode = 셈.위험 ? 2 : 0;
+  process.exitCode = 셈.위험 && !CI ? 2 : 0; // CI 는 알림 스크립트(검사기/알림.mjs)가 정한다
 }
 
 /* ───────────────────────── 돌리기 ───────────────────────── */

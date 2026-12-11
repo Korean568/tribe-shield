@@ -381,5 +381,17 @@
   "page.code": "코드",
   "page.copy": "복사",
   "page.copied": "복사됨",
-  "page.copy_fail": "직접 골라 복사하세요"
+  "page.copy_fail": "직접 골라 복사하세요",
+  "alert.no_report": "보고서가 없어요: {path}",
+  "alert.no_token": "GITHUB_TOKEN 이 없어서 이슈는 안 만들어요 (찾은 것만 찍어요)",
+  "alert.title": "🚨 {name}: 🔴 {critical} · 🟠 {high}",
+  "alert.body_head": "TRIBE 방패 검사에서 큰 구멍이 보였어요. 고치면 다음 검사 때 이 이슈가 저절로 닫혀요.",
+  "alert.run": "검사 기록: {url}",
+  "alert.changed": "찾은 것이 바뀌었어요:",
+  "alert.clear": "✅ 다시 괜찮아요 — 큰 구멍이 안 보여요.",
+  "alert.open": "새 이슈를 열었어요: {url}",
+  "alert.updated": "이슈를 고쳤어요: {url}",
+  "alert.kept": "그대로예요 — 이미 열린 이슈: {url}",
+  "alert.closed": "다 고쳐져서 이슈를 닫았어요: {url}",
+  "alert.ok": "큰 구멍이 안 보여요"
 }
