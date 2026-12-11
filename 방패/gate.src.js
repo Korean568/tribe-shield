@@ -1,10 +1,11 @@
 /**
  * 🛡 TRIBE 「☐ 해커가 아닙니다」 — 페이지마다 <head> 에 한 줄.
  *
- *   <script src="/shield-gate.js" data-issuer="https://tribeblog.pages.dev" data-site="tribetv"></script>
+ *   <script src="/shield-gate.js" data-issuer="https://tribeblog.pages.dev" data-site="tv"></script>
  *
  *   data-issuer  증표를 주는 방패 (기본 tribeblog · "" 이면 이 사이트 자신)
- *   data-site    말 고르기에 쓰는 이름 (localStorage tribe.<site>.lang) — 없으면 주소 앞부분
+ *   data-site    말 고르기에 쓰는 i18n.js STORE 이름 (tv · art · games … → localStorage tribe.<site>.lang)
+ *   data-lang    (있으면 제일 먼저) 페이지가 아는 그 사람의 말 — 예: 블로그가 로그인한 사람의 User.lang 을 넘김
  *
  * 처음 들어오면 체크박스를 띄우고, 누르면 브라우저 · 접속으로 보이는 것을 몇 초 살펴본다.
  *   ① 공격 기록 ② 해킹 도구 ③ 꾸민 브라우저 ④ 숨은 길(Tor · 데이터센터) + 작은 계산 문제(작업 증명)
@@ -30,9 +31,9 @@
     v = String(v || "").slice(0, 2).toLowerCase();
     return 말모음[v] ? v : null;
   };
-  let 말 = null;
+  let 말 = 맞(나 && 나.dataset.lang); // 페이지가 알려 준 말 (블로그: 로그인한 사람의 User.lang)
   try {
-    말 = 맞(localStorage.getItem(`tribe.${사이트}.lang`)) || 맞(localStorage.getItem("tribe.lang"));
+    말 = 말 || 맞(localStorage.getItem(`tribe.${사이트}.lang`)) || 맞(localStorage.getItem("tribe.lang"));
     if (!말) for (const k of Object.keys(localStorage)) if (/^tribe\.[\w-]+\.lang$/.test(k) && (말 = 맞(localStorage.getItem(k)))) break;
   } catch {}
   말 = 말 || 맞((/(?:^|;\s*)geulbeot\.lang=([a-z]{2})/i.exec(document.cookie) || [])[1]);

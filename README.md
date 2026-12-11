@@ -130,13 +130,13 @@ TRIBE 에 처음 들어오면 「☐ 해커가 아닙니다」 체크박스가 �
 
 - 통과하면 방패가 서명한 **증표**를 받아요(보통 30일). 다음부터는 아무것도 안 떠요.
 - **다른 방법**은 오래 걸리는 계산 문제(작업 증명)예요. 사람은 기다리면 되지만, 봇을 수천 개 돌리는 해커에게는 비싸요. 이렇게 받은 증표는 하루만 가요. 누구나 「다른 방법으로 확인」을 눌러 이 길로 갈 수 있어요.
-- 말: TRIBE 에서 고른 말(`tribe.<사이트>.lang` · `geulbeot.lang`) → 브라우저 말 → 9개 말에 없으면 영어.
+- 말: 페이지가 넘긴 `data-lang` → TRIBE 에서 고른 말(`tribe.<사이트>.lang` · `geulbeot.lang`) → 브라우저 말 → 9개 말에 없으면 영어. (형이 정함: 고른 말 → 브라우저 말)
 - iframe 안에서는 안 떠요 (바깥 페이지가 이미 했어요).
 
 붙이기 — 페이지 `<head>` 에 한 줄:
 
 ```html
-<script src="/shield-gate.js" data-issuer="https://tribeblog.pages.dev" data-site="tribetv"></script>
+<script src="/shield-gate.js" data-issuer="https://tribeblog.pages.dev" data-site="tv"></script>
 ```
 
 - `방패/gate.js` 를 `shield-gate.js` 로 올려요. 고칠 때는 `방패/gate.src.js` 를 고치고 `npm run gate` 로 다시 만들어요.
