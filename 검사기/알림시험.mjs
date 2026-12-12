@@ -27,26 +27,22 @@ const 서버 = http.createServer(async (q, a) => {
 await new Promise((ok) => 서버.listen(0, "127.0.0.1", ok));
 const env = { ...process.env, GITHUB_API_URL: `http://127.0.0.1:${서버.address().port}`, GITHUB_REPOSITORY: "a/b", GITHUB_TOKEN: "t" };
 const ENV구멍 = { 등급: "위험", 제목: "env", 위치: "a.dev" }, API구멍 = { 등급: "높음", 제목: "cors", 위치: "b.dev" };
-const 돌리기 = async (찾은것, 부분) => {
+const 돌리기 = async (찾은것) => {
   소식 = [];
   const f = path.join(자리, "r.json");
-  fs.writeFileSync(f, JSON.stringify({ 찾은것, 부분 }));
+  fs.writeFileSync(f, JSON.stringify({ 찾은것 }));
   await new Promise((ok, no) => execFile(process.execPath, [path.join(여기, "알림.mjs"), f, "--lang", "ko"], { env }, (e, o) => (e ? no(new Error(o + e.message)) : ok())));
   return 소식.join();
 };
 
 let 통과 = 0, 실패 = 0;
 const 맞나 = (나온, 바란, 이름) => { if (나온 === 바란) 통과++; else { 실패++; console.log(`  ❌ ${이름} — 바란 것 [${바란}] 나온 것 [${나온}]`); } };
-맞나(await 돌리기([], true), "", "깨끗하면 조용히");
-맞나(await 돌리기([API구멍], false), "열기", "전체 검사가 찾으면 이슈를 연다");
-맞나(await 돌리기([], true), "", "/api 를 안 본 부분 검사는 닫지 않는다");
-맞나(await 돌리기([ENV구멍], true), "고치기,댓글", "부분 검사가 새것을 찾으면 더한다");
-맞나(/🟠 1/.test(이슈들[0].title) && /🔴 1/.test(이슈들[0].title), true, "더해도 예전 것이 남는다");
-맞나(await 돌리기([ENV구멍], true), "", "그대로면 조용히");
-맞나(await 돌리기([ENV구멍, API구멍], false), "", "전체 검사도 같으면 조용히");
-맞나(await 돌리기([API구멍], false), "고치기,댓글", "하나 고쳐지면 전체 검사가 뺀다");
-맞나(await 돌리기([], false), "댓글,닫기", "전체 검사에서 다 없어지면 닫는다");
-맞나(await 돌리기([], false), "", "닫힌 뒤에는 조용히");
+맞나(await 돌리기([]), "", "깨끗하면 조용히");
+맞나(await 돌리기([API구멍]), "열기", "찾으면 이슈를 연다");
+맞나(await 돌리기([API구멍]), "", "그대로면 조용히");
+맞나(await 돌리기([ENV구멍, API구멍]), "고치기,댓글", "바뀌면 고치고 댓글");
+맞나(await 돌리기([]), "댓글,닫기", "다 없어지면 닫는다");
+맞나(await 돌리기([]), "", "닫힌 뒤에는 조용히");
 서버.close();
 fs.rmSync(자리, { recursive: true, force: true });
 console.log(`${실패 ? "❌" : "✅"} 알림 ${통과}개 통과 · ${실패}개 실패`);

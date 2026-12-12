@@ -191,17 +191,20 @@ node 검사기/scan.mjs --확인함 index.html --종류 hardcoded_secret --까�
 
 ---
 
-## ⏱ 수시 검사 (GitHub Actions)
+## ⏱ 수시 검사
 
-`.github/workflows/tribe-check.yml` 이 TRIBE 사이트 12곳을 밖에서 찔러 봐요 (`node 컴퓨터/훑기.mjs --ci`).
+**바깥 검사** (`방패/outside.js`) — 블로그 Worker(tribeblog)의 Cloudflare 예약이 **1분마다 3곳씩**, 4분이면 TRIBE 사이트 12곳을 한 바퀴 찔러 봐요.
 
-- 보는 것: 보안 머리글 · `/.env` · `/.git` · 서버 코드가 새는지 · CORS. `/api` 를 거치는 검사(Worker 를 부름)는 **한 시간에 한 번만** 해요.
-- 알림은 **바뀔 때만** 해요 (`검사기/알림.mjs`). 🔴 · 🟠 가 새로 생기면 이슈를 열어요(메일 1통). 그대로면 조용하고, 바뀌면 댓글을 달고, 다 고쳐지면 저절로 닫아요.
-- 열쇠는 `node 방패/검사열쇠.mjs github` → (형이) `node 방패/검사열쇠.mjs cloudflare` 로 넣어요.
-- 우리 검사가 `/.env` 를 찔러도 가짜 사건이 쌓이지 않게 해요. GitHub 저장소 secret `TRIBE_SCAN_KEY` 와 방패 Worker 의 `SHIELD_SCAN_KEY` 에 **같은 값**을 넣으면, 방패는 막는 건 그대로 하되 사건 기록 · 디스코드 알림 · 가두기에서 빼요.
-- ⏰ **시계는 Cloudflare 예약이에요** (`예약/worker.js` · Worker 이름 `tribe-check`). 5분마다 GitHub 검사를 깨우기만 해요. GitHub 자기 예약은 14시간 넘게 한 번도 안 돌아서 옮겼고, 한 시간마다 한 번만 보조로 남겼어요.
-- 시계에 필요한 비밀값은 `GITHUB_TOKEN` 하나예요: fine-grained 토큰, 저장소는 `tribe-shield` 하나만, 권한은 Actions 읽기와 쓰기만. `예약` 폴더에서 올린 뒤 `npx.cmd wrangler secret put GITHUB_TOKEN --name tribe-check` 로 넣어요. 토큰이 만료되면 시계가 멈추니 새로 넣어야 해요.
-- 코드 검사(`scan.mjs`)는 비공개 코드라 여기서 안 해요. TRIBE 코드 저장소의 워크플로가 이 저장소를 받아서 돌려요 (`--대상 블로그` 로 확인함 목록과 맞춰요).
+- 보는 것: `/.env` · `/.git` · 서버 코드 · 창고 파일이 새는지 · CORS. `/api` 를 거치는 검사(Worker 를 부름)는 사이트마다 한 시간에 한 번만 해요.
+- 알림은 **바뀔 때만** 블로그 「보안부」 DM 방으로 가요. 🔴 · 🟠 가 새로 생기면 한 번, 고쳐지면 한 번이에요. 응답이 없거나 못 본 것을 「고쳐졌다」고 하지 않고, 알림을 못 보냈으면 다음 바퀴에 다시 보내요.
+- 나눠 보는 까닭: 무료 Worker 는 한 번에 바깥 요청 50개 · CPU 10ms 까지예요.
+- 열쇠는 tribeblog 의 `SHIELD_SCAN_KEY` 하나예요. 방패가 우리 검사를 사건으로 안 세게 하고, DM 창구를 부를 때도 이걸로 확인해요. 새어 나갔으면 `node 방패/검사열쇠.mjs` 로 새로 넣어요.
+- 지금 한 번 보고 싶으면 `node 컴퓨터/훑기.mjs --아니오`.
+- 약점: tribeblog 가 죽으면 검사와 알림도 같이 멈춰요.
+
+GitHub 예약으로 돌리려 했지만 14시간 넘게 한 번도 안 돌아서 그만뒀어요.
+
+**코드 검사** (`검사기/scan.mjs`) — 비공개 코드라 TRIBE 코드 저장소의 워크플로가 푸시할 때마다 돌려요 (`--대상 블로그` 로 확인함 목록과 맞춰요). 큰 구멍이 생기면 `검사기/알림.mjs` 가 그 저장소에 이슈를 열고, 고쳐지면 닫아요.
 
 ## 🖥 컴퓨터 훑기
 

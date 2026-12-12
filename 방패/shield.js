@@ -621,7 +621,7 @@ export async function 증표확인(request, env = {}, 지금 = Date.now()) {
  *   SHIELD_OFF        "1" 이면 방패를 끈다 (급할 때)
  *   SHIELD_PASS_KEY   「해커가 아닙니다」 증표 서명 열쇠 (없으면 SHIELD_PROXY_KEY)
  *   SHIELD_REQUIRE_PASS "1" 이면 /api 쓰기에 증표(x-tribe-pass)가 있어야 한다
- *   SHIELD_SCAN_KEY   우리 검사(GitHub Actions 바깥 검사)가 x-tribe-scan 머리글로 보내는 비밀 —
+ *   SHIELD_SCAN_KEY   우리 바깥 검사(outside.js)가 x-tribe-scan 머리글로 보내는 비밀 —
  *                     맞으면 막는 건 그대로 하되, 사건 기록 · 알림 · 가두기에서 뺀다 (가짜 사건이 쌓이지 않게)
  */
 export function 감싸기(worker, 내설정 = {}) {
