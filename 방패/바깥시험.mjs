@@ -5,8 +5,9 @@ let 통과 = 0, 실패 = 0;
 const 맞나 = (조건, 이름) => { if (조건) 통과++; else { 실패++; console.log("  ❌", 이름); } };
 
 const 분 = 60_000;
+const 바퀴 = Math.ceil(검사할곳.length / 한번에); // 몇 분에 한 바퀴
 const 정각 = Date.UTC(2026, 11, 12, 3, 0); // /api 까지 보는 때
-const 보통 = 정각 + 20 * 분; // 같은 차례(0), /api 안 봄
+const 보통 = 정각 + 5 * 바퀴 * 분; // 같은 차례(0), /api 안 봄
 const 안전 = { "x-content-type-options": "nosniff", "referrer-policy": "no-referrer", "content-security-policy": "frame-ancestors 'self'" };
 let 구멍 = {}, 죽은곳 = "", 요청 = [], 보낸글 = [], 쓴수 = 0, 동시 = 0, 최대동시 = 0;
 const 칸 = new Map();
@@ -30,8 +31,8 @@ const 돌리기 = async (때, 더 = {}) => {
 // 차례
 const 모두 = new Set();
 let 최대 = 0;
-for (let i = 0; i < 4; i++) { const r = await 돌리기(정각 + i * 분); r.볼곳.forEach((o) => 모두.add(o)); 최대 = Math.max(최대, 요청.length); 맞나(r.api도, "매시 첫 네 번은 /api 까지 봐야 해요"); }
-맞나(검사할곳.length === 12 && 모두.size === 12, "4분이면 12곳을 다 봐야 해요");
+for (let i = 0; i < 바퀴; i++) { const r = await 돌리기(정각 + i * 분); r.볼곳.forEach((o) => 모두.add(o)); 최대 = Math.max(최대, 요청.length); 맞나(r.api도, "매시 첫 바퀴는 /api 까지 봐야 해요"); }
+맞나(검사할곳.length === 12 && 모두.size === 12, `${바퀴}분이면 12곳을 다 봐야 해요`);
 맞나(최대 + 3 <= 50 && 최대 === 한번에 * 10, `한 번에 요청이 50개를 넘으면 안 돼요 (${최대})`);
 맞나(최대동시 <= 6, "한꺼번에 6개 넘게 열면 안 돼요");
 맞나(차례(보통) === 0 && 요청.every((r) => r.머리["x-tribe-scan"] === "k"), "검사 열쇠를 같이 보내야 해요");
@@ -45,10 +46,10 @@ await 돌리기(보통);
 구멍 = { [A + "/.env"]: { 몸: "SECRET_KEY=abc\n" } };
 await 돌리기(보통);
 맞나(보낸글.length === 1 && /🔴/.test(보낸글[0]) && 보낸글[0].includes(A + "/.env") && !보낸글[0].includes("abc"), "새 구멍은 알리고, 새어 나온 값은 안 적어야 해요");
-await 돌리기(보통 + 4 * 분);
+await 돌리기(보통 + 바퀴 * 분);
 맞나(보낸글.length === 0, "그대로면 다시 안 알려요");
 구멍 = {};
-await 돌리기(보통 + 8 * 분);
+await 돌리기(보통 + 2 * 바퀴 * 분);
 맞나(보낸글.length === 0, "/api 를 안 본 차례는 고쳐졌다고 안 해요");
 await 돌리기(정각 + 60 * 분);
 맞나(보낸글.length === 1 && /✅ 고쳐진 것/.test(보낸글[0]), "다 본 차례에는 고쳐졌다고 알려요");
@@ -67,7 +68,7 @@ await 돌리기(정각 + 120 * 분);
 // 못 보냈으면 다음에 또
 구멍 = { [A + "/.git/HEAD"]: { 몸: "ref: refs/heads/main" } };
 const 탈 = await 돌리기(보통, { 알리기: async () => { throw new Error("DM 실패"); } }).then(() => false, () => true);
-await 돌리기(보통 + 4 * 분);
+await 돌리기(보통 + 바퀴 * 분);
 맞나(탈 && 보낸글.length === 1, "못 보낸 알림은 다음 바퀴에 다시 보내야 해요");
 
 console.log(`${실패 ? "❌" : "✅"} 바깥 검사 ${통과}개 통과 · ${실패}개 실패`);

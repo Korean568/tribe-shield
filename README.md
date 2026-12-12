@@ -193,7 +193,7 @@ node 검사기/scan.mjs --확인함 index.html --종류 hardcoded_secret --까�
 
 ## ⏱ 수시 검사
 
-**바깥 검사** (`방패/outside.js`) — 블로그 Worker(tribeblog)의 Cloudflare 예약이 **1분마다 3곳씩**, 4분이면 TRIBE 사이트 12곳을 한 바퀴 찔러 봐요.
+**바깥 검사** (`방패/outside.js`) — 블로그 Worker(tribeblog)의 Cloudflare 예약이 **1분마다 2곳씩**, 6분이면 TRIBE 사이트 12곳을 한 바퀴 찔러 봐요.
 
 - 보는 것: `/.env` · `/.git` · 서버 코드 · 창고 파일이 새는지 · CORS. `/api` 를 거치는 검사(Worker 를 부름)는 사이트마다 한 시간에 한 번만 해요.
 - 알림은 **바뀔 때만** 블로그 「보안부」 DM 방으로 가요. 🔴 · 🟠 가 새로 생기면 한 번, 고쳐지면 한 번이에요. 응답이 없거나 못 본 것을 「고쳐졌다」고 하지 않고, 알림을 못 보냈으면 다음 바퀴에 다시 보내요.
