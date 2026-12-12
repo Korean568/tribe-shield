@@ -418,7 +418,7 @@ ${[...new Set(찾은것.map((f) => f.묶음))].map((m) => `<h2>${이스(묶음�
   const 곳 = path.join(프로그램, "보고서");
   fs.mkdirSync(곳, { recursive: true });
   fs.writeFileSync(path.join(곳, "컴퓨터.html"), html);
-  fs.writeFileSync(path.join(곳, "컴퓨터.json"), JSON.stringify({ 때: new Date().toISOString(), 말: t.말, 허락, 점수, 셈, 찾은것 }, null, 2));
+  fs.writeFileSync(path.join(곳, "컴퓨터.json"), JSON.stringify({ 때: new Date().toISOString(), 말: t.말, 허락, 부분: !api도, 점수, 셈, 찾은것 }, null, 2));
   console.log("\n📄 " + t("scan.ui.report", { path: path.join(곳, "컴퓨터.html") }));
   process.exitCode = 셈.위험 && !CI ? 2 : 0; // CI 는 알림 스크립트(검사기/알림.mjs)가 정한다
 }

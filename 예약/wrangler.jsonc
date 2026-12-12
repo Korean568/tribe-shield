@@ -1,0 +1,11 @@
+// ⏰ TRIBE 검사 깨우기 (worker.js). 올리기: 이 폴더에서 npx.cmd wrangler deploy
+// 비밀값 GITHUB_TOKEN 은 여기에 안 적는다 — 올린 뒤 npx.cmd wrangler secret put GITHUB_TOKEN --name tribe-check
+{
+  "name": "tribe-check",
+  "main": "worker.js",
+  "compatibility_date": "2026-11-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "observability": { "enabled": true },
+  "triggers": { "crons": ["*/5 * * * *"] }
+}

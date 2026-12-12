@@ -5,7 +5,7 @@
   "type": "module",
   "main": "방패/shield.js",
   "scripts": {
-    "test": "node 방패/시험.mjs",
+    "test": "node 방패/시험.mjs && node 예약/시험.mjs && node 검사기/알림시험.mjs",
     "scan": "node 검사기/scan.mjs",
     "pc": "node 컴퓨터/훑기.mjs",
     "gate": "node 방패/gate-build.mjs"

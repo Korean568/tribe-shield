@@ -2,15 +2,14 @@
 #   · 보안 머리글 · /.env · /.git · 서버 코드가 새는지 · CORS
 #   · /api 를 거치는 검사(Worker 를 부름)는 한 시간에 한 번만
 #   · 🔴 · 🟠 가 새로 생기면 이슈를 연다 (메일 1통) · 다 없어지면 닫는다 · 그 밖에는 조용히
-# ⚠️ GitHub 예약 실행은 바쁘면 늦거나 건너뛴다 — 「5분마다」가 실제로는 15~60분마다일 수 있다.
-#    공개 저장소는 60일 동안 커밋이 없으면 예약이 꺼진다 (Actions 탭에서 다시 켜면 됨).
+# ⏰ 시계는 Cloudflare 다 — 예약/worker.js 가 5분마다 workflow_dispatch 로 깨운다.
+#    (GitHub 자기 예약은 14시간 넘게 한 번도 안 돌았다. 그래서 여기에는 한 시간마다 한 번만 보조로 둔다)
 # 코드 검사(scan.mjs)는 비공개 코드라 여기서 안 하고, TRIBE 코드 저장소(geulbeot)의 워크플로가 한다.
 name: 🛡 TRIBE 바깥 검사
 
 on:
   schedule:
-    - cron: "*/5 * * * *"
-    - cron: "3 * * * *" # 한 시간에 한 번은 /api 검사까지
+    - cron: "23 * * * *" # 보조 시계
   workflow_dispatch:
     inputs:
       api:
@@ -38,7 +37,7 @@ jobs:
       - name: 바깥 검사
         env:
           TRIBE_SCAN_KEY: ${{ secrets.TRIBE_SCAN_KEY }}
-          API: ${{ (github.event.schedule == '3 * * * *' || (github.event_name == 'workflow_dispatch' && inputs.api)) && '--api' || '' }}
+          API: ${{ (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.api)) && '--api' || '' }}
         run: node 컴퓨터/훑기.mjs --ci --lang ko $API
       - name: 바뀔 때만 알리기
         env:

@@ -7,6 +7,7 @@
  *   찾은 것이 바뀌면         → 이슈를 고치고 댓글 1개
  *   그대로면                → 아무것도 안 한다 (5분마다 메일이 쏟아지지 않게)
  *   다 없어지면              → 「다시 괜찮아요」 댓글을 달고 이슈를 닫는다
+ *   부분 검사(/api 를 뺀 것) → 새로 생긴 것만 더한다. 안 본 것을 「고쳐졌다」고 닫지 않는다 (닫기는 전체 검사만)
  *
  * 필요한 것: GITHUB_TOKEN (permissions: issues: write) · GITHUB_REPOSITORY. 없으면 찾은 것만 찍는다.
  * 사람이 확인한 것(확인함.json)은 알리지 않는다. 실행은 늘 성공으로 끝낸다 (메일은 이슈로만).
@@ -36,8 +37,9 @@ const 보고서 = JSON.parse(fs.readFileSync(보고서파일, "utf8"));
 const 큰것 = (보고서.찾은것 || []).filter((f) => (f.등급 === "위험" || f.등급 === "높음") && !f.확인);
 const 줄 = (f) => `${f.등급 === "위험" ? "🔴" : "🟠"} ${f.제목}${f.위치 ? " · `" + String(f.위치).replace(/`/g, "'") + "`" : ""}`;
 const 줄들 = [...new Set(큰것.map(줄))].sort();
-const 지문 = createHash("sha1").update(줄들.join("\n")).digest("hex").slice(0, 16);
-const 셈 = { 위험: 큰것.filter((f) => f.등급 === "위험").length, 높음: 큰것.filter((f) => f.등급 === "높음").length };
+const 부분 = !!보고서.부분;
+const 세기 = (목록) => ({ 위험: 목록.filter((l) => l.startsWith("🔴")).length, 높음: 목록.filter((l) => l.startsWith("🟠")).length });
+const 셈 = 세기(줄들);
 
 const 저장소 = process.env.GITHUB_REPOSITORY;
 const 열쇠 = process.env.GITHUB_TOKEN;
@@ -60,25 +62,38 @@ async function 깃허브(방식, 길, 몸) {
   return r.status === 204 ? null : r.json().catch(() => null);
 }
 
-const 목록 = 줄들.map((l) => "- " + l).join("\n");
 const 기록줄 = 기록주소 ? "\n\n" + t("alert.run", { url: 기록주소 }) : "";
-const 본문 = `${t("alert.body_head")}\n\n${목록}${기록줄}\n\n<!-- tribe-shield:${지문} -->`;
-const 제목 = t("alert.title", { name: 이름, critical: 셈.위험, high: 셈.높음 });
+/** 적을 줄들로 이슈 글을 만든다 */
+const 글짓기 = (적을것) => {
+  const 지문 = createHash("sha1").update(적을것.join("\n")).digest("hex").slice(0, 16);
+  const 목록 = 적을것.map((l) => "- " + l).join("\n");
+  const 수 = 세기(적을것);
+  return {
+    표시: `tribe-shield:${지문}`,
+    목록,
+    제목: t("alert.title", { name: 이름, critical: 수.위험, high: 수.높음 }),
+    본문: `${t("alert.body_head")}\n\n${목록}${기록줄}\n\n<!-- tribe-shield:${지문} -->`,
+  };
+};
 
 try {
   const 열린 = (await 깃허브("GET", `/issues?labels=${encodeURIComponent(표)}&state=open&per_page=10`)) || [];
   const 이슈 = 열린.find((i) => !i.pull_request);
-  if (큰것.length) {
+  // 부분 검사는 이미 적힌 것에 새것을 더하기만 한다
+  const 적힌것 = 이슈 && 부분 ? String(이슈.body || "").split(/\r?\n/).filter((l) => /^- (🔴|🟠)/u.test(l)).map((l) => l.slice(2)) : [];
+  const 적을것 = [...new Set([...적힌것, ...줄들])].sort();
+  const { 표시, 목록, 제목, 본문 } = 글짓기(적을것);
+  if (적을것.length) {
     if (!이슈) {
       await 깃허브("POST", "/labels", { name: 표, color: "d73a4a", description: "TRIBE shield check" });
       const 새 = await 깃허브("POST", "/issues", { title: 제목, body: 본문, labels: [표] });
       console.log("🚨", t("alert.open", { url: 새.html_url }));
-    } else if (!String(이슈.body || "").includes(`tribe-shield:${지문}`)) {
+    } else if (!String(이슈.body || "").includes(표시)) {
       await 깃허브("PATCH", `/issues/${이슈.number}`, { title: 제목, body: 본문 });
       await 깃허브("POST", `/issues/${이슈.number}/comments`, { body: `${t("alert.changed")}\n\n${목록}${기록줄}` });
       console.log("✏️ ", t("alert.updated", { url: 이슈.html_url }));
     } else console.log("·", t("alert.kept", { url: 이슈.html_url }));
-  } else if (이슈) {
+  } else if (이슈 && !부분) {
     await 깃허브("POST", `/issues/${이슈.number}/comments`, { body: t("alert.clear") + 기록줄 });
     await 깃허브("PATCH", `/issues/${이슈.number}`, { state: "closed", state_reason: "completed" });
     console.log("✅", t("alert.closed", { url: 이슈.html_url }));
